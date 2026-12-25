@@ -13,7 +13,7 @@ onmessage=async({data:m})=>{
   for(const k in r.plots){const q=r.plots[k],o=q.options||{},d=q.data||[];
    if(k.startsWith('__')){dr[k.replace(/_/g,'')]=((d[d.length-1]||{}).value||[]).filter(x=>x&&!x._deleted);continue}
    const v=new Array(d.length),c=new Array(d.length),e=/^(shape|char)$/.test(o.style)?new Array(d.length):null;
-   for(let i=0;i<d.length;i++){const x=d[i]||{};v[i]=Array.isArray(x.value)?x.value.map(num):typeof x.value==='boolean'?x.value:num(x.value);c[i]=x.options?x.options.color??null:null;if(e)e[i]=x.options&&x.value?{t:x.options.text,ch:x.options.char,s:x.options.shape,l:x.options.location,z:x.options.size,tc:x.options.textcolor}:null}
+   for(let i=0;i<d.length;i++){const x=d[i]||{};v[i]=Array.isArray(x.value)?x.value.map(num):typeof x.value==='boolean'?x.value:num(x.value);c[i]=x.options&&'color' in x.options?(typeof x.options.color==='string'?x.options.color:'na'):null;if(e)e[i]=x.options&&x.value?{t:x.options.text,ch:x.options.char,s:x.options.shape,l:x.options.location,z:x.options.size,tc:x.options.textcolor}:null}
    plots.push({k,title:q.title||'',o:JSON.parse(JSON.stringify(o)),v,c,e})}
   let st=null;const s=r.strategy;
   if(s&&s.closedtrades&&ind.getDeclarationType()==='strategy'){const w=s.closedtrades.filter(t=>t.profit>0).length,f=t=>({a:t.entry_bar_index,b:t.exit_bar_index,s:t.size,p:t.profit,ea:t.entry_price,eb:t.exit_price});st={n:s.closedtrades.length,w,net:s.netprofit,gp:s.grossprofit,gl:s.grossloss,cap:s.initial_capital,dd:s.max_drawdown,open:(s.opentrades||[]).length,trades:[...s.closedtrades,...(s.opentrades||[])].slice(-500).map(f)}}
