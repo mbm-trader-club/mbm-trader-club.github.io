@@ -85,7 +85,7 @@ const news=()=>{const L=$('list');L.replaceChildren();
  for(const n of A){const a=el('article');a.append(meta(n),el('h3','',n.title),el('p','',n.text));if(n.why)a.append(why(n.why));a.append(src(n));L.append(a)}
  if(!A.length)L.append(el('p','dim','Няма важна новина за този пазар в момента.'));
  for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.c===cat)};
-const next=()=>{const old=(Date.now()-new Date(D.updated))/36e5;$('stale').hidden=old<14;$('stale').querySelector('p').textContent='Внимание: новините не са обновявани от '+Math.floor(old)+' часа.';const e=(D.calendar||[]).filter(x=>!x.allday&&new Date(x.time)>Date.now()&&x.impact>=2).sort((a,b)=>new Date(a.time)-new Date(b.time))[0];const N=$('next');N.hidden=!e;if(!e)return;
+const next=()=>{const late=(Date.now()-new Date(D.next_update||D.updated))/36e5;$('stale').hidden=late<1;$('stale').querySelector('p').textContent='Внимание: обновяването закъснява. Последните новини са от '+when(D.updated);const e=(D.calendar||[]).filter(x=>!x.allday&&new Date(x.time)>Date.now()&&x.impact>=2).sort((a,b)=>new Date(a.time)-new Date(b.time))[0];const N=$('next');N.hidden=!e;if(!e)return;
  const m=Math.round((new Date(e.time)-Date.now())/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
  N.replaceChildren(el('span','dim','Следващото важно събитие след'),el('b','',d?d+' д. '+h+' ч.':h?h+' ч. '+m%60+' мин.':m+' мин.'),el('span','',e.title))};
 const draw=()=>{
