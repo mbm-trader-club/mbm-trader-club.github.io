@@ -1,0 +1,375 @@
+{
+ "updated": "2026-12-25T18:27:44+02:00",
+ "next_update": "2026-12-25T21:41:00+02:00",
+ "note": "Коледа е: борсите в САЩ са затворени и отварят пак в понеделник, 28 декември. Крипто се търгува нормално.",
+ "lead": "chip-bill-1225",
+ "board": [
+  {
+   "name": "Биткойн",
+   "price": "около 50 200 $",
+   "chg": 4,
+   "asof": "25.12, 14:24",
+   "source": "FX Leaders",
+   "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/"
+  },
+  {
+   "name": "Етер",
+   "price": "1 595 $",
+   "chg": 1.4,
+   "asof": "25.12, 11:55",
+   "source": "CryptoTicker",
+   "url": "https://cryptoticker.io/en/crypto-market-december-25-2026/"
+  },
+  {
+   "name": "Злато",
+   "price": "3 635,80 $",
+   "chg": 0.3,
+   "asof": "24.12, 22:31",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+  },
+  {
+   "name": "Сребро",
+   "price": "42,50 $",
+   "chg": 1.23,
+   "asof": "24.12, 22:31",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+  },
+  {
+   "name": "Петрол Brent",
+   "price": "90,80 $",
+   "chg": 0.17,
+   "asof": "24.12, край",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/brent-crude-oil"
+  },
+  {
+   "name": "S&P 500",
+   "price": "7 430,92",
+   "chg": 0.71,
+   "asof": "24.12, край",
+   "source": "Reuters през Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+  },
+  {
+   "name": "Nasdaq",
+   "price": "25 187,15",
+   "chg": 0.63,
+   "asof": "24.12, край",
+   "source": "Reuters през Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+  },
+  {
+   "name": "Dow Jones",
+   "price": "50 539,15",
+   "chg": 0.86,
+   "asof": "24.12, край",
+   "source": "Reuters през Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+  },
+  {
+   "name": "Nikkei 225",
+   "price": "60 247,34",
+   "chg": -0.6,
+   "asof": "25.12, край",
+   "source": "AP",
+   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+  },
+  {
+   "name": "Индекс на долара",
+   "price": "106,13",
+   "chg": -0.21,
+   "asof": "24.12, край",
+   "source": "Global View",
+   "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
+  },
+  {
+   "name": "USD/JPY",
+   "price": "161,90",
+   "chg": -0.04,
+   "asof": "24.12, край",
+   "source": "Global View",
+   "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
+  },
+  {
+   "name": "EUR/USD",
+   "price": "1,0703",
+   "chg": 0,
+   "asof": "25.12, 06:34",
+   "source": "AP",
+   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+  }
+ ],
+ "news": [
+  {
+   "id": "chip-bill-1225",
+   "cat": [
+    "idx",
+    "fx"
+   ],
+   "impact": 3,
+   "time": "2026-12-25T06:52:00+02:00",
+   "title": "Тръмп ще подпише закона за AI чиповете, Китай заплашва с ответни мерки",
+   "text": "Законът запазва поне за 18 месеца забраната да се изнасят за Китай чиповете Blackwell на Nvidia и други със същата мощност. Сенатът го прие без възражения, а Камарата с 331 на 0. Подписът още не е сложен.",
+   "why": "Чиповете водят американските индекси. Индексът на чип компаниите във Филаделфия загуби 4,4% за седмицата (Reuters).",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/china-accuses-us-of-weaponising-trade-as-trump-to-sign-chip-export-bill"
+  },
+  {
+   "id": "truce-1225",
+   "cat": [
+    "idx",
+    "fx",
+    "gold"
+   ],
+   "impact": 3,
+   "time": "2026-12-25T00:48:00+02:00",
+   "title": "Китай потвърди: търговското примирие със САЩ е удължено с шест месеца",
+   "text": "Китайското търговско министерство го обяви в четвъртък, ден след Вашингтон. Примирието вече важи до 10 юли 2027 г. То държи митата ниски и облекчава износа на редкоземни метали.",
+   "why": "Старият срок изтичаше на 10 януари. Спорът за чиповете обаче остава и Пекин заплашва с ответни мерки.",
+   "source": "AP през 6abc",
+   "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
+  },
+  {
+   "id": "oil-hormuz-1225",
+   "cat": [
+    "oil"
+   ],
+   "impact": 2,
+   "time": "2026-12-25T16:29:00+02:00",
+   "title": "Иран твърди, че мини удрят кораби в Ормузкия проток, САЩ отричат",
+   "text": "Иран говори за 12 до 14 ударени кораба, но числата не са потвърдени. Финансовият министър на САЩ Бесент отхвърля твърдението и казва, че протокът е отворен за всички кораби, освен тези на иранската Революционна гвардия. Brent затвори в четвъртък на 90,80 $ (+0,2%), а днес не се търгува заради Коледа.",
+   "why": "През протока нормално минава около една пета от световния петрол. В сряда цената падна с над 3%, след като Тръмп каза, че няма непосредствен план за нови удари по Иран.",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
+  },
+  {
+   "id": "btc-50k-1225",
+   "cat": [
+    "crypto"
+   ],
+   "impact": 2,
+   "time": "2026-12-25T14:24:00+02:00",
+   "title": "Биткойн отново е около 50 000 $ след изтичането на опции за 9 млрд. $",
+   "text": "Цената беше около 50 200 $, с близо 4% нагоре за 24 часа. Опциите на борсата Deribit изтекоха днес в 10:00 ч. наше време.",
+   "why": "Това бяха около 41% от всички отворени опции за биткойн в Deribit. По празниците пазарът е тънък и движенията могат да са по-резки.",
+   "source": "FX Leaders",
+   "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/"
+  },
+  {
+   "id": "tokyo-cpi-1225",
+   "cat": [
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-25T09:08:00+02:00",
+   "title": "Инфлацията в Токио мина 3% за пръв път от юни 2025",
+   "text": "Базисната инфлация за декември е 3,1% при прогноза 3,2% и 2,9% през ноември. Доларът е 161,90 йени.",
+   "why": "Японската централна банка вдигна лихвата до 1,50% на 18 декември. Данните за цените влияят на следващите ѝ решения и на йената.",
+   "source": "Global View",
+   "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
+  },
+  {
+   "id": "asia-1225",
+   "cat": [
+    "idx"
+   ],
+   "impact": 1,
+   "time": "2026-12-25T06:34:00+02:00",
+   "title": "Япония и Китай надолу в тънка коледна търговия",
+   "text": "Nikkei 225 загуби 0,6% до 60 247,34, а Шанхай 0,4% до 3 568,51. Повечето други борси в Азия не работиха.",
+   "source": "AP",
+   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+  },
+  {
+   "id": "gold-1224",
+   "cat": [
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-24T22:37:00+02:00",
+   "title": "Златото се върна над 3 600 $, след като доларът отслабна",
+   "text": "Спот цената беше 3 635,80 $ в четвъртък следобед в Ню Йорк (+0,30%). В сряда падна под 3 580 $. Среброто се качи с 1,23% до 42,50 $.",
+   "why": "По-слаб долар помага на златото, а очакванията за по-високи лихви му пречат. Следващият голям повод е протоколът на Фед на 30 декември.",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+  },
+  {
+   "id": "wallst-1224",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-24T20:33:00+02:00",
+   "title": "Уолстрийт завърши коледната седмица нагоре",
+   "text": "S&P 500 се качи с 0,71% до 7 430,92, Dow Jones с 0,86% до 50 539,15, а Nasdaq с 0,63% до 25 187,15. За седмицата S&P 500 е с 1,78% нагоре.",
+   "why": "Поводът е удълженото търговско примирие с Китай. Търговията беше скъсена и с малък обем: 10,4 млрд. акции при средно 18,6 млрд.",
+   "source": "Reuters през Kitco",
+   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+  },
+  {
+   "id": "pce-1223",
+   "cat": [
+    "fx",
+    "gold",
+    "idx"
+   ],
+   "impact": 3,
+   "time": "2026-12-23T20:00:00+02:00",
+   "title": "Инфлацията в САЩ, която следи Фед, стигна 3,4%",
+   "text": "Базисният PCE за ноември е 3,4% на годишна база, точно по прогнозата и най-високо от октомври 2023. Общият PCE е 3,8% при очаквани 3,7%.",
+   "why": "Фед вече вдигна лихвата до 4,00–4,25% на 9 декември. Пазарът дава около 85% шанс за ново вдигане на 27 януари (CME FedWatch).",
+   "source": "Babypips",
+   "url": "https://www.babypips.com/news/headline-us-core-pce-november-2026-yearly-rate-q3-gdp"
+  },
+  {
+   "id": "cci-1222",
+   "cat": [
+    "fx",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-22T17:00:00+02:00",
+   "title": "Американците са по-песимистични: доверието падна до 92,2",
+   "text": "Индексът на потребителското доверие за декември е 92,2 при очаквани 102,0 и 102,4 месец по-рано.",
+   "why": "Потребителите движат голяма част от американската икономика. Числото е далеч под прогнозата.",
+   "source": "investingLive",
+   "url": "https://investinglive.com/news/us-december-consumer-confidence-vs-102-0-expected/"
+  }
+ ],
+ "calendar": [
+  {
+   "time": "2026-12-28T01:50:00+02:00",
+   "impact": 1,
+   "title": "Япония: мненията от заседанието на централната банка",
+   "note": "За йената.",
+   "source": "FXNX",
+   "url": "https://fxnx.com/en/blog/boj-december-decision-recap-what-announced-how-yen-moved"
+  },
+  {
+   "time": "2026-12-28T15:30:00+02:00",
+   "impact": 2,
+   "title": "САЩ: търговия със стоки, ноември",
+   "note": "За долара.",
+   "source": "Investrade",
+   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+  },
+  {
+   "time": "2026-12-29T16:00:00+02:00",
+   "impact": 1,
+   "title": "САЩ: цени на жилищата, октомври",
+   "note": "За долара.",
+   "source": "Investrade",
+   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+  },
+  {
+   "time": "2026-12-30T16:45:00+02:00",
+   "impact": 2,
+   "title": "САЩ: Chicago PMI, декември",
+   "note": "За долара и индексите.",
+   "source": "Investrade",
+   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+  },
+  {
+   "time": "2026-12-30T17:30:00+02:00",
+   "impact": 2,
+   "title": "САЩ: запаси от петрол (EIA)",
+   "note": "За петрола.",
+   "source": "Investrade",
+   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+  },
+  {
+   "time": "2026-12-30T21:00:00+02:00",
+   "impact": 3,
+   "title": "Фед: протокол от заседанието на 8–9 декември",
+   "note": "За долара, златото и индексите. Най-важното за седмицата.",
+   "source": "Фед",
+   "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
+  },
+  {
+   "time": "2026-12-31T03:30:00+02:00",
+   "impact": 2,
+   "title": "Китай: PMI индекси, декември",
+   "note": "За петрола и азиатските борси.",
+   "source": "LiteFinance",
+   "url": "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-28122026-03012027/"
+  },
+  {
+   "time": "2026-12-31T15:30:00+02:00",
+   "impact": 2,
+   "title": "САЩ: молби за помощ при безработица",
+   "note": "За долара и златото.",
+   "source": "Investrade",
+   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+  },
+  {
+   "time": "2027-01-01T00:00:00+02:00",
+   "allday": true,
+   "impact": 1,
+   "title": "Нова година: борсите в САЩ са затворени",
+   "note": "",
+   "source": "Kitco",
+   "url": "https://www.kitco.com/news/article/2026-12-24/gold-looks-fed-minutes-jobless-claims-direction-holiday-shortened-week"
+  },
+  {
+   "time": "2027-01-08T15:30:00+02:00",
+   "impact": 3,
+   "title": "САЩ: нови работни места (NFP), декември",
+   "note": "За всички пазари.",
+   "source": "BLS",
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+  },
+  {
+   "time": "2027-01-13T15:30:00+02:00",
+   "impact": 3,
+   "title": "САЩ: инфлация (CPI), декември",
+   "note": "За всички пазари.",
+   "source": "BLS",
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+  },
+  {
+   "time": "2027-01-27T21:00:00+02:00",
+   "impact": 3,
+   "title": "Фед: решение за лихвата",
+   "note": "За всички пазари.",
+   "source": "FedRateCalc",
+   "url": "https://fedratecalc.com/us-economic-calendar/"
+  }
+ ],
+ "rates": [
+  {
+   "bank": "САЩ, Фед",
+   "rate": "4,00–4,25%",
+   "last": "Вдигната с 0,25 на 9 декември.",
+   "next": "27 януари",
+   "source": "Fed Gazette",
+   "url": "https://fedgazette.com/fomc-meetings/"
+  },
+  {
+   "bank": "Еврозона, ЕЦБ",
+   "rate": "2,75%",
+   "last": "Вдигната с 0,25 на 17 декември.",
+   "next": "4 февруари",
+   "source": "TMGM",
+   "url": "https://www.tmgm.com/en-eu/analysis/market-news/article/fx-today-ecb-raises-boe-holds-and-the-boj-decides-on-friday-202612171749"
+  },
+  {
+   "bank": "Великобритания, BoE",
+   "rate": "4,00%",
+   "last": "Без промяна на 17 декември (5 на 4 гласа).",
+   "next": "4 февруари",
+   "source": "Bank of England",
+   "url": "https://www.bankofengland.co.uk/news/2026/september/mpc-dates-for-2027"
+  },
+  {
+   "bank": "Япония, BoJ",
+   "rate": "1,50%",
+   "last": "Вдигната с 0,25 на 18 декември.",
+   "next": "22 януари",
+   "source": "FXNX",
+   "url": "https://fxnx.com/en/blog/boj-december-decision-recap-what-announced-how-yen-moved"
+  }
+ ],
+ "discord_sent": ["chip-bill-1225", "truce-1225", "oil-hormuz-1225", "btc-50k-1225", "tokyo-cpi-1225"]
+}

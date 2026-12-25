@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Пазарни новини</title>
+<meta name="description" content="Най-важните новини за валути, злато, петрол, индекси и крипто на български. Обновява се сам няколко пъти на ден.">
+<meta property="og:title" content="Пазарни новини"><meta property="og:description" content="Най-важните новини за валути, злато, петрол, индекси и крипто на български. Обновява се сам няколко пъти на ден."><meta property="og:type" content="website"><meta property="og:locale" content="bg_BG"><meta name="theme-color" content="#1a0f1f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1a0f1f;--up2:#241629;--line:#3d2b45;--ink:#fff;--soft:#cdbfd4;--rose:#ff8fa3;--dusk:#ab97c4;--up:#1a9fb0;--down:#e5587a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3.4vw)}
+header .w{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;padding-block:18px 14px}
+h1{font:600 20px/1.2 "Inter Tight",Inter,sans-serif}
+header p,.dim{color:var(--soft);font-size:14px}
+#note{background:var(--up2);border-block:1px solid var(--line);font-size:15px}#note p{padding-block:10px}
+#stale{background:var(--rose);color:#1a0f1f;font-weight:600}#stale p{padding-block:10px}
+#live{border-block:1px solid var(--line);min-height:46px}
+[hidden]{display:none!important}
+main{display:grid;gap:40px 64px;padding-block:clamp(26px,4vw,52px) 48px;grid-template-columns:minmax(0,1fr)}main>section{scroll-margin-top:16px}
+#news,#calbox{border-top:1px solid var(--dusk);padding-top:24px}
+nav{display:flex;gap:18px}nav a{color:var(--ink);font-size:15px;padding-block:10px}
+#lead h2{font:300 clamp(32px,5.2vw,52px)/1.06 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;text-wrap:balance;margin-block:10px 18px}
+#lead p{max-width:62ch}#lead .why{margin-top:12px}
+.why{color:var(--soft)}.why b{color:var(--ink);font-weight:600}
+a{color:var(--rose);text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.meta{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--soft)}
+.hot{color:var(--rose);font-weight:600}
+h2.s{font:400 26px/1.15 "Inter Tight",Inter,sans-serif;margin-bottom:6px}
+.row{display:grid;grid-template-columns:minmax(0,10.2em) minmax(0,1fr) 3.9em;gap:0 12px;align-items:center;padding-block:8px;border-top:1px solid var(--line)}
+.row .n{font-weight:500;line-height:1.25}.row .n small{display:block;color:var(--soft);font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.row .c{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:16px}.bar:before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;width:1px;background:var(--dusk);opacity:.6}
+.bar i{position:absolute;top:2px;height:12px;min-width:2px}
+.bar .u{left:50%;background:var(--up);border-radius:0 4px 4px 0;margin-left:1px}.bar .d{right:50%;background:var(--down);border-radius:4px 0 0 4px}
+#f{display:flex;gap:8px;overflow-x:auto;padding-block:8px 14px;scrollbar-width:none}
+#f button{flex:none;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;background:none;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+#f button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+article{border-top:1px solid var(--line);padding-block:18px 20px}
+article h3{font:600 20px/1.25 "Inter Tight",Inter,sans-serif;margin-block:5px 7px;text-wrap:pretty}
+article p{max-width:66ch}article .why{margin-top:7px}article .src{margin-top:9px;font-size:14px;color:var(--soft)}
+.day{font-weight:600;margin-top:20px;padding-bottom:6px}
+.ev{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:0 10px;border-top:1px solid var(--line);padding-block:10px}
+.ev time{font-weight:600;font-variant-numeric:tabular-nums}.ev p{font-size:14px;color:var(--soft)}.ev.past{opacity:.5}
+#next{border:1px solid var(--rose);border-radius:10px;padding:14px 16px}#next b{display:block;font:300 34px/1.1 "Inter Tight",Inter,sans-serif;margin-block:2px 4px}
+.rate{display:grid;gap:0 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.rate div{border-top:1px solid var(--line);padding-block:14px 18px}.rate b{display:block;font:300 36px/1.15 "Inter Tight",Inter,sans-serif}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}footer .w{padding-block:24px 40px;display:grid;gap:8px}footer p{max-width:80ch}
+@media(min-width:900px){#f{flex-wrap:wrap}main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"lead board" "next board" "rates board" "news cal";align-items:start}#lead{grid-area:lead}#next{grid-area:next}#boardbox{grid-area:board}#ratebox{grid-area:rates}#news{grid-area:news}#calbox{grid-area:cal}}
+</style></head><body>
+<header><div class="w"><h1>Пазарни новини</h1><nav aria-label="Раздели"><a href="#news">Новини</a><a href="#calbox">Календар</a><a href="#ratebox">Лихви</a></nav><p id="upd">Зареждам новините…</p></div></header>
+<section id="live" aria-label="Цени на живо"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div><script src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>{"symbols": [{"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"}, {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"}, {"proName": "OANDA:XAUUSD", "title": "Злато"}, {"proName": "OANDA:XAGUSD", "title": "Сребро"}, {"proName": "OANDA:BCOUSD", "title": "Петрол Brent"}, {"proName": "BITSTAMP:BTCUSD", "title": "Биткойн"}, {"proName": "BITSTAMP:ETHUSD", "title": "Етер"}, {"proName": "FX:EURUSD", "title": "EUR/USD"}, {"proName": "FX:USDJPY", "title": "USD/JPY"}, {"proName": "FX:GBPUSD", "title": "GBP/USD"}], "showSymbolLogo": false, "isTransparent": true, "displayMode": "adaptive", "colorTheme": "dark", "locale": "en"}</script></div></section>
+<div id="stale" hidden><div class="w"><p></p></div></div>
+<div id="note" hidden><div class="w"><p></p></div></div>
+<main class="w">
+<section id="lead" aria-label="Водеща новина"></section>
+<section id="next" aria-label="Следващо събитие" hidden></section>
+<section id="boardbox"><h2 class="s">Как се движат пазарите</h2><p class="dim" style="margin-bottom:12px">Промяна за последната сесия, за крипто за 24 часа. Цените тук са към посочения час. Най-горе вървят цените на живо от TradingView.</p><div id="board"></div></section>
+<section id="news"><h2 class="s">Важните новини</h2><div id="f" role="group" aria-label="Филтър по пазар"></div><div id="list"></div></section>
+<section id="calbox"><h2 class="s">Какво предстои</h2><p class="dim">Българско време. В розово: силно влияние.</p><div id="cal"></div></section>
+<section id="ratebox"><h2 class="s" style="margin-bottom:14px">Лихвите на централните банки</h2><div id="rates" class="rate"></div></section>
+</main>
+<footer><div class="w"><p>Новините са обобщени с наши думи. Линкът под всяка води към източника, където е пълният текст.</p><p>Това е информация, не финансов съвет и не сигнал за сделка.</p></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),TZ='Europe/Sofia';
+const nb=t=>String(t).replace(/(\d) (?=\d{3}(?!\d)|\$|млрд|млн|ч\.)/g,'$1\u00a0').replace(/(\d)–(?=\d)/g,'$1\u2060–\u2060');
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=nb(x);return e};
+const fmt=(d,o)=>new Intl.DateTimeFormat('bg-BG',{timeZone:TZ,...o}).format(new Date(d));
+const hm=d=>fmt(d,{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).replace(/\s*ч\.?/,'');
+const dm=d=>fmt(d,{day:'numeric',month:'long'});
+const key=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(d));
+const when=d=>{const k=key(d),n=Date.now();return(k===key(n)?'днес':k===key(n-864e5)?'вчера':k===key(n+864e5)?'утре':dm(d))+', '+hm(d)+' ч.'};
+const link=(n,u)=>{if(!/^https:\/\//.test(u||''))return el('span','',n);const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';return a};
+const pct=v=>(v>0?'+':v<0?'−':'')+String(+Math.abs(v).toFixed(2)).replace('.',',')+'%';
+const CATS=[['all','Всички'],['fx','Валути'],['gold','Злато и сребро'],['oil','Петрол'],['idx','Индекси и акции'],['crypto','Крипто']];
+const names=c=>(c||[]).map(k=>(CATS.find(x=>x[0]===k)||[])[1]).filter(Boolean).join(', ');
+let D,cat='all';try{cat=localStorage.getItem('pn-cat')||'all'}catch{}
+const why=t=>{const p=el('p','why');p.append(el('b','','Защо е важно: '),t);return p};
+const meta=n=>{const m=el('div','meta');if(n.impact>=3)m.append(el('span','hot','Силно влияние'));m.append(el('span','',when(n.time)),el('span','',names(n.cat)));return m};
+const src=n=>{const p=el('p','src','Източник: ');p.append(link(n.source,n.url));return p};
+const news=()=>{const L=$('list');L.replaceChildren();
+ const A=D.news.filter(n=>cat==='all'?n.id!==D.lead:(n.cat||[]).includes(cat));
+ for(const n of A){const a=el('article');a.append(meta(n),el('h3','',n.title),el('p','',n.text));if(n.why)a.append(why(n.why));a.append(src(n));L.append(a)}
+ if(!A.length)L.append(el('p','dim','Няма важна новина за този пазар в момента.'));
+ for(const b of $('f').children)b.setAttribute('aria-pressed',b.dataset.c===cat)};
+const next=()=>{const old=(Date.now()-new Date(D.updated))/36e5;$('stale').hidden=old<14;$('stale').querySelector('p').textContent='Внимание: новините не са обновявани от '+Math.floor(old)+' часа.';const e=(D.calendar||[]).filter(x=>!x.allday&&new Date(x.time)>Date.now()&&x.impact>=2).sort((a,b)=>new Date(a.time)-new Date(b.time))[0];const N=$('next');N.hidden=!e;if(!e)return;
+ const m=Math.round((new Date(e.time)-Date.now())/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
+ N.replaceChildren(el('span','dim','Следващото важно събитие след'),el('b','',d?d+' д. '+h+' ч.':h?h+' ч. '+m%60+' мин.':m+' мин.'),el('span','',e.title))};
+const draw=()=>{
+ $('upd').textContent='Обновено '+when(D.updated)+(new Date(D.next_update)>Date.now()?' Следващо обновяване: '+when(D.next_update):'');
+ $('note').hidden=!D.note;$('note').querySelector('p').textContent=D.note||'';
+ const l=D.news.find(n=>n.id===D.lead)||D.news[0];if(l){D.lead=l.id;$('lead').replaceChildren(meta(l),el('h2','',l.title),el('p','',l.text));if(l.why)$('lead').append(why(l.why));$('lead').append(Object.assign(src(l),{style:'margin-top:14px'}))}
+ const mx=Math.max(1,...D.board.map(b=>Math.abs(b.chg)));$('board').replaceChildren(...D.board.map(b=>{const r=el('div','row'),n=el('div','n',b.name);n.append(el('small','',b.price),el('small','','към '+b.asof));const t=el('div','bar'),i=el('i',b.chg<0?'d':'u');i.style.width=Math.abs(b.chg)/mx*49+'%';if(b.chg)t.append(i);r.title=b.name+' '+b.price+' ('+pct(b.chg)+'), към '+b.asof+', '+b.source;r.append(n,t,el('div','c',pct(b.chg)));return r}));
+ const s=el('p','dim','Източници: ');s.style.marginTop='12px';const seen=new Set;for(const b of D.board)if(!seen.has(b.source)){if(seen.size)s.append(', ');seen.add(b.source);s.append(link(b.source,b.url))}$('board').append(s);
+ $('f').replaceChildren(...CATS.map(([k,n])=>{const b=el('button','',n);b.type='button';b.id='f-'+k;b.dataset.c=k;b.onclick=()=>{cat=k;try{localStorage.setItem('pn-cat',k)}catch{}news()};return b}));news();
+ const C=$('cal');C.replaceChildren();let k='';for(const e of [...(D.calendar||[])].sort((a,b)=>new Date(a.time)-new Date(b.time))){if(key(e.time)<key(Date.now()))continue;if(key(e.time)!==k){k=key(e.time);const t=fmt(e.time,{weekday:'long',day:'numeric',month:'long'});C.append(el('div','day',t[0].toUpperCase()+t.slice(1)))}
+  const r=el('div','ev'+(!e.allday&&new Date(e.time)<Date.now()?' past':'')),b=el('div');b.append(el('div',e.impact>=3?'hot':'',e.title));const p=el('p','',(e.note?e.note+' ':''));if(e.forecast)p.append('Прогноза: '+e.forecast+'. ');if(e.prev)p.append('Предишно: '+e.prev+'. ');if(e.url)p.append(link(e.source||'Източник',e.url));b.append(p);r.append(el('time','',e.allday?'цял ден':hm(e.time)),b);C.append(r)}
+ $('rates').replaceChildren(...(D.rates||[]).map(r=>{const d=el('div');d.append(el('span','',r.bank),el('b','',r.rate));const p=el('p','dim',r.last+' Следващо решение: '+r.next+'. ');p.append(link(r.source,r.url));d.append(p);return d}));
+ next()};
+const load=()=>fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(D&&D.updated===j.updated)return;D=j;draw()}).catch(()=>{if(!D)$('upd').textContent='Новините не се заредиха. Опресни страницата.'});
+load();setInterval(()=>D&&next(),3e4);setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load());
+}
+</script></body></html>
