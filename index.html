@@ -18,7 +18,7 @@ a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #
 header{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:8px 28px;min-height:60px}
 header h1{display:flex;align-items:center;gap:10px;font:900 28px/1 var(--big);white-space:nowrap}header svg{width:34px;height:34px;flex:none}
 nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;font-weight:600;padding-block:14px}nav a:hover{text-decoration:underline}
-#upd{margin-left:auto;text-align:right;color:var(--soft);font-size:14px;line-height:1.3}
+#upd{margin-left:auto;text-align:right;white-space:nowrap;color:var(--soft);font-size:14px;line-height:1.3}
 #live{min-height:46px;color-scheme:light}#live iframe{display:block}
 #stale{background:#fff;color:#000;font-weight:700}#stale p,#note p{padding-block:10px}#note{background:var(--panel)}
 #ring{position:relative;background:var(--win)}
@@ -54,6 +54,7 @@ summary i{grid-area:1/2/3/3;align-self:center;width:14px;height:14px;border:soli
 #rates{display:grid;gap:26px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}#rates .big{display:block;font-size:58px;margin-block:4px 6px}
 footer{color:var(--soft);font-size:15px;padding-block:28px 44px;display:grid;gap:8px}footer p{max-width:80ch}
 @media(max-width:760px){header{flex-wrap:wrap;gap:0 20px;padding-block:10px 0;position:static}header h1{font-size:26px}#upd{font-size:13px}nav{order:3;width:100%;gap:20px}nav a{padding-block:9px 11px}summary h3{font-size:19px}}@media(max-width:380px){header h1{font-size:22px;gap:8px}header.w{column-gap:8px}#upd{font-size:12px}}
+@media(max-width:999px){#tiles button:nth-child(3n+1){padding-left:var(--g)}}
 @media(min-width:1000px){
 #ring{height:350px;overflow:hidden;background:var(--edge)}#ring #bull,#ring #bear,#ring.r #bull{display:block}#f{flex-wrap:wrap}#tiles{position:absolute;inset:0;grid-template-columns:repeat(9,minmax(0,1fr));margin:0;padding-inline:var(--g)}
 #tiles button{padding:0 8px 20px 14px;border-left:1px solid rgba(0,0,0,.28)}#tiles b{font-size:clamp(32px,3vw,40px);margin-block:2px 3px}
@@ -114,7 +115,7 @@ const chart=()=>{const b=D.board.find(x=>x.name===mk)||D.board[0];if(!b)return;f
  $('cname').textContent=b.name+' на живо';const p=$('cprice');p.replaceChildren(el('span','','При обновяването: '+b.price+' ('+pct(b.chg)+'), '+b.asof+'. Източник: '));p.append(link(b.source,b.url));
  if(shown===b.name)return;shown=b.name;const c=$('chart');c.replaceChildren();if(!TV[b.name]){c.append(el('p','dim','За този пазар няма графика.'));return}
  const o=el('div','tradingview-widget-container'),i=el('div','tradingview-widget-container__widget'),s=el('script');o.style.height=i.style.height='100%';s.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';s.async=true;
- s.textContent=JSON.stringify({symbols:[[b.name,TV[b.name]+'|1M']],chartOnly:false,width:'100%',height:'100%',locale:'en',colorTheme:'dark',autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'12',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'candlesticks',backgroundColor:'#15171d',gridLineColor:'rgba(255,255,255,.06)',upColor:'#4d7bff',downColor:'#f0405c',borderUpColor:'#4d7bff',borderDownColor:'#f0405c',wickUpColor:'#4d7bff',wickDownColor:'#f0405c',dateRanges:['1d|5','1m|60','3m|1D','12m|1W','all|1M']});
+ s.textContent=JSON.stringify({symbols:[[b.name,TV[b.name]+'|1M']],chartOnly:false,width:'100%',height:'100%',locale:'en',colorTheme:'dark',autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'12',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'candlesticks',backgroundColor:'#15171d',gridLineColor:'rgba(255,255,255,.06)',upColor:'#4d7bff',downColor:'#f0405c',borderUpColor:'#4d7bff',borderDownColor:'#f0405c',wickUpColor:'#4d7bff',wickDownColor:'#f0405c',dateRanges:['1d|15','1m|240','3m|1D','12m|1W','all|1M']});
  o.append(i,s);c.append(o)};
 const pick=(n,go)=>{mk=n;put('pn-mk',n);chart();if(go)$('charts').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 const mix=(a,b,t)=>'color-mix(in srgb,var(--'+a+') '+Math.round(t*100)+'%,var(--'+b+'))';
