@@ -38,6 +38,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 #wm{position:absolute;inset:0 66px 110px 0;display:grid;place-items:center;pointer-events:none}#wm img{width:min(78%,82vh,620px);max-height:100%;object-fit:contain;opacity:.13}#back{position:absolute;right:76px;bottom:120px;z-index:4;background:var(--hi);font-weight:600;font-size:14px;min-height:34px;padding:0 14px;box-shadow:0 4px 16px #000}#back:hover{background:#30343f}
 #bar{position:absolute;top:10px;left:50%;transform:translateX(-50%);background:var(--hi);display:flex;align-items:center;gap:2px;padding:4px;border-radius:6px;z-index:3;box-shadow:0 6px 24px #000}
 #bar button{min-width:32px;height:32px;display:grid;place-items:center}#bar button:hover{background:#30343f}#bar .c i{width:18px;height:18px;border-radius:50%;display:block}#bar .on{outline:2px solid #fff;outline-offset:-3px}
+#tip{position:absolute;z-index:7;max-width:min(360px,80%);background:#1d2029;color:#e6e9f0;border:1px solid #30343f;border-radius:4px;padding:7px 10px;font-size:13px;line-height:1.35;white-space:pre-wrap;pointer-events:none}
+#calc{position:absolute;right:76px;top:10px;z-index:5;background:#12151d;color:#cfd4df;border:1px solid #30343f;border-radius:4px;padding:5px 10px;font-size:13px;pointer-events:none}
 #msg{position:absolute;left:12px;bottom:40px;background:#fff;color:#000;font-weight:600;padding:9px 14px;border-radius:4px;z-index:6;max-width:min(440px,90%)}
 #list{grid-area:list;border-left:1px solid var(--line);display:flex;flex-direction:column;background:var(--bg)}
 #q{margin:8px;padding:0 12px;min-height:40px;background:var(--hi);border:0;border-radius:4px;font-size:16px}#rows{overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:#30343f #000}
@@ -62,12 +64,12 @@ dialog .act{display:flex;gap:8px;justify-content:flex-end}dialog .act button{min
 <div id="app" hidden>
 <div id="top"><a id="home" href="../" title="Към новините"><img src="../icon-96.png" alt="Към новините"></a><button id="sym" title="Смени пазара"></button><span id="px"></span><span class="sep"></span><span id="tf"></span><span class="sep"></span><select id="ct" aria-label="Вид графика"><option value="candle_solid">Свещи</option><option value="candle_up_stroke">Кухи свещи</option><option value="ohlc">Барове</option><option value="area">Линия</option></select><button id="bind">Индикатори</button><button id="bcode">Моят код</button><button id="bshot" title="Копирай снимка на графиката">Снимка</button><button id="bset">Настройки</button><button id="blist">Пазари</button></div>
 <div id="tools" role="toolbar" aria-label="Чертане"></div>
-<div id="mid"><div id="wm" aria-hidden="true"><img src="wm.webp" alt=""></div><div id="k"></div><div id="tv" hidden></div><button id="back" hidden title="Връща последната свещ и автоматичната скала">Върни графиката</button><div id="bar" hidden></div><div id="msg" role="status" hidden></div></div>
+<div id="mid"><div id="wm" aria-hidden="true"><img src="wm.webp" alt=""></div><div id="k"></div><div id="tv" hidden></div><button id="back" hidden title="Връща последната свещ и автоматичната скала">Върни графиката</button><div id="bar" hidden></div><div id="calc" role="status" hidden>Смятам индикатора…</div><div id="tip" role="tooltip" hidden></div><div id="msg" role="status" hidden></div></div>
 <div id="st"><span id="live"></span><span id="age"></span><span id="cd"></span><span id="lag"></span><span id="note" hidden>Графика от TradingView: рисунките не се пазят и „Моят код“ не работи тук.</span><button id="btv"></button></div>
 <aside id="list"><div style="display:flex"><input id="q" type="search" placeholder="Търси: SOL, TSLA, DAX" autocomplete="off" style="flex:1"><button id="lx" style="display:none" aria-label="Затвори списъка">✕</button></div><div id="rows"></div></aside>
 <section id="code" hidden><div id="cbar"><select id="scr" aria-label="Моите кодове"></select><button class="go" id="run">Пусни на графиката</button><button id="snew">Нов</button><button id="sdel">Изтрий</button><span style="flex:1"></span><button id="cx">Затвори</button></div><div id="ed"><div id="ln"></div><pre aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Код на Pine"></textarea></div><div id="out"></div></section>
 </div>
 <div id="fly" hidden></div>
 <dialog id="dlg"></dialog>
-<script src="lib/klinecharts.min.js"></script><script src="pine-draw.js?5"></script><script src="examples.js?2"></script><script src="draw-tools.js?1"></script><script src="app.js?10"></script>
+<script src="lib/klinecharts.min.js"></script><script src="pine-draw.js?6"></script><script src="examples.js?2"></script><script src="draw-tools.js?1"></script><script src="app.js?11"></script>
 </body></html>
