@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-25T18:27:44+02:00",
- "next_update": "2026-12-25T19:41:00+02:00",
+ "updated": "2026-12-25T19:46:54+02:00",
+ "next_update": "2026-12-25T21:41:00+02:00",
  "note": "Коледа е: борсите в САЩ са затворени и отварят пак в понеделник, 28 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
    "name": "Биткойн",
-   "price": "около 50 200 $",
-   "chg": 4,
-   "asof": "25.12, 14:24",
-   "source": "FX Leaders",
-   "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/"
+   "price": "49 433 $",
+   "chg": 2.4,
+   "asof": "25.12, 16:38",
+   "source": "MLQ.ai",
+   "url": "https://mlq.ai/news/bitcoin-tops-50000-on-christmas-day-then-slips-back-below-it"
   },
   {
    "name": "Етер",
-   "price": "1 595 $",
-   "chg": 1.4,
-   "asof": "25.12, 11:55",
-   "source": "CryptoTicker",
-   "url": "https://cryptoticker.io/en/crypto-market-december-25-2026/"
+   "price": "1 575,83 $",
+   "chg": 1.0,
+   "asof": "25.12, 16:38",
+   "source": "MLQ.ai",
+   "url": "https://mlq.ai/news/bitcoin-tops-50000-on-christmas-day-then-slips-back-below-it"
   },
   {
    "name": "Злато",
@@ -86,11 +86,11 @@
   },
   {
    "name": "USD/JPY",
-   "price": "161,90",
-   "chg": -0.04,
-   "asof": "24.12, край",
-   "source": "Global View",
-   "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
+   "price": "161,80",
+   "chg": -0.06,
+   "asof": "25.12, 15:06",
+   "source": "FX Leaders",
+   "url": "https://www.fxleaders.com/news/2026/12/25/usd-jpy-forecast-dollar-capped-at-161-98-as-record-budget-offsets-tokyo-cpi/"
   },
   {
    "name": "EUR/USD",
@@ -145,17 +145,30 @@
    "url": "https://gulfnews.com/uae/middle-east-war-trump-claims-us-controls-irans-oil-and-hormuz-as-tehran-says-three-us-drones-downed-1.500795685"
   },
   {
-   "id": "btc-50k-1225",
+   "id": "btc-under50k-1225",
    "cat": [
     "crypto"
    ],
    "impact": 2,
-   "time": "2026-12-25T14:24:00+02:00",
-   "title": "Биткойн отново е около 50 000 $ след изтичането на опции за 9 млрд. $",
-   "text": "Цената беше около 50 200 $, с близо 4% нагоре за 24 часа. Опциите на борсата Deribit изтекоха днес в 10:00 ч. наше време.",
-   "why": "Това бяха около 41% от всички отворени опции за биткойн в Deribit. По празниците пазарът е тънък и движенията могат да са по-резки.",
-   "source": "FX Leaders",
-   "url": "https://www.fxleaders.com/news/2026/12/25/bitcoin-price-tests-50000-after-9bn-christmas-options-expiry/"
+   "time": "2026-12-25T16:43:00+02:00",
+   "title": "Биткойн мина 50 000 $, но следобед се върна под тях",
+   "text": "На борсата Coinbase цената стигна около 50 700 $. За последно беше над 50 000 $ на 10 декември. В 16:38 ч. вече беше 49 433 $, с около 2,4% нагоре за 24 часа.",
+   "why": "Сутринта изтекоха опции за биткойн за около 9,5 млрд. $. По празниците се търгува малко и движенията може да са по-резки.",
+   "source": "MLQ.ai",
+   "url": "https://mlq.ai/news/bitcoin-tops-50000-on-christmas-day-then-slips-back-below-it"
+  },
+  {
+   "id": "japan-budget-1225",
+   "cat": [
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-25T06:00:00+02:00",
+   "title": "Правителството на Япония одобри рекорден бюджет от 151,7 трлн. йени",
+   "text": "Той е с около 24% по-голям от сегашния. Новите държавни облигации ще са за 39,5 трлн. йени. Парламентът още трябва да го гласува.",
+   "why": "Тревогите за държавния дълг са една от причините йената да е слаба. Доларът беше около 161,96 йени.",
+   "source": "Storm Media",
+   "url": "https://world.storm.mg/articles/1194416"
   },
   {
    "id": "tokyo-cpi-1225",
@@ -252,16 +265,18 @@
    "impact": 2,
    "title": "САЩ: търговия със стоки, ноември",
    "note": "За долара.",
-   "source": "Investrade",
-   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+   "source": "Admiral Markets",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026",
+   "prev": "-149,7 млрд. $"
   },
   {
    "time": "2026-12-29T16:00:00+02:00",
    "impact": 1,
    "title": "САЩ: цени на жилищата, октомври",
    "note": "За долара.",
-   "source": "Investrade",
-   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+   "source": "Globe and Mail през Finwire",
+   "url": "https://finwire.io/news/stock-markets-news/calendar-what-investors-need-to-know-for-the-week-ahead-51",
+   "forecast": "+2,4% за година"
   },
   {
    "time": "2026-12-30T16:45:00+02:00",
@@ -292,16 +307,19 @@
    "impact": 2,
    "title": "Китай: PMI индекси, декември",
    "note": "За петрола и азиатските борси.",
-   "source": "LiteFinance",
-   "url": "https://www.litefinance.org/blog/analysts-opinions/weekly-economic-calendar-for-28122026-03012027/"
+   "source": "Admiral Markets",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026",
+   "prev": "49,4 (промишленост)"
   },
   {
    "time": "2026-12-31T15:30:00+02:00",
    "impact": 2,
    "title": "САЩ: молби за помощ при безработица",
    "note": "За долара и златото.",
-   "source": "Investrade",
-   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+   "source": "Globe and Mail през Finwire",
+   "url": "https://finwire.io/news/stock-markets-news/calendar-what-investors-need-to-know-for-the-week-ahead-51",
+   "prev": "181 000",
+   "forecast": "185 000"
   },
   {
    "time": "2027-01-01T00:00:00+02:00",
@@ -371,5 +389,15 @@
    "url": "https://fxnx.com/en/blog/boj-december-decision-recap-what-announced-how-yen-moved"
   }
  ],
- "discord_sent": ["chip-bill-1225", "truce-1225", "oil-hormuz-1225", "btc-50k-1225", "tokyo-cpi-1225"]
+ "discord_sent": [
+  "chip-bill-1225",
+  "truce-1225",
+  "oil-hormuz-1225",
+  "btc-50k-1225",
+  "tokyo-cpi-1225",
+  "btc-under50k-1225",
+  "japan-budget-1225",
+  "gold-1224",
+  "wallst-1224"
+ ]
 }
