@@ -32,7 +32,9 @@ const loader={
  getBars({type,timestamp,symbol,callback}){if(type==='backward'||type==='update')return callback([],false);const s=symbol.ticker,f=tf,q='klines?symbol='+encodeURIComponent(s)+'&interval='+f+'&limit=1000'+(type==='forward'?'&endTime='+(timestamp-1):'');
   const go=(n=0)=>J(REST+q).then(a=>{if(s!==sym||f!==tf)return;callback(a.map(kl),{forward:a.length>=1000,backward:false});onBars(type)}).catch(()=>{if(s!==sym||f!==tf)return;live(false,'Няма връзка');if(n===1)say('Данните за '+nm(s)+' не се заредиха. Опитвам пак.');setTimeout(()=>go(n+1),Math.min(20000,2000*(n+1)))});go()},
  subscribeBar({symbol,callback}){const s=symbol.ticker,f=tf,push=k=>{if(s===sym&&f===tf){callback(k);onTick(k)}},refill=()=>J(REST+'klines?symbol='+encodeURIComponent(s)+'&interval='+f+'&limit=60').then(a=>{const l=chart.getDataList().at(-1);a.map(kl).filter(k=>!l||k.timestamp>=l.timestamp).forEach(push)}).catch(()=>{});
-  ks&&ks.close();const w=sock(WS+s.toLowerCase()+'@kline_'+f,m=>{const k=m.k;if(!k)return;live(true,'На живо');push({timestamp:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v,turnover:+k.q})},refill);
+  ks&&ks.close();let b=null,end=0,q=false;const S=s.toLowerCase(),flush=()=>{q=false;if(b)push({...b})},w=sock(WS+S+'@kline_'+f+'/'+S+'@aggTrade',m=>{const k=m.k;
+   if(k){live(true,'На живо');b={timestamp:k.t,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v,turnover:+k.q};end=k.T}else if(m.e==='aggTrade'&&b&&m.T>=b.timestamp&&m.T<=end){const p=+m.p;b.close=p;b.high=Math.max(b.high,p);b.low=Math.min(b.low,p)}else return;
+   if(!q){q=true;setTimeout(flush,80)}},()=>{b=null;refill()});
   const t=setInterval(()=>{if(w.age()>12000)J(REST+'klines?symbol='+encodeURIComponent(s)+'&interval='+f+'&limit=2').then(a=>{live(true,'На живо');a.map(kl).filter(k=>k.timestamp>=(chart.getDataList().at(-1)||k).timestamp).forEach(push)}).catch(()=>live(false,'Няма връзка'))},5000);ks={close(){clearInterval(t);w.close()}}},
  unsubscribeBar(){ks&&ks.close();ks=null}};
 
@@ -54,7 +56,7 @@ function makeChart(){klinecharts.registerLocale('bg',{time:'Време: ',open:'
  new ResizeObserver(()=>chart.resize()).observe($('mid'))}
 const per=()=>{const t=TFS.find(x=>x[0]===tf);return{type:t[2],span:t[3]}};
 function go(s,f){const ns=s!==undefined&&s!==sym;if(s)sym=s;if(f)tf=f;LS.set('sym',sym);LS.set('tf',tf);head();for(const r of document.querySelectorAll('.r'))r.classList.toggle('on',r.dataset.s===sym);hideBar();tool(null);
- const tv=isTV(sym);$('tv').hidden=!tv;$('k').style.visibility=tv?'hidden':'';$('wm').hidden=tv;$('tools').style.opacity=tv?.35:'';
+ const tv=isTV(sym);$('tv').hidden=!tv;$('k').style.visibility=tv?'hidden':'';$('wm').hidden=tv;$('app').classList.toggle('tv',tv);
  if(tv){ks&&ks.close();ks=null;live(true,'TradingView');return tvChart()}$('tv').replaceChildren();if(!chart)return;live(false,'Зареждам');barCol.clear();bars0=false;quiet=true;chart.removeOverlay({groupId:'draw'});quiet=false;for(const i of inds)i.R=null;
  const dp=(tick.get(sym)||{dp:2}).dp,c=chart.getSymbol(),p=per(),o=chart.getPeriod();
  if(!c){chart.setSymbol({ticker:sym,pricePrecision:dp,volumePrecision:0});chart.setPeriod(p);chart.setDataLoader(loader)}else if(c.ticker!==sym){if(o.type!==p.type||o.span!==p.span){chart.setPeriod(p)}chart.setSymbol({ticker:sym,pricePrecision:dp,volumePrecision:0})}else if(o.type!==p.type||o.span!==p.span)chart.setPeriod(p);else chart.resetData()}
