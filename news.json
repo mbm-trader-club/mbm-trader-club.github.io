@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-25T21:45:58+02:00",
- "next_update": "2026-12-25T23:41:00+02:00",
- "note": "Коледа е: борсите в САЩ са затворени и отварят пак в понеделник, 28 декември. Крипто се търгува нормално.",
+ "updated": "2026-12-25T23:46:56+02:00",
+ "next_update": "2026-12-26T07:41:00+02:00",
+ "note": "Коледа е: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
@@ -159,6 +159,20 @@
    "url": "https://www.iranintl.com/en/202612259060"
   },
   {
+   "id": "finland-missile-1225",
+   "cat": [
+    "idx",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-25T17:10:00+02:00",
+   "title": "Финландия: сваленият обект най-вероятно е руска крилата ракета",
+   "text": "Обектът е свален в сряда над гора в централна Финландия, няма пострадали. Според президента Стуб това най-вероятно е въоръжена ракета Kh-101, но засега нищо не показва, че Финландия е била цел. Руският посланик е извикан за обяснение, а Кремъл чака разследването.",
+   "why": "Финландия е в НАТО и такъв случай засилва тревогата за войната. Борсите в Европа и САЩ са затворени за Коледа, затова реакция на индексите още не се вижда.",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile"
+  },
+  {
    "id": "btc-under50k-1225",
    "cat": [
     "crypto"
@@ -198,16 +212,18 @@
    "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
   },
   {
-   "id": "asia-1225",
+   "id": "ua-truce-end-1225",
    "cat": [
+    "oil",
     "idx"
    ],
    "impact": 1,
-   "time": "2026-12-25T06:34:00+02:00",
-   "title": "Япония и Китай надолу в тънка коледна търговия",
-   "text": "Nikkei 225 загуби 0,6% до 60 247,34, а Шанхай 0,4% до 3 568,51. Повечето други борси в Азия не работиха.",
-   "source": "AP",
-   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+   "time": "2026-12-25T23:33:00+02:00",
+   "title": "Коледното примирие между Русия и Украйна изтече без удължаване",
+   "text": "Двудневната пауза с посредник САЩ свърши в 23:01 ч. Двете страни се обвиняват в стотици и хиляди нарушения. Киев искаше тя да продължи, но според Кремъл това не е обсъждано.",
+   "why": "Договорени са още две паузи: около Нова година и около православната Коледа.",
+   "source": "Pollar",
+   "url": "https://pollar.news/en/event/russia-ukraine-christmas-truce-ends"
   },
   {
    "id": "gold-1224",
@@ -249,20 +265,6 @@
    "why": "Фед вече вдигна лихвата до 4,00–4,25% на 9 декември. Пазарът дава около 85% шанс за ново вдигане на 27 януари (CME FedWatch).",
    "source": "Babypips",
    "url": "https://www.babypips.com/news/headline-us-core-pce-november-2026-yearly-rate-q3-gdp"
-  },
-  {
-   "id": "cci-1222",
-   "cat": [
-    "fx",
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-22T17:00:00+02:00",
-   "title": "Американците са по-песимистични: доверието падна до 92,2",
-   "text": "Индексът на потребителското доверие за декември е 92,2 при очаквани 102,0 и 102,4 месец по-рано.",
-   "why": "Потребителите движат голяма част от американската икономика. Числото е далеч под прогнозата.",
-   "source": "investingLive",
-   "url": "https://investinglive.com/news/us-december-consumer-confidence-vs-102-0-expected/"
   }
  ],
  "calendar": [
@@ -279,9 +281,10 @@
    "impact": 2,
    "title": "САЩ: търговия със стоки, ноември",
    "note": "За долара.",
-   "source": "Admiral Markets",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026",
-   "prev": "-149,7 млрд. $"
+   "source": "Finviz",
+   "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-28",
+   "prev": "-149,7 млрд. $",
+   "forecast": "-145,8 млрд. $"
   },
   {
    "time": "2026-12-29T16:00:00+02:00",
@@ -297,8 +300,10 @@
    "impact": 2,
    "title": "САЩ: Chicago PMI, декември",
    "note": "За долара и индексите.",
-   "source": "Investrade",
-   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
+   "source": "Finviz",
+   "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-28",
+   "prev": "57,4",
+   "forecast": "56,6"
   },
   {
    "time": "2026-12-30T17:30:00+02:00",
@@ -414,6 +419,7 @@
   "gold-1224",
   "wallst-1224",
   "coinbase-hack-1225",
-  "iran-threat-1225"
+  "iran-threat-1225",
+  "finland-missile-1225"
  ]
 }
