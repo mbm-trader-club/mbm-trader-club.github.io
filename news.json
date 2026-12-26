@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-26T21:46:50+02:00",
- "next_update": "2026-12-26T23:41:00+02:00",
+ "updated": "2026-12-26T23:47:33+02:00",
+ "next_update": "2026-12-27T07:41:00+02:00",
  "note": "Почивни дни: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
    "name": "Биткойн",
-   "price": "49 333 $",
-   "chg": -0.3,
-   "asof": "26.12, 17:00",
-   "source": "NewsBTC",
-   "url": "https://www.newsbtc.com/bitcoin-news/bitcoin-whales-paper-losses-50000/"
+   "price": "49 385 $",
+   "chg": -0.07,
+   "asof": "26.12, 23:06",
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/investing/82538"
   },
   {
    "name": "Етер",
-   "price": "1 573 $",
-   "chg": -2.13,
-   "asof": "26.12, 14:54",
-   "source": "CoinGlass",
-   "url": "https://www.coinglass.com/currencies/ETH"
+   "price": "1 578 $",
+   "chg": 0.21,
+   "asof": "26.12, 23:06",
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/investing/82538"
   },
   {
    "name": "Злато",
@@ -132,6 +132,21 @@
    "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
   },
   {
+   "id": "poland-drone-1226",
+   "cat": [
+    "idx",
+    "gold",
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-26T23:03:00+02:00",
+   "title": "Руски дрон влезе в Полша и падна, няма ранени",
+   "text": "Според полската армия това стана в събота вечерта. Дронът е летял над страната около 2 минути и половина и е паднал далеч от сгради, на 13 км южно от Хрубешов. Щети няма.",
+   "why": "Полша е в НАТО. Според министъра на отбраната всичко сочи, че украинската армия е смутила полета на дрона. В петък Финландия съобщи, че свален над нея обект е много вероятно руска крилата ракета.",
+   "source": "Reuters през Yahoo",
+   "url": "https://www.yahoo.com/news/world/articles/poland-says-russian-drone-crashed-210331292.html"
+  },
+  {
    "id": "iraq-alert-1226",
    "cat": [
     "oil",
@@ -186,21 +201,6 @@
    "why": "Над 90% от колите, направени в Канада, отиват в САЩ. Новината може да раздвижи акциите на автомобилните компании и канадския долар. Посланикът на САЩ в Канада допуска отлагане, ако има напредък.",
    "source": "IBTimes India",
    "url": "https://www.ibtimes.co.in/trump-faces-new-year-deadline-canada-tariffs-909495"
-  },
-  {
-   "id": "kyiv-toll-1226",
-   "cat": [
-    "idx",
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-26T12:12:00+02:00",
-   "title": "Един загинал и 13 ранени в Киев след края на коледното примирие",
-   "text": "Русия е пуснала през нощта балистични ракети и 73 дрона, 56 от тях са свалени според Украйна. Москва казва, че е ударила топлоелектрическа централа. Финландия разследва второ вероятно нарушение на въздушното си пространство от руски самолет, късно на 25 декември.",
-   "why": "Това намалява надеждите за по-дълго спиране на войната, а Финландия е в НАТО. Договорени са още две паузи: от 31 декември до 2 януари и от 6 до 8 януари.",
-   "source": "AP през ABC News",
-   "url": "https://abcnews.com/International/wireStory/russia-hits-kyiv-after-christmas-truce-ends-finland-139184061"
   },
   {
    "id": "coinbase-hack-1225",
@@ -462,6 +462,7 @@
   "iraq-embassy-tankers-1226",
   "iraq-alert-1226",
   "riyadh-deaths-1226",
-  "canada-tariffs-1226"
+  "canada-tariffs-1226",
+  "poland-drone-1226"
  ]
 }
