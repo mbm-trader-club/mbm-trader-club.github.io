@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-26T07:47:24+02:00",
- "next_update": "2026-12-26T10:41:00+02:00",
+ "updated": "2026-12-26T10:46:37+02:00",
+ "next_update": "2026-12-26T13:41:00+02:00",
  "note": "Почивни дни: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
    "name": "Биткойн",
-   "price": "49 053 $",
-   "chg": -1.02,
-   "asof": "26.12, 07:06",
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/82454"
+   "price": "49 007 $",
+   "chg": -1.35,
+   "asof": "26.12, 08:00",
+   "source": "CoinCodex",
+   "url": "https://coincodex.com/article/97530/daily-market-update-for-december-26-2026"
   },
   {
    "name": "Етер",
-   "price": "1 561 $",
-   "chg": -0.56,
-   "asof": "26.12, 07:06",
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/82454"
+   "price": "1 566 $",
+   "chg": -0.53,
+   "asof": "26.12, 10:24",
+   "source": "OKX",
+   "url": "https://www.okx.com/en-us/price/ethereum-eth"
   },
   {
    "name": "Злато",
@@ -145,18 +145,17 @@
    "url": "https://sabq.org/en/article/tanker-struck-by-unknown-projectile-northeast-of-jubail-fire-extinguished-and"
   },
   {
-   "id": "iran-threat-1225",
+   "id": "ras-isa-1225",
    "cat": [
-    "oil",
-    "idx"
+    "oil"
    ],
    "impact": 2,
-   "time": "2026-12-25T13:18:00+02:00",
-   "title": "Иран заплашва петрола от Залива и AI центровете, ако САЩ ударят отново",
-   "text": "Говорител на Революционната гвардия каза в петък, че при нов удар светът ще загуби 25 млн. барела петрол на ден за години. Заплахата е и за американските инвестиции в AI центрове в региона.",
-   "why": "Това е заплаха с условие, а не нов удар. Тръмп казва, че няма непосредствен план за атака. Brent затвори в четвъртък на 90,80 $.",
-   "source": "Iran International",
-   "url": "https://www.iranintl.com/en/202612259060"
+   "time": "2026-12-25T21:19:00+02:00",
+   "title": "Въздушен удар по кораб с гориво в йеменското пристанище Рас Иса",
+   "text": "Корабът е ударен в петък, докато е разтоварвал гориво. Телевизията на хусите съобщава за 2 загинали и 10 ранени по първи данни и обвинява Саудитска Арабия. Водената от нея коалиция казва само, че взема мерки да пази цивилните.",
+   "why": "През Рас Иса влиза голяма част от горивото за районите на хусите. Те вече заплашиха саудитските пристанища на Червено море и призоваха корабите да напуснат. Петролът не се търгува през уикенда.",
+   "source": "Reuters през Devdiscourse",
+   "url": "https://www.devdiscourse.com/article/international/4025915-vessel-was-struck-at-yemens-ras-isa-port-yemeni-government-military-sources-say"
   },
   {
    "id": "kyiv-strike-1226",
@@ -269,6 +268,15 @@
   }
  ],
  "calendar": [
+  {
+   "time": "2026-12-27T03:30:00+02:00",
+   "impact": 1,
+   "title": "Китай: печалби на промишлените фирми, ноември",
+   "note": "За азиатските борси.",
+   "source": "Rio Times",
+   "url": "https://www.riotimesonline.com/global-economy-briefing-december-26-2026",
+   "prev": "+16%"
+  },
   {
    "time": "2026-12-28T01:50:00+02:00",
    "impact": 1,
@@ -425,6 +433,7 @@
   "btc-under49k-1226",
   "tanker-jubail-1225",
   "kyiv-strike-1226",
-  "finland-airspace-1226"
+  "finland-airspace-1226",
+  "ras-isa-1225"
  ]
 }
