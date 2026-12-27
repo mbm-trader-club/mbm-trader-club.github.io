@@ -17,13 +17,13 @@ mbm.example.com {
 		respond 404
 	}
 
-	# сървърът на клуба: сам проверява входа и ролите при всяка заявка
+	# сървърът на клуба: сам проверява входа и ролите при всяка заявка (вестите от Stripe идват на /api/stripe, с подпис)
 	handle /api/* {
 		reverse_proxy 127.0.0.1:8787
 	}
 
-	# входът: отворен за всички (само екранът „Влез с Discord“)
-	@open path /login /login/ /login/index.html /auth.js /logo.webp /icon-96.png /icon-180.png /share.jpg /favicon.ico
+	# отворени за всички: входът („Влез с Discord“), абонаментът с цените и условията
+	@open path /login /login/ /login/index.html /abonament /abonament/ /abonament/index.html /usloviya /usloviya/ /usloviya/index.html /auth.js /logo.webp /icon-96.png /icon-180.png /share.jpg /favicon.ico
 	handle @open {
 		root * /srv/mbm/site
 		file_server

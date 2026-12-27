@@ -5,6 +5,7 @@
    - роля за сайта (SITE_ROLES): терминал, новини и „Моят код“; празно = всеки член на сървъра;
    - роля за индикатора (PAID_ROLES): платеният индикатор, заедно с ролята за сайта.
    Собственикът (OWNER_IDS) вижда всичко. Без външни пакети: Node 20 или по-нов. Настройки: deploy/README.md.
+   Абонаментите (pay.js): плащане през Stripe и бот, който сам дава и маха ролите; без ключовете е изключено.
    Ключалка на целия сайт: след вход сървърът дава бисквитка (mbm_s, подписана), а Caddy пуска всяка страница и файл само с нея (/api/gate). */
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),zlib=require('node:zlib'),os=require('node:os'),{Worker}=require('node:worker_threads');
@@ -111,7 +112,7 @@ const routes={
  'POST /api/sessions/reset':async(req,w,R,b,res)=>{if(!R.owner)return[403,{ok:false,err:'OWNER'}];KEY=crypto.randomBytes(32);fs.writeFileSync(KEYF,KEY,{mode:0o600});gone.clear();setSess(req,res,w.id);log('sessions reset');return{ok:true}},
 };
 const state=(w,R)=>({ok:true,site:R.site,sub:R.sub,owner:R.owner,name:w.name||'',ready:!!code,ind:code?{name:conf.name||code.name||'',key:codeKey(),title:code.title||''}:null,link:conf.link||'',
-  ...(R.owner?{roles:conf.roles,siteRoles:conf.siteRoles,myRoles:w.roles,code:code?{at:code.at,size:code.code.length,title:code.title||'',name:code.name||''}:null,workers:WORKERS,queue:load()}:{})});
+  ...(R.owner?{roles:conf.roles,siteRoles:conf.siteRoles,myRoles:w.roles,code:code?{at:code.at,size:code.code.length,title:code.title||'',name:code.name||''}:null,workers:WORKERS,queue:load(),pay:pay.info()}:{})});
 Object.assign(routes,{
  'POST /api/run':async(req,w,R,b)=>{if(!R.site)return[403,{ok:false,err:'NOSITE'}];if(!R.sub)return[403,{ok:false,err:'NOSUB'}];if(!code)return[404,{ok:false,err:'NOCODE'}];
   const sym=String(b.sym||'').toUpperCase(),tf=String(b.tf||'');if(!SYM.test(sym)||!okTF(tf))return[400,{ok:false,err:'BAD'}];
@@ -131,6 +132,12 @@ Object.assign(routes,{
   return{ok:true,roles:conf.roles,siteRoles:conf.siteRoles,link,name}}
 });
 
+/* ---------- абонаменти: Stripe и ботът за ролите (pay.js) ---------- */
+const forget=id=>{for(const[k,v]of who)if(v.id===id)who.delete(k)};   // ролите му са сменени: следващата заявка пита Discord наново
+const SITE=(s=>/^https?:\/\/[^\s"<>/]+$/.test(s)?s+'/':'')(String(E.SITE_URL||[...ORIGINS][0]||'').replace(/\/+$/,''));
+const pay=require('./pay.js')({E,DATA,GUILD,SITE,readJ,writeJ,log,forget,cut,siteOk:(id,r)=>rights({s:'in',id,roles:r}).site});
+Object.assign(routes,pay.routes);
+
 const srv=http.createServer(async(req,res)=>{
  const o=req.headers.origin;if(o&&ORIGINS.has(o)){res.setHeader('Access-Control-Allow-Origin',o);res.setHeader('Vary','Origin');res.setHeader('Access-Control-Allow-Headers','Authorization, Content-Type');res.setHeader('Access-Control-Allow-Methods','GET, POST, DELETE, OPTIONS');res.setHeader('Access-Control-Max-Age','600')}
  if(req.method==='OPTIONS'){res.writeHead(204);return res.end()}
@@ -138,9 +145,13 @@ const srv=http.createServer(async(req,res)=>{
  if(u.pathname==='/api/health')return send(req,res,200,{ok:true,ready:!!code,workers:WORKERS});
  if(u.pathname==='/api/gate')return gate(req,res);
  if(req.method==='DELETE'&&u.pathname==='/api/session'){dropSess(req,res);return send(req,res,200,{ok:true})}
+ // без вход: цените (страницата „Абонамент“ е отворена) и вестите от Stripe (с подпис)
+ if(req.method==='GET'&&u.pathname==='/api/plans')return pay.plans(req,res,send).catch(e=>{log('plans',e&&e.message);send(req,res,500,{ok:false,err:'ERROR'})});
+ if(req.method==='POST'&&u.pathname==='/api/stripe')return pay.hook(req,res,send).catch(e=>{log('stripe',e&&e.message);send(req,res,500,{ok:false,err:'ERROR'})});
  if(!f)return send(req,res,404,{ok:false,err:'NOPE'});
  try{const w=await auth(req);if(w.s==='net')return send(req,res,503,{ok:false,err:'DISCORD'});if(w.s!=='in'){if(u.pathname==='/api/session'){dropSess(req,res);if(w.s==='out')cut(w.id)}return send(req,res,401,{ok:false,err:w.s==='out'?'OUT':'LOGIN'})}
+  if(u.pathname==='/api/session'||u.pathname==='/api/sub')await pay.touch(w);
   const b=req.method==='POST'?await body(req,u.pathname==='/api/code'?500000:20000):{},r=await f(req,w,rights(w),b,res);return Array.isArray(r)?send(req,res,r[0],r[1]):send(req,res,200,r)}
  catch(e){log('error',req.method,u.pathname,e&&e.message);send(req,res,e&&e.st||500,{ok:false,err:e&&e.st?e.message:'ERROR'})}});
-srv.listen(PORT,HOST,()=>log('mbm api on',HOST+':'+PORT,'workers',WORKERS,'code',code?codeKey():'none','roles',conf.roles.length,'site roles',conf.siteRoles.length));
+srv.listen(PORT,HOST,()=>{log('mbm api on',HOST+':'+PORT,'workers',WORKERS,'code',code?codeKey():'none','roles',conf.roles.length,'site roles',conf.siteRoles.length,'pay',pay.on?'on':'off');pay.start()});
 process.on('SIGTERM',()=>{srv.close();for(const p of pool)p.w.terminate();process.exit(0)});

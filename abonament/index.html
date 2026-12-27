@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBM Trader CLUB: абонамент</title>
+<meta name="description" content="Абонамент за сайта и индикатора на MBM Trader CLUB. Ролята в Discord идва сама след плащането."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon-96.png" type="image/png"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--panel:#15171d;--line:#30343f;--ink:#fff;--soft:#b9bfcc;--bull:#2a5cff;--bear2:#8c1029;--link:#8fb0ff;--g:max(16px,calc((100vw - 1080px)/2),3.4vw);--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}[hidden]{display:none!important}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.w{padding-inline:var(--g)}.dim{color:var(--soft);font-size:15px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;min-height:64px;padding-block:8px}
+header a.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 28px/1 var(--big);white-space:nowrap}header img{width:42px;height:42px;flex:none;border-radius:6px}
+header .to{margin-left:auto;color:var(--ink);font-weight:600;white-space:nowrap}
+.btn{appearance:none;border:0;border-radius:4px;background:#fff;color:#000;font:700 17px/1 "Sofia Sans",system-ui,sans-serif;min-height:50px;padding:0 24px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{background:#d5ddf2}.btn:disabled{background:#30343f;color:#c9cedb;cursor:default}
+.btn.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.btn.alt:hover{box-shadow:inset 0 0 0 2px #fff;background:none}
+#top{padding-block:28px 30px;display:grid;gap:14px}
+#top h1{font:900 clamp(64px,10vw,128px)/.85 var(--big);letter-spacing:-.01em}
+#top .lead{max-width:52ch;color:var(--soft);font-size:19px}
+#acc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:8px}#acc p{max-width:60ch}#acc b{font-weight:700}
+#msg{padding:14px 16px;border-radius:4px;background:var(--panel);max-width:70ch}#msg.bad{background:var(--bear2)}#msg.good{background:#123a1e}
+#mine{border-left:4px solid var(--bull);padding:4px 0 4px 18px;display:grid;gap:10px;justify-items:start;max-width:70ch}#mine h2{font:900 34px/1 var(--big)}#mine p{color:var(--soft)}#mine p b{color:var(--ink)}
+#plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));border-block:1px solid var(--line)}
+.plan{padding:28px 32px 32px 0;display:grid;gap:14px;align-content:start}
+.plan+.plan{border-left:1px solid var(--line);padding-left:32px}
+.plan h2{font:900 40px/.95 var(--big)}
+.plan .price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.plan .price b{font:900 clamp(72px,9vw,112px)/.8 var(--big);letter-spacing:-.02em}.plan .price span{color:var(--soft)}
+.plan ul{padding-left:20px;display:grid;gap:4px}.plan li::marker{color:var(--soft)}
+.plan .btn{justify-self:start;min-width:220px;margin-top:6px}
+.plan.my h2::after{content:"Твоят план";display:inline-block;vertical-align:middle;margin-left:12px;font:700 13px/1 "Sofia Sans",sans-serif;background:var(--bull);color:#fff;padding:6px 8px;border-radius:3px}
+#free{padding-block:18px;color:var(--soft)}
+footer{padding-block:26px 40px;display:grid;gap:8px;color:var(--soft);font-size:15px}footer a{color:var(--ink)}
+@media(max-width:640px){.plan,.plan+.plan{padding:24px 0;border-left:0}.plan+.plan{border-top:1px solid var(--line)}.plan .btn{justify-self:stretch}}
+</style>
+</head><body>
+<header class="w"><a class="home" href="../"><img src="../logo.webp" alt="" width="42" height="42">MBM Trader CLUB</a><a class="to" href="../">Към сайта</a></header>
+<main>
+ <section id="top" class="w">
+  <h1>Абонамент</h1>
+  <p class="lead">Плащаш с карта, а ролята в Discord идва сама веднага след плащането. Спираш, когато поискаш.</p>
+  <p id="msg" role="status" hidden></p>
+  <div id="acc"></div>
+  <div id="mine" hidden></div>
+ </section>
+ <section id="plans" class="w" aria-label="Планове" hidden></section>
+ <p id="free" class="w" hidden>Без абонамент оставаш в групата в Discord, без сайта.</p>
+</main>
+<footer class="w">
+ <p>Плащането минава през Stripe. Сайтът не вижда картата ти.</p>
+ <p><a href="../usloviya/">Условия на абонамента</a></p>
+ <p id="seller" hidden></p>
+</footer>
+<script src="../auth.js?4"></script>
+<script>
+{
+const $=id=>document.getElementById(id),el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p||{});e.append(...k.filter(x=>x!=null&&x!==''));return e};
+const API=MBM.api,q=new URLSearchParams(location.search),OK=q.has('ok'),BACK=q.has('back');if(OK||BACK)history.replaceState(null,'',location.pathname);
+const ERR={HAVE:'Вече имаш абонамент. Смени плана или го спри от „Управлявай абонамента“.',SLOW:'Твърде много опити. Опитай пак след няколко минути.',STRIPE:'Stripe не отговори. Опитай пак след минута.',
+ NOPAY:'Плащанията още не са включени.',NONE:'Още нямаш абонамент.',DISCORD:'Discord не отговаря. Опитай пак след минута.',NETS:'Няма връзка със сървъра. Опитай пак.',BAD:'Този план вече не се предлага. Презареди страницата.'};
+const FEAT={site:['Терминалът с графики на живо и инструментите за чертане','Пазарните новини','„Моят код“: твои индикатори'],full:['Всичко от сайта: терминал, новини, „Моят код“','Индикаторът на клуба, смятан на нашия сървър']};
+const UNIT={day:['ден','дни'],week:['седмица','седмици'],month:['месец','месеца'],year:['година','години']};
+const say=(t,k)=>{const m=$('msg');m.textContent=t||'';m.className=k||'';m.hidden=!t};
+const date=s=>s?new Date(s*1e3).toLocaleDateString('bg-BG',{day:'numeric',month:'long',year:'numeric'}):'',end=t=>/\.$/.test(t)?'':'.';
+const money=(a,c)=>{if(a==null||!c)return'';try{return new Intl.NumberFormat('bg-BG',{style:'currency',currency:c.toUpperCase(),minimumFractionDigits:a%100?2:0,maximumFractionDigits:2}).format(a/100)}catch{return(a/100)+' '+c.toUpperCase()}};
+const every=(u,n)=>{const w=UNIT[u];if(!w)return'';return n>1?'на всеки '+n+' '+w[1]:'на '+w[0]};
+const call=(m,u,b)=>fetch(API+u,{method:m,headers:{Authorization:'Bearer '+MBM.token(),...(b?{'Content-Type':'application/json'}:{})},body:b?JSON.stringify(b):undefined,cache:'no-store'}).then(r=>r.json()).catch(()=>({ok:false,err:'NETS'}));
+let who=null,plans=[],mine={subs:[]};
+
+function account(){const a=$('acc');
+ if(!who){a.replaceChildren(el('button',{className:'btn',type:'button',onclick:()=>MBM.join(location.pathname).catch(()=>say('Браузърът не пусна входа. Опитай пак.','bad'))},'Влез с Discord'),el('p',{className:'dim'},'За да се абонираш, влез с Discord. Виждаме само името ти и дали си в сървъра.'));return}
+ a.replaceChildren(el('p',{},'Влязъл си като ',el('b',{},who.name||'член на сървъра'),'. ',el('a',{href:'#',onclick:e=>{e.preventDefault();MBM.leave()}},'Изход')))}
+
+function current(){const box=$('mine'),s=(mine.subs||[]).find(x=>x.on)||(mine.subs||[])[0];if(!who||!s){box.hidden=true;return}
+ const p=plans.find(x=>x.id===s.plan),name=p?p.name:'Абонамент',t=s.st==='past_due'?['Плащането не мина. Обнови картата, иначе достъпът спира.']:!s.on?['Абонаментът е спрян.']:s.cancel?['Спира на ',el('b',{},date(s.end)),end(date(s.end))+' Дотогава всичко работи.']:['Подновява се на ',el('b',{},date(s.end)),end(date(s.end))];
+ box.replaceChildren(el('h2',{},'Твоят абонамент: '+name),el('p',{},...t),mine.wait&&s.on?el('p',{},'Ролята още не е дадена. Ако не си в сървъра в Discord, влез в него: ботът я дава до час.'):'',
+  el('button',{className:'btn alt',type:'button',onclick:portal},'Управлявай абонамента'));box.hidden=false}
+
+function draw(){const box=$('plans'),act=(mine.subs||[]).find(x=>x.on);if(!plans.length){box.hidden=true;$('free').hidden=true;return}
+ box.replaceChildren(...plans.map(p=>{const my=act&&act.plan===p.id,f=FEAT[p.id]||(p.text?[p.text]:[]),pr=money(p.amount,p.cur);
+  const b=my?el('button',{className:'btn alt',type:'button',onclick:portal},'Управлявай абонамента'):act?el('button',{className:'btn alt',type:'button',onclick:portal},'Смени на този план'):el('button',{className:'btn',type:'button',onclick:e=>buy(p,e.currentTarget)},who?'Абонирай се':'Влез и се абонирай');
+  return el('article',{className:'plan'+(my?' my':'')},el('h2',{},p.name),pr?el('p',{className:'price'},el('b',{},pr),el('span',{},every(p.every,p.n))):'',f.length?el('ul',{},...f.map(x=>el('li',{},x))):'',b)}));
+ box.hidden=false;$('free').hidden=false}
+
+async function buy(p,b){if(!who){sessionStorage.setItem('mbm.buy',p.id);return MBM.join(location.pathname).catch(()=>say('Браузърът не пусна входа. Опитай пак.','bad'))}
+ b.disabled=true;say('Отварям плащането в Stripe…');const j=await call('POST','checkout',{plan:p.id});
+ if(j.ok&&/^https:\/\/[^\s"<>]+$/.test(j.url||'')){sessionStorage.setItem('mbm.buy',p.id);return location.assign(j.url)}
+ b.disabled=false;if(j.err==='LOGIN'||j.err==='OUT')return relog();say(ERR[j.err]||'Плащането не се отвори. Опитай пак.','bad')}
+async function portal(e){const b=e&&e.currentTarget;if(b)b.disabled=true;say('Отварям страницата на Stripe…');const j=await call('POST','portal');
+ if(j.ok&&/^https:\/\/[^\s"<>]+$/.test(j.url||''))return location.assign(j.url);if(b)b.disabled=false;if(j.err==='LOGIN'||j.err==='OUT')return relog();say(ERR[j.err]||'Страницата на Stripe не се отвори. Опитай пак.','bad')}
+function relog(){who=null;say('Входът изтече. Влез пак с Discord.','bad');account();draw()}
+
+async function load(){const j=await call('GET','sub');if(j.ok){mine=j;return j}if(j.err==='LOGIN'||j.err==='OUT'){who=null}return null}
+// след плащане: чакаме вестта от Stripe и бота (обикновено няколко секунди)
+async function after(){const want=sessionStorage.getItem('mbm.buy');say('Плащането мина. Давам ти ролята в Discord…');
+ for(let i=0;i<45;i++){const j=await load();if(j&&j.site&&(j.subs||[]).some(s=>s.on&&(!want||s.plan===want))&&!j.wait){sessionStorage.removeItem('mbm.buy');await MBM.renew();current();draw();
+   say('Готово. Ролята в Discord е при теб и сайтът е отворен.','good');$('acc').append(el('a',{className:'btn',href:'../'},'Към сайта'));return}await new Promise(r=>setTimeout(r,2000))}
+ current();draw();say('Плащането мина, но ролята още я няма. Ботът проверява на всеки час и ще я даде сам. Ако не дойде до час, пиши на собственика.','bad')}
+
+if(!API){$('top').append(el('p',{id:'gh'},'Абонаментите се отварят, щом сайтът е на собствения си адрес. Дотогава ролите ги дава собственикът в Discord.'));$('free').hidden=true}
+else MBM.member(async(w,note)=>{who=w;account();if(note)say(note,'bad');if(BACK)say('Плащането е спряно. Нищо не е платено.');
+ const pj=await fetch(API+'plans',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+ if(pj&&pj.ok){plans=pj.plans||[];const s=pj.seller||{};if(s.name){$('seller').textContent='Продавач: '+[s.name,s.id&&'ЕИК '+s.id,s.addr,s.email].filter(Boolean).join(', ')+'.';$('seller').hidden=false}
+  if(!pj.on){say('Плащанията още не са включени. Ролите засега ги дава собственикът в Discord.');return}}
+ else say('Цените не се заредиха. Опитай пак след минута.','bad');
+ if(who){await load();if(!who)account()}current();draw();
+ if(who&&OK)return after();
+ // влезе от бутона „Влез и се абонирай“: продължи към плащането на избрания план
+ const pend=sessionStorage.getItem('mbm.buy');if(who&&pend&&!OK&&!BACK&&!(mine.subs||[]).some(s=>s.on)){sessionStorage.removeItem('mbm.buy');const p=plans.find(x=>x.id===pend),b=[...document.querySelectorAll('.plan .btn')][plans.indexOf(p)];if(p&&b)buy(p,b)}else if(BACK)sessionStorage.removeItem('mbm.buy')});
+}
+</script>
+</body></html>

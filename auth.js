@@ -1,13 +1,14 @@
 /* Вход с Discord, общ за новините и за терминала. Вътре влизат само хората от сървъра на клуба:
    проверката е при всяко отваряне и после на всеки час. Паролата и съобщенията остават в Discord.
    На нашия сървър (не на github.io) сървърът на клуба казва и ролите: роля за сайта и роля за индикатора на клуба,
-   и дава бисквитка, без която сървърът не пуска нито една страница (входът е на /login/). */
+   и дава бисквитка, без която сървърът не пуска нито една страница (входът е на /login/).
+   Страницата „Абонамент“ е отворена: там влиза и член без роля (MBM.join), за да си плати; ролята после я дава ботът. */
 {
 const CLIENT='1586120252687646732',GUILD='1584245152824950906',API='https://discord.com/api/v10/',DAY=864e5,HOUR=36e5;
 const OWN=!(/\.github\.io$/.test(location.hostname)||location.protocol==='file:'),ROOT=new URL('.',document.currentScript.src).href,BACK=ROOT+(OWN?'login/':'terminal/'),HERE=location.origin+location.pathname.replace(/index\.html$/,''),DOOR=OWN&&HERE===BACK;
 const get=(k,d=null)=>{try{const v=localStorage.getItem('mbmt.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set=(k,v)=>{try{localStorage.setItem('mbmt.'+k,JSON.stringify(v))}catch{}},del=k=>{try{localStorage.removeItem('mbmt.'+k)}catch{}},take=k=>{const v=get(k);del(k);return v};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),form=o=>({method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o)});
-const MSG={out:'Не си в сървъра MBM Trader CLUB. Влез първо в него в Discord и опитай пак.',old:'Входът ти изтече. Влез пак с Discord.',net:'Няма връзка с Discord, за да проверя дали си в сървъра. Опитай пак след минута.',nosite:'В сървъра MBM Trader CLUB нямаш роля за сайта. Ролята я дава собственикът в Discord. Щом я получиш, влез пак.',srv:'Сървърът на сайта не отговаря. Опитай пак след минута.',cookie:'Браузърът не пази бисквитката за входа. Разреши бисквитките за този сайт и опитай пак.'};
+const MSG={out:'Не си в сървъра MBM Trader CLUB. Влез първо в него в Discord и опитай пак.',old:'Входът ти изтече. Влез пак с Discord.',net:'Няма връзка с Discord, за да проверя дали си в сървъра. Опитай пак след минута.',nosite:'В сървъра MBM Trader CLUB нямаш роля за сайта. Вземи абонамент или помоли собственика в Discord. Щом получиш ролята, влез пак.',srv:'Сървърът на сайта не отговаря. Опитай пак след минута.',cookie:'Браузърът не пази бисквитката за входа. Разреши бисквитките за този сайт и опитай пак.'};
 // сървърът на клуба: на нашия адрес е на същото място (/api/); на github.io още няма (за проба: адрес в mbmt.api)
 const SRV=(a=>typeof a==='string'&&/^(https:\/\/[^\s"<>]+|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/api\/$/.test(a)?a:OWN?location.origin+'/api/':'')(get('api'));
 const drop=()=>{if(OWN&&SRV)fetch(SRV+'session',{method:'DELETE',keepalive:true}).catch(()=>{})};let sOk=false;
@@ -22,23 +23,25 @@ async function rights(t){if(!SRV)return null;try{const c=new AbortController,T=s
 async function check(w){if(w.exp<Date.now())return'old';const m=await member(w.t);if(m.s!=='in')return m.s;const r=await rights(w.t),n=get('who');if(r&&!r.site)return'nosite';
  if(n&&n.t===w.t){w.ok=Date.now();if(m.name)w.name=m.name;if(r)Object.assign(w,{sub:r.sub,owner:r.owner,ind:r.ind,link:r.link});set('who',w)}return'in'}
 
-async function login(){const v=b64(crypto.getRandomValues(new Uint8Array(48))),s=b64(crypto.getRandomValues(new Uint8Array(16))),c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));set('pk',{v,s,at:Date.now(),home:HERE!==BACK});
+async function login(o={}){const v=b64(crypto.getRandomValues(new Uint8Array(48))),s=b64(crypto.getRandomValues(new Uint8Array(16))),c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+ set('pk',{v,s,at:Date.now(),home:HERE!==BACK,...(o.need==='member'?{need:'member'}:{}),...(o.next&&ok(o.next)?{next:o.next}:{})});
  location.href='https://discord.com/oauth2/authorize?'+new URLSearchParams({response_type:'code',client_id:CLIENT,scope:'guilds.members.read',redirect_uri:BACK,state:s,code_challenge:c,code_challenge_method:'S256',...(get('seen')?{prompt:'none'}:{})})}
 async function finish(q,k){if(q.get('error'))throw Error('Входът беше отказан. Натисни „Влез с Discord“ и потвърди.');if(!k||q.get('state')!==k.s||Date.now()-k.at>9e5)throw Error('Входът изтече. Опитай пак.');
  let r;try{r=await fetch(API+'oauth2/token',form({client_id:CLIENT,grant_type:'authorization_code',code:q.get('code'),redirect_uri:BACK,code_verifier:k.v}))}catch{throw Error('Няма връзка с Discord. Опитай пак.')}
  if(!r.ok)throw Error('Discord не потвърди входа. Опитай пак.');const j=await r.json(),m=await member(j.access_token);if(m.s!=='in'){del('seen');revoke(j.access_token);throw Error(m.s==='out'?MSG.out:'Discord не отговори. Опитай пак след минута.')}
- const R=await rights(j.access_token);if(R&&!R.site){revoke(j.access_token);throw Error(MSG.nosite)}
+ // без роля за сайта: входът става само за страницата „Абонамент“ (за да си плати), иначе спира тук
+ const R=await rights(j.access_token);if(R&&!R.site&&k.need!=='member'){revoke(j.access_token);throw Error(MSG.nosite)}
  const n=Date.now(),w={name:m.name,t:j.access_token,ok:n,exp:n+Math.min(j.expires_in||604800,604800)*1e3-6e4,...(R?{sub:R.sub,owner:R.owner,ind:R.ind,link:R.link}:{})};set('who',w);set('seen',1);return w}
 
 /* екранът за вход */
 const CSS=`#gate{position:fixed;inset:0;z-index:99;overflow:auto;background:#000;color:#fff;display:grid;place-items:center;padding:24px max(20px,4vw);font:17px/1.5 "Sofia Sans",system-ui,sans-serif}
 #gate[hidden]{display:none}#gate>div{display:grid;gap:20px;justify-items:center;width:100%;max-width:440px}#gate img{display:block;width:min(100%,38vh,340px);height:auto;aspect-ratio:1}
-#gate section{width:100%;display:grid;gap:16px}#gate h1{margin:0;font:900 clamp(44px,5.4vw,78px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-wrap:balance}#gate p{margin:0;color:#b9bfcc;max-width:42ch}#gate .err{color:#fff;background:#8c1029;padding:12px 14px;border-radius:4px;max-width:none}#gate .sm{font-size:15px}
+#gate section{width:100%;display:grid;gap:16px}#gate h1{margin:0;font:900 clamp(44px,5.4vw,78px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-wrap:balance}#gate p{margin:0;color:#b9bfcc;max-width:42ch}#gate .err{color:#fff;background:#8c1029;padding:12px 14px;border-radius:4px;max-width:none}#gate .sm{font-size:15px}#gate a{color:#fff;font-weight:600;text-underline-offset:3px}#gate a:focus-visible{outline:3px solid #8fb0ff;outline-offset:3px}
 #login{font:700 18px/1 "Sofia Sans",system-ui,sans-serif;color:#000;background:#fff;border:0;border-radius:4px;min-height:54px;padding:0 28px;cursor:pointer;justify-self:stretch}#login:hover{background:#d5ddf2}#login:disabled{background:#30343f;color:#c9cedb;cursor:default}#login:focus-visible{outline:3px solid #8fb0ff;outline-offset:3px}
 @media(min-width:860px){#gate>div{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:clamp(32px,5vw,84px);max-width:1080px}#gate img{width:min(100%,78vh);justify-self:end}#login{justify-self:start;min-width:280px}}`;
 let box;const el=(t,p,...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
 function gate(on,note,busy){if(!box){if(!on)return;const s=el('style',{textContent:CSS});document.head.append(s);
-  box=el('main',{id:'gate'},el('div',{},el('img',{src:ROOT+'logo.webp',alt:'',width:512,height:512}),el('section',{},el('h1',{textContent:'MBM Trader CLUB'}),el('p',{textContent:'Пазарни новини, графики на живо и терминал за чертане. Само за хората от нашия Discord сървър.'}),el('p',{className:'err',id:'gerr',role:'alert'}),el('button',{id:'login',type:'button',onclick:()=>login().catch(()=>gate(true,'Браузърът не пусна входа. Опитай пак.'))}),el('p',{className:'sm',textContent:'Виждаме само името ти и дали си в сървъра. Паролата си остава в Discord.'}))));document.body.append(box)}
+  box=el('main',{id:'gate'},el('div',{},el('img',{src:ROOT+'logo.webp',alt:'',width:512,height:512}),el('section',{},el('h1',{textContent:'MBM Trader CLUB'}),el('p',{textContent:'Пазарни новини, графики на живо и терминал за чертане. Само за хората от нашия Discord сървър.'}),el('p',{className:'err',id:'gerr',role:'alert'}),el('button',{id:'login',type:'button',onclick:()=>login().catch(()=>gate(true,'Браузърът не пусна входа. Опитай пак.'))}),el('p',{className:'sm',textContent:'Виждаме само името ти и дали си в сървъра. Паролата си остава в Discord.'}),OWN?el('p',{className:'sm'},el('a',{href:ROOT+'abonament/'},'Абонаменти и цени')):'')));document.body.append(box)}
  box.hidden=!on;const e=document.getElementById('gerr'),b=document.getElementById('login');e.textContent=note||'';e.hidden=!note;b.disabled=!!busy;b.textContent=busy?'Проверявам дали си в сървъра…':'Влез с Discord'}
 
 const ok=x=>/^\/(?![\/\\]|api\/|login\/)[^\s]{0,500}$/.test(x);
@@ -50,13 +53,22 @@ window.MBM={
  async enter(fn){const q=new URLSearchParams(location.search),back=HERE===BACK&&(q.has('code')||q.has('error')),nx=q.get('next');if(DOOR&&nx&&ok(nx))set('next',nx);if(back||(DOOR&&nx))history.replaceState(null,'',HERE);let w=get('who'),note=take('note');
   if(w&&!w.t){del('who');w=null;note='Вече проверяваме при всяко отваряне дали си в сървъра. Влез с Discord още веднъж.'}
   const home=k=>k&&k.home&&HERE===BACK;
-  if(w){if(back&&home(take('pk')))return location.replace(ROOT);if(Date.now()-w.ok<6e4&&!DOOR)return pass(w,fn);const t=setTimeout(()=>gate(true,'',true),500),s=await check(w);clearTimeout(t);if(s==='in'||(s==='net'&&Date.now()-w.ok<DAY))return pass(w,fn);if(s!=='net'){del('who');drop()}if(s==='out')del('seen');note=MSG[s]}
-  else if(back){gate(true,'',true);const k=take('pk');try{w=await finish(q,k)}catch(e){note=e.message}if(home(k)){if(!w)set('note',note);return location.replace(ROOT)}if(w)return pass(w,fn)}
+  if(w){if(back){const k=take('pk');if(k&&k.next&&ok(k.next))return location.replace(k.next);if(home(k))return location.replace(ROOT)}if(Date.now()-w.ok<6e4&&!DOOR)return pass(w,fn);const t=setTimeout(()=>gate(true,'',true),500),s=await check(w);clearTimeout(t);if(s==='in'||(s==='net'&&Date.now()-w.ok<DAY))return pass(w,fn);if(s!=='net'){del('who');drop()}if(s==='out')del('seen');note=MSG[s]}
+  else if(back){gate(true,'',true);const k=take('pk');try{w=await finish(q,k)}catch(e){note=e.message}
+   if(k&&k.next&&ok(k.next)){if(!w)set('note',note);return location.replace(k.next)}
+   if(home(k)){if(!w)set('note',note);return location.replace(ROOT)}if(w)return pass(w,fn)}
   gate(true,note)},
  // страницата за вход на нашия сървър: щом бисквитката е дадена, връща човека там, откъдето е дошъл
  async home(){const w=get('who');if(SRV&&!sOk&&w)await rights(w.t);if(SRV&&!sOk)return gate(true,MSG.srv);
   let a=[];try{a=JSON.parse(sessionStorage.getItem('mbm.loop')||'[]')}catch{}const n=Date.now();a=a.filter(x=>n-x<3e4);
   if(a.length>=3){try{sessionStorage.removeItem('mbm.loop')}catch{}return gate(true,MSG.cookie)}try{sessionStorage.setItem('mbm.loop',JSON.stringify([...a,n]))}catch{}
   const x=take('next');location.replace(x&&ok(x)?x:ROOT)},
+ // страницата „Абонамент“: член на сървъра, и без роля за сайта (w=null: не е влязъл)
+ async member(fn){const note=take('note');let w=get('who');if(w&&(!w.t||w.exp<Date.now())){del('who');w=null}
+  if(w){const m=await member(w.t);if(m.s==='in'){if(m.name&&m.name!==w.name){w.name=m.name;set('who',w)}}else if(m.s!=='net'){del('who');if(m.s==='out')del('seen');w=null}}
+  fn(w,note||'')},
+ join(next){return login({need:'member',next:next||location.pathname})},
+ // след плащане: пита сървъра наново (роля, бисквитка); 'in' = вече има роля за сайта
+ async renew(){const w=get('who');return w?check(w):'old'},
  async leave(){const w=get('who');del('who');if(OWN&&SRV)await fetch(SRV+'session',{method:'DELETE'}).catch(()=>{});if(w&&w.t)await Promise.race([revoke(w.t),new Promise(r=>setTimeout(r,1500))]);location.reload()}};
 }

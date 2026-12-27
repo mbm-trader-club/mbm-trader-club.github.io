@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="bg"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MBM Trader CLUB: условия на абонамента</title>
+<meta name="description" content="Условия на абонамента за сайта и индикатора на MBM Trader CLUB."><meta name="robots" content="noindex">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../icon-96.png" type="image/png"><link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@700;900&family=Sofia+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#000;--line:#30343f;--ink:#fff;--soft:#b9bfcc;--link:#8fb0ff;--g:max(16px,calc((100vw - 1080px)/2),3.4vw);--big:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Sofia Sans",system-ui,sans-serif}
+h1,h2,p,ul{margin:0}[hidden]{display:none!important}
+a{color:var(--link);text-underline-offset:3px}:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.w{padding-inline:var(--g)}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;min-height:64px;padding-block:8px}
+header a.home{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:900 28px/1 var(--big);white-space:nowrap}header img{width:42px;height:42px;flex:none;border-radius:6px}
+header .to{margin-left:auto;color:var(--ink);font-weight:600;white-space:nowrap}
+main{padding-block:28px 48px;display:grid;gap:26px;max-width:calc(68ch + var(--g)*2)}
+h1{font:900 clamp(52px,8vw,96px)/.88 var(--big)}
+h2{font:900 30px/1 var(--big);margin-bottom:6px}
+section{border-top:1px solid var(--line);padding-top:18px}
+p+p,p+ul,ul+p{margin-top:8px}ul{padding-left:20px}
+.dim{color:var(--soft);font-size:15px}
+</style>
+</head><body>
+<header class="w"><a class="home" href="../"><img src="../logo.webp" alt="" width="42" height="42">MBM Trader CLUB</a><a class="to" href="../abonament/">Абонамент</a></header>
+<main class="w">
+ <h1>Условия на абонамента</h1>
+ <section><h2>Кой продава</h2><p id="who">Продавачът и връзката с него са посочени тук, щом плащанията се включат.</p></section>
+ <section><h2>Какво получаваш</h2>
+  <p>Роля в Discord сървъра MBM Trader CLUB. Ролята отваря сайта на клуба: терминала с графики, пазарните новини и „Моят код“. Планът с индикатора дава и индикатора на клуба.</p>
+  <p>Достъпът е личен. Не давай входа си на други хора.</p></section>
+ <section><h2>Плащане и подновяване</h2>
+  <p>Плащаш с карта през Stripe. Цената е тази на страницата „Абонамент“ и в самото плащане. Плащането е в началото на всеки период.</p>
+  <p>Абонаментът се подновява сам, докато не го спреш. Ролята в Discord идва сама веднага след плащането.</p></section>
+ <section><h2>Спиране</h2>
+  <p>Спираш по всяко време от „Управлявай абонамента“ на страницата „Абонамент“. Всичко работи до края на платения период. После ролята се маха сама.</p>
+  <p>Ако плащане не мине, Stripe опитва пак няколко дни. Ако и тогава не мине, достъпът спира.</p></section>
+ <section><h2>Отказ до 14 дни</h2>
+  <p>Ако се откажеш до 14 дни след първото плащане, пиши ни. Абонаментът спира и ти връщаме парите за дните, които не си ползвал.</p></section>
+ <section><h2>Без финансови съвети</h2>
+  <p>Новините, графиките и индикаторите са за информация и обучение. Те не са инвестиционен съвет и не обещават печалба. Търговията носи риск от загуба. Решенията са твои.</p></section>
+ <section><h2>Правила</h2>
+  <p>Съдържанието на сайта и индикаторът на клуба са само за теб. Не ги споделяй и не ги препродавай. При нарушение собственикът може да спре достъпа.</p></section>
+ <section><h2>Лични данни</h2>
+  <p>Пазим номера и името ти в Discord и кой абонамент имаш. Картата ти я обработва Stripe и ние не я виждаме. Бисквитката на сайта служи само за входа.</p></section>
+ <section><h2>Връзка</h2><p id="mail">Пиши на собственика в Discord сървъра.</p></section>
+ <p class="dim">Последна промяна: 27 декември 2026 г.</p>
+</main>
+<script src="../auth.js?4"></script>
+<script>
+{
+const API=MBM.api;if(API)fetch(API+'plans',{cache:'no-store'}).then(r=>r.json()).then(j=>{const s=j&&j.seller||{};
+ if(s.name)document.getElementById('who').textContent=[s.name,s.id&&'ЕИК '+s.id,s.addr].filter(Boolean).join(', ')+'.';
+ if(s.email){const p=document.getElementById('mail'),a=Object.assign(document.createElement('a'),{href:'mailto:'+s.email,textContent:s.email});p.replaceChildren('Пиши на ',a,' или на собственика в Discord сървъра.')}}).catch(()=>{});
+}
+</script>
+</body></html>
