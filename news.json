@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-27T17:46:48+02:00",
- "next_update": "2026-12-27T19:41:00+02:00",
+ "updated": "2026-12-27T19:47:07+02:00",
+ "next_update": "2026-12-27T21:41:00+02:00",
  "note": "Почивни дни: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
    "name": "Биткойн",
-   "price": "49 814 $",
-   "chg": 0.8,
-   "asof": "27.12, 15:07",
-   "source": "The Company Chronicle",
-   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026"
+   "price": "49 883 $",
+   "chg": 1.1,
+   "asof": "27.12, 19:37",
+   "source": "Binance",
+   "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 594 $",
-   "chg": 1.1,
-   "asof": "27.12, 15:07",
-   "source": "The Company Chronicle",
-   "url": "https://thecompanychronicle.com/story/crypto-prices-today-december-27-2026"
+   "price": "1 597 $",
+   "chg": 1.3,
+   "asof": "27.12, 19:37",
+   "source": "Binance",
+   "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
@@ -132,6 +132,35 @@
    "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
   },
   {
+   "id": "cuba-1227",
+   "cat": [
+    "oil",
+    "gold",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-27T14:13:00+02:00",
+   "title": "САЩ струпват самолети край Куба, Тръмп още решава за военни действия",
+   "text": "За едно денонощие поне 22 самолета за зареждане във въздуха са отишли в бази във Флорида. Край острова е забелязан и американски военен кораб. Тръмп каза, че ще реши през следващите седмици дали са нужни военни действия.",
+   "why": "Заповед няма, а военните наричат движенията обичайни. Политици и от двете партии в САЩ са против удар. Куба не е голям производител на петрол, но нова война засяга настроението на всички пазари. Те отварят в нощта срещу понеделник.",
+   "source": "Al Jazeera",
+   "url": "https://aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba"
+  },
+  {
+   "id": "jeddah-power-1227",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-27T16:11:00+02:00",
+   "title": "Хусите атакуваха подстанция в Джеда, Саудитска Арабия обещава твърд отговор",
+   "text": "В неделя цел е бил трансформатор в електрическа подстанция в пристанищния град на Червено море. Не се съобщава за жертви или за спрян ток. По-рано през деня бяха свалени два дрона, а в събота отломки от ракета убиха две жени и раниха 24 души в района на Рияд.",
+   "why": "Саудитска Арабия е голям износител на петрол, а той не се търгува през уикенда. Няма данни да е засегнат петролен обект. Саудитската борса завърши в неделя с 0,66% надолу, без посочена причина.",
+   "source": "Arab News",
+   "url": "https://www.arabnews.pk/saudi-arabia/houthis-target-power-substation-in-jeddah-coalition-says-3011203"
+  },
+  {
    "id": "china-probes-1227",
    "cat": [
     "idx",
@@ -188,20 +217,6 @@
    "url": "https://www.yahoo.com/news/world/articles/iraq-appoints-navy-air-defence-122925062.html"
   },
   {
-   "id": "saudi-drones-1227",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-27T09:48:00+02:00",
-   "title": "Саудитска Арабия свали още два дрона на хусите след ракетата над Рияд",
-   "text": "В неделя дроновете са летели към западната част на страната. Няма съобщения за жертви или щети. В събота отломки от свалена ракета убиха две жени и раниха 24 души в Рияд.",
-   "why": "Саудитска Арабия е голям износител на петрол, а той не се търгува през уикенда. Саудитската борса завърши в неделя с 0,66% надолу (Arab News, без посочена причина). Хусите твърдят, че саудитски удари са засегнали президентския дворец в Сана и електроцентрала.",
-   "source": "Business Upturn",
-   "url": "https://businessupturn.com/asia/middle-east-asia/saudi-arabia/saudi-arabia-intercepts-two-houthi-drones-as-riyadh-reels-from-deadly-missile-attack"
-  },
-  {
    "id": "china-profits-1227",
    "cat": [
     "idx"
@@ -252,19 +267,6 @@
    "why": "Поводът е удълженото търговско примирие с Китай. Търговията беше скъсена и с малък обем: 10,4 млрд. акции при средно 18,6 млрд.",
    "source": "Reuters през Kitco",
    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
-  },
-  {
-   "id": "btc-50k-touch-1227",
-   "cat": [
-    "crypto"
-   ],
-   "impact": 1,
-   "time": "2026-12-27T13:54:00+02:00",
-   "title": "Биткойн мина за кратко над 50 000 $ и се върна под нивото",
-   "text": "В неделя в 13:54 ч. цената беше 50 071,90 $ в борсата OKX. В 15:07 ч. беше 49 814 $ в Coinbase. За седмицата биткойн е нагоре със 7,4%.",
-   "why": "През уикенда обемът е малък и цената се мести по-лесно. Американските фондове за биткойн са събрали само 7,6 млн. $ за коледната седмица (Global View).",
-   "source": "PANews",
-   "url": "https://panews.io/articles/01a2b759-d266-7389-8c56-ac6c77c001bc"
   }
  ],
  "calendar": [
@@ -483,6 +485,8 @@
   "iraq-ease-1227",
   "china-profits-1227",
   "iraq-navy-1227",
-  "lebanon-strikes-1227"
+  "lebanon-strikes-1227",
+  "cuba-1227",
+  "jeddah-power-1227"
  ]
 }
