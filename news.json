@@ -1,24 +1,24 @@
 {
- "updated": "2026-12-26T23:47:33+02:00",
- "next_update": "2026-12-27T07:41:00+02:00",
+ "updated": "2026-12-27T07:46:15+02:00",
+ "next_update": "2026-12-27T10:41:00+02:00",
  "note": "Почивни дни: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
  "lead": "chip-bill-1225",
  "board": [
   {
    "name": "Биткойн",
-   "price": "49 385 $",
-   "chg": -0.07,
-   "asof": "26.12, 23:06",
+   "price": "49 234 $",
+   "chg": 0.42,
+   "asof": "27.12, 07:06",
    "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/82538"
+   "url": "https://www.tokenpost.com/news/investing/82588"
   },
   {
    "name": "Етер",
-   "price": "1 578 $",
-   "chg": 0.21,
-   "asof": "26.12, 23:06",
+   "price": "1 579 $",
+   "chg": 1.22,
+   "asof": "27.12, 07:06",
    "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/82538"
+   "url": "https://www.tokenpost.com/news/investing/82588"
   },
   {
    "name": "Злато",
@@ -132,6 +132,20 @@
    "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
   },
   {
+   "id": "hezbollah-chief-1227",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-27T05:11:00+02:00",
+   "title": "Израел удари началник-щаба на Хизбула край Бейрут",
+   "text": "Ударът е от събота, по жилищна сграда южно от ливанската столица. Целта е Билал Абу Иса, началник-щаб на групировката. Израелски военен казва, че вероятно е убит, но няма окончателно потвърждение. Хизбула още не е коментирала.",
+   "why": "Според Reuters това е най-близкият удар до Бейрут от примирието през юни насам. Напрежението в Близкия изток засяга петрола и златото, които не се търгуват през уикенда.",
+   "source": "Al Jazeera през Yahoo",
+   "url": "https://www.yahoo.com/news/world/articles/israel-says-hezbollah-chief-staff-031159441.html"
+  },
+  {
    "id": "poland-drone-1226",
    "cat": [
     "idx",
@@ -170,7 +184,7 @@
    "time": "2026-12-26T16:54:00+02:00",
    "title": "Две жени загинаха в Рияд от отломки на свалена ракета, ранени са 24 души",
    "text": "Саудитска Арабия обвини хусите от Йемен. Те твърдят, че са ударили две електроцентрали в Рияд, и заплашват с още нападения. Саудитските власти съобщават само за ограничени щети по граждански сгради.",
-   "why": "Това са първите загинали в Рияд от такива удари от октомври насам. Саудитска Арабия е голям износител на петрол, а той не се търгува през уикенда.",
+   "why": "Саудитска Арабия е голям износител на петрол, а той не се търгува през уикенда. В събота водената от нея коалиция обяви и действия срещу четири кораба край йеменското пристанище Рас Иса, без да каже какви (Asharq Al-Awsat).",
    "source": "AP през Click2Houston",
    "url": "https://www.click2houston.com/news/world/2026/12/26/debris-from-intercepted-missile-kills-2-women-in-saudi-capital-as-houthis-are-blamed/"
   },
@@ -216,19 +230,6 @@
    "url": "https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/"
   },
   {
-   "id": "btc-under49k-1226",
-   "cat": [
-    "crypto"
-   ],
-   "impact": 2,
-   "time": "2026-12-26T07:09:00+02:00",
-   "title": "Биткойн не задържа 50 000 $ и сутринта слезе до около 49 000 $",
-   "text": "В събота в 06:13 ч. цената на Binance беше 48 918 $, а в 07:06 ч. беше 49 053 $. На Коледа биткойн мина за кратко над 50 000 $. Етерът е 1 561 $.",
-   "why": "За 24 часа на три големи борси са затворени принудително сделки за около 202 млн. $. По празниците се търгува малко и движенията може да са по-резки.",
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/82454"
-  },
-  {
    "id": "gold-1224",
    "cat": [
     "gold"
@@ -255,31 +256,20 @@
    "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
   },
   {
-   "id": "pce-1223",
+   "id": "china-profits-1227",
    "cat": [
-    "fx",
-    "gold",
     "idx"
    ],
-   "impact": 3,
-   "time": "2026-12-23T20:00:00+02:00",
-   "title": "Инфлацията в САЩ, която следи Фед, стигна 3,4%",
-   "text": "Базисният PCE за ноември е 3,4% на годишна база, точно по прогнозата и най-високо от октомври 2023. Общият PCE е 3,8% при очаквани 3,7%.",
-   "why": "Фед вече вдигна лихвата до 4,00–4,25% на 9 декември. Пазарът дава около 85% шанс за ново вдигане на 27 януари (CME FedWatch).",
-   "source": "Babypips",
-   "url": "https://www.babypips.com/news/headline-us-core-pce-november-2026-yearly-rate-q3-gdp"
+   "impact": 1,
+   "time": "2026-12-27T04:49:00+02:00",
+   "title": "Китай: печалбите в промишлеността растат само с 4,9%",
+   "text": "Това е ръстът за ноември на годишна база, най-слабият от три месеца. През октомври беше 20,1%. От януари до ноември печалбите са с 14,8% нагоре.",
+   "why": "Търсенето в страната е слабо: от началото на годината автомобилните компании печелят с 28,5% по-малко. При електрониката печалбите са двойно по-високи заради AI.",
+   "source": "Reuters през FMT",
+   "url": "https://www.freemalaysiatoday.com/category/business/2026/12/27/china-s-industrial-profit-growth-slows-to-3-month-low-in-november"
   }
  ],
  "calendar": [
-  {
-   "time": "2026-12-27T03:30:00+02:00",
-   "impact": 1,
-   "title": "Китай: печалби на промишлените фирми, ноември",
-   "note": "За азиатските борси.",
-   "source": "Rio Times",
-   "url": "https://www.riotimesonline.com/global-economy-briefing-december-26-2026",
-   "prev": "+16%"
-  },
   {
    "time": "2026-12-28T01:50:00+02:00",
    "impact": 1,
@@ -346,9 +336,10 @@
    "impact": 2,
    "title": "Китай: PMI индекси, декември",
    "note": "За петрола и азиатските борси.",
-   "source": "Admiral Markets",
-   "url": "https://admiralmarkets.com/analytics/traders-blog/eur-usd-outlook-28-31-december-2026",
-   "prev": "49,4 (промишленост)"
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/articles/12242026175241.htm",
+   "prev": "49,4 (промишленост)",
+   "forecast": "49,4 (промишленост)"
   },
   {
    "time": "2026-12-31T15:30:00+02:00",
@@ -463,6 +454,7 @@
   "iraq-alert-1226",
   "riyadh-deaths-1226",
   "canada-tariffs-1226",
-  "poland-drone-1226"
+  "poland-drone-1226",
+  "hezbollah-chief-1227"
  ]
 }
