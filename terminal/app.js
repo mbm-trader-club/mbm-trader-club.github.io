@@ -374,7 +374,7 @@ let vT;const moved=()=>{if(!inds.some(i=>(i.k==='p'||i.k==='s')&&i.R&&i.R.view))
 const CLUB=()=>MBM.who(),SRV=MBM.api;let sReq=null;
 const clubErr=e=>({NOSUB:'Индикаторът на клуба е с допълнителната роля в Discord. Абонаментът се урежда при собственика.',NOSITE:'В сървъра в Discord нямаш роля за сайта.',NOCODE:'Индикаторът на клуба още не е качен. Опитай по-късно.',
  SLOW:'Много смятания за минута. Индикаторът ще се обнови след малко.',BUSY:'Сървърът на клуба е зает. Опитай след малко.',TIMEOUT:'Сървърът на клуба не смогна. Опитай пак.',NETS:'Няма връзка със сървъра на клуба. Опитай пак.',
- LOGIN:'Входът ти изтече. Влез пак с Discord.',OUT:'Не си в сървъра MBM Trader CLUB.',NODATA:'Сървърът няма свещи за този пазар.',NET:'Сървърът на клуба няма връзка с борсата. Опитай пак.',BAD:'Индикаторът на клуба не върви на секунди и на таймфрейм, който не дели деня.',NOTF:'Индикаторът на клуба не върви на секунди.'})[e]||'Индикаторът на клуба не успя да се сметне. Опитай пак.';
+ LOGIN:'Входът ти изтече. Влез пак с Discord.',OUT:'Не си в сървъра MBM Trader CLUB.',NODATA:'Сървърът няма свещи за този пазар.',PCOFF:'Компютърът, който смята индикатора на клуба, сега е изключен. Индикаторът ще се появи сам, щом се включи.',NET:'Сървърът на клуба няма връзка с борсата. Опитай пак.',BAD:'Индикаторът на клуба не върви на секунди и на таймфрейм, който не дели деня.',NOTF:'Индикаторът на клуба не върви на секунди.'})[e]||'Индикаторът на клуба не успя да се сметне. Опитай пак.';
 async function club(x,now){if(tvOn()||!bars0)return;if(!SRV){dropInd(x);return say('Индикаторът на клуба работи, щом сайтът е на нашия сървър.',6000)}const T=tfo(tf);if(T.sec){if(!x.R)say(clubErr('NOTF'),6000);return}
  if(sReq&&sReq.x===x&&sReq.k===sym+tf&&!now)return;if(!now&&(document.hidden||Date.now()-(x.at||0)<15000))return;
  const k=sym+tf,vw=view(),q=sReq={x,k};x.key=k;x.at=Date.now();x.vw=vw;setTimeout(calc,350);let r;
@@ -382,8 +382,9 @@ async function club(x,now){if(tvOn()||!bars0)return;if(!SRV){dropInd(x);return s
   r=await res.json().catch(()=>({ok:false,err:'NETS'}))}catch{r={ok:false,err:'NETS'}}
  if(sReq===q)sReq=null;calc();if(!inds.includes(x)||x.key!==sym+tf)return;
  if(!r.ok&&/^(NOSUB|NOSITE|NOCODE|LOGIN|OUT)$/.test(r.err)){say(clubErr(r.err),8000);dropInd(x);return}
+ if(!r.ok&&/^(PCOFF|BUSY|SLOW|TIMEOUT|NETS|NET)$/.test(r.err)){if(x.ce!==r.err)say(clubErr(r.err),8000);x.ce=r.err;if(x.live)x.at=Date.now()-5000;return}
  if(!r.ok){if(!x.live){say(clubErr(r.err),7000);dropInd(x)}else x.at=Date.now()-5000;return}
- r.at=Date.now();done(x,r)}
+ x.ce=null;r.at=Date.now();done(x,r)}
 function addS(){if(!bars0)return say('Изчакай графиката да се зареди и опитай пак.');if(!SRV)return say('Индикаторът на клуба работи, щом сайтът е на нашия сървър.',6000);let x=inds.find(i=>i.k==='s');if(!x){x={id:'i-'+uid(),k:'s'};inds.push(x);saveInds()}compute(x,true)}
 const shown=p=>!/^(fill|background|barcolor|shape|char)$/.test(p.o.style)&&p.o.display!=='none';
 function done(x,r){if(!inds.includes(x))return;x.ms=r.ms;if(r.ok&&x.mk){memo.delete(x.mk);memo.set(x.mk,r);if(memo.size>40)memo.delete(memo.keys().next().value);clearTimeout(aT);aT=setTimeout(pre,900)}if(x.ask){const a=x.ask;x.ask=null;report(r,a)}if(!r.ok){if(!x.live){say(err(r.err||''),7000);inds=inds.filter(i=>i!==x);saveInds()}return}
