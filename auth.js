@@ -1,24 +1,34 @@
 /* Вход с Discord, общ за новините и за терминала. Вътре влизат само хората от сървъра на клуба:
-   проверката е при всяко отваряне и после на всеки час. Паролата и съобщенията остават в Discord. */
+   проверката е при всяко отваряне и после на всеки час. Паролата и съобщенията остават в Discord.
+   На нашия сървър (не на github.io) сървърът на клуба казва и ролите: роля за сайта и роля за индикатора на клуба,
+   и дава бисквитка, без която сървърът не пуска нито една страница (входът е на /login/). */
 {
 const CLIENT='1586120252687646732',GUILD='1584245152824950906',API='https://discord.com/api/v10/',DAY=864e5,HOUR=36e5;
-const ROOT=new URL('.',document.currentScript.src).href,BACK=ROOT+'terminal/',HERE=location.origin+location.pathname.replace(/index\.html$/,'');
+const OWN=!(/\.github\.io$/.test(location.hostname)||location.protocol==='file:'),ROOT=new URL('.',document.currentScript.src).href,BACK=ROOT+(OWN?'login/':'terminal/'),HERE=location.origin+location.pathname.replace(/index\.html$/,''),DOOR=OWN&&HERE===BACK;
 const get=(k,d=null)=>{try{const v=localStorage.getItem('mbmt.'+k);return v==null?d:JSON.parse(v)}catch{return d}},set=(k,v)=>{try{localStorage.setItem('mbmt.'+k,JSON.stringify(v))}catch{}},del=k=>{try{localStorage.removeItem('mbmt.'+k)}catch{}},take=k=>{const v=get(k);del(k);return v};
 const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),form=o=>({method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(o)});
-const MSG={out:'Не си в сървъра MBM Trader CLUB. Влез първо в него в Discord и опитай пак.',old:'Входът ти изтече. Влез пак с Discord.',net:'Няма връзка с Discord, за да проверя дали си в сървъра. Опитай пак след минута.'};
+const MSG={out:'Не си в сървъра MBM Trader CLUB. Влез първо в него в Discord и опитай пак.',old:'Входът ти изтече. Влез пак с Discord.',net:'Няма връзка с Discord, за да проверя дали си в сървъра. Опитай пак след минута.',nosite:'В сървъра MBM Trader CLUB нямаш роля за сайта. Ролята я дава собственикът в Discord. Щом я получиш, влез пак.',srv:'Сървърът на сайта не отговаря. Опитай пак след минута.',cookie:'Браузърът не пази бисквитката за входа. Разреши бисквитките за този сайт и опитай пак.'};
+// сървърът на клуба: на нашия адрес е на същото място (/api/); на github.io още няма (за проба: адрес в mbmt.api)
+const SRV=(a=>typeof a==='string'&&/^(https:\/\/[^\s"<>]+|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/api\/$/.test(a)?a:OWN?location.origin+'/api/':'')(get('api'));
+const drop=()=>{if(OWN&&SRV)fetch(SRV+'session',{method:'DELETE',keepalive:true}).catch(()=>{})};let sOk=false;
 const revoke=t=>fetch(API+'oauth2/token/revoke',{...form({client_id:CLIENT,token:t}),keepalive:true}).catch(()=>{});
 
 /* in = член, out = не е в сървъра, old = входът е изтекъл, net = Discord не отговаря */
 async function member(t){try{const c=new AbortController,T=setTimeout(()=>c.abort(),8000),r=await fetch(API+'users/@me/guilds/'+GUILD+'/member',{headers:{Authorization:'Bearer '+t},cache:'no-store',signal:c.signal});clearTimeout(T);
  if(r.ok){const j=await r.json();return{s:'in',name:j.nick||(j.user&&(j.user.global_name||j.user.username))||''}}return{s:r.status===404?'out':r.status===401?'old':'net'}}catch{return{s:'net'}}}
-async function check(w){if(w.exp<Date.now())return'old';const m=await member(w.t),n=get('who');if(m.s==='in'&&n&&n.t===w.t){w.ok=Date.now();if(m.name)w.name=m.name;set('who',w)}return m.s}
+/* роля за сайта и за индикатора на клуба; същата заявка подновява бисквитката на сайта. Ако сървърът не отговаря, отворената страница остава (новите не се зареждат без бисквитка) */
+async function rights(t){if(!SRV)return null;try{const c=new AbortController,T=setTimeout(()=>c.abort(),8000),r=await fetch(SRV+'session',{method:'POST',headers:{Authorization:'Bearer '+t},cache:'no-store',signal:c.signal});clearTimeout(T);
+ if(r.ok){const j=await r.json();sOk=!!j.site;return{site:!!j.site,sub:!!j.sub,owner:!!j.owner,ind:j.ind||null,link:j.link||''}}if(r.status===403){const j=await r.json().catch(()=>({}));if(j.err==='NOSITE')return{site:false}}return null}catch{return null}}
+async function check(w){if(w.exp<Date.now())return'old';const m=await member(w.t);if(m.s!=='in')return m.s;const r=await rights(w.t),n=get('who');if(r&&!r.site)return'nosite';
+ if(n&&n.t===w.t){w.ok=Date.now();if(m.name)w.name=m.name;if(r)Object.assign(w,{sub:r.sub,owner:r.owner,ind:r.ind,link:r.link});set('who',w)}return'in'}
 
 async function login(){const v=b64(crypto.getRandomValues(new Uint8Array(48))),s=b64(crypto.getRandomValues(new Uint8Array(16))),c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));set('pk',{v,s,at:Date.now(),home:HERE!==BACK});
  location.href='https://discord.com/oauth2/authorize?'+new URLSearchParams({response_type:'code',client_id:CLIENT,scope:'guilds.members.read',redirect_uri:BACK,state:s,code_challenge:c,code_challenge_method:'S256',...(get('seen')?{prompt:'none'}:{})})}
 async function finish(q,k){if(q.get('error'))throw Error('Входът беше отказан. Натисни „Влез с Discord“ и потвърди.');if(!k||q.get('state')!==k.s||Date.now()-k.at>9e5)throw Error('Входът изтече. Опитай пак.');
  let r;try{r=await fetch(API+'oauth2/token',form({client_id:CLIENT,grant_type:'authorization_code',code:q.get('code'),redirect_uri:BACK,code_verifier:k.v}))}catch{throw Error('Няма връзка с Discord. Опитай пак.')}
  if(!r.ok)throw Error('Discord не потвърди входа. Опитай пак.');const j=await r.json(),m=await member(j.access_token);if(m.s!=='in'){del('seen');revoke(j.access_token);throw Error(m.s==='out'?MSG.out:'Discord не отговори. Опитай пак след минута.')}
- const n=Date.now(),w={name:m.name,t:j.access_token,ok:n,exp:n+Math.min(j.expires_in||604800,604800)*1e3-6e4};set('who',w);set('seen',1);return w}
+ const R=await rights(j.access_token);if(R&&!R.site){revoke(j.access_token);throw Error(MSG.nosite)}
+ const n=Date.now(),w={name:m.name,t:j.access_token,ok:n,exp:n+Math.min(j.expires_in||604800,604800)*1e3-6e4,...(R?{sub:R.sub,owner:R.owner,ind:R.ind,link:R.link}:{})};set('who',w);set('seen',1);return w}
 
 /* екранът за вход */
 const CSS=`#gate{position:fixed;inset:0;z-index:99;overflow:auto;background:#000;color:#fff;display:grid;place-items:center;padding:24px max(20px,4vw);font:17px/1.5 "Sofia Sans",system-ui,sans-serif}
@@ -31,15 +41,22 @@ function gate(on,note,busy){if(!box){if(!on)return;const s=el('style',{textConte
   box=el('main',{id:'gate'},el('div',{},el('img',{src:ROOT+'logo.webp',alt:'',width:512,height:512}),el('section',{},el('h1',{textContent:'MBM Trader CLUB'}),el('p',{textContent:'Пазарни новини, графики на живо и терминал за чертане. Само за хората от нашия Discord сървър.'}),el('p',{className:'err',id:'gerr',role:'alert'}),el('button',{id:'login',type:'button',onclick:()=>login().catch(()=>gate(true,'Браузърът не пусна входа. Опитай пак.'))}),el('p',{className:'sm',textContent:'Виждаме само името ти и дали си в сървъра. Паролата си остава в Discord.'}))));document.body.append(box)}
  box.hidden=!on;const e=document.getElementById('gerr'),b=document.getElementById('login');e.textContent=note||'';e.hidden=!note;b.disabled=!!busy;b.textContent=busy?'Проверявам дали си в сървъра…':'Влез с Discord'}
 
-let tried=0;async function again(){const w=get('who'),n=Date.now();if(!w)return location.reload();if(n-w.ok<HOUR||n-tried<6e5)return;tried=n;const s=await check(w);if(s==='out'||s==='old'){del('who');set('note',MSG[s]);location.reload()}else if(s==='net'&&Date.now()-w.ok>DAY)location.reload()}
+const ok=x=>/^\/(?![\/\\]|api\/|login\/)[^\s]{0,500}$/.test(x);
+let tried=0;async function again(){const w=get('who'),n=Date.now();if(!w)return location.reload();if(n-w.ok<HOUR||n-tried<6e5)return;tried=n;const s=await check(w);if(s==='out'||s==='old'||s==='nosite'){del('who');drop();set('note',MSG[s]);location.reload()}else if(s==='net'&&Date.now()-w.ok>DAY)location.reload()}
 function pass(w,fn){gate(false);setInterval(again,6e4);document.addEventListener('visibilitychange',()=>document.hidden||again());addEventListener('storage',e=>{if(e.key==='mbmt.who'&&!e.newValue)location.reload()});fn(w)}
 
 window.MBM={
- async enter(fn){const q=new URLSearchParams(location.search),back=HERE===BACK&&(q.has('code')||q.has('error'));if(back)history.replaceState(null,'',HERE);let w=get('who'),note=take('note');
+ api:SRV,token:()=>(get('who')||{}).t||'',who:()=>get('who')||{},
+ async enter(fn){const q=new URLSearchParams(location.search),back=HERE===BACK&&(q.has('code')||q.has('error')),nx=q.get('next');if(DOOR&&nx&&ok(nx))set('next',nx);if(back||(DOOR&&nx))history.replaceState(null,'',HERE);let w=get('who'),note=take('note');
   if(w&&!w.t){del('who');w=null;note='Вече проверяваме при всяко отваряне дали си в сървъра. Влез с Discord още веднъж.'}
   const home=k=>k&&k.home&&HERE===BACK;
-  if(w){if(back&&home(take('pk')))return location.replace(ROOT);if(Date.now()-w.ok<6e4)return pass(w,fn);const t=setTimeout(()=>gate(true,'',true),500),s=await check(w);clearTimeout(t);if(s==='in'||(s==='net'&&Date.now()-w.ok<DAY))return pass(w,fn);if(s!=='net')del('who');if(s==='out')del('seen');note=MSG[s]}
+  if(w){if(back&&home(take('pk')))return location.replace(ROOT);if(Date.now()-w.ok<6e4&&!DOOR)return pass(w,fn);const t=setTimeout(()=>gate(true,'',true),500),s=await check(w);clearTimeout(t);if(s==='in'||(s==='net'&&Date.now()-w.ok<DAY))return pass(w,fn);if(s!=='net'){del('who');drop()}if(s==='out')del('seen');note=MSG[s]}
   else if(back){gate(true,'',true);const k=take('pk');try{w=await finish(q,k)}catch(e){note=e.message}if(home(k)){if(!w)set('note',note);return location.replace(ROOT)}if(w)return pass(w,fn)}
   gate(true,note)},
- async leave(){const w=get('who');del('who');if(w&&w.t)await Promise.race([revoke(w.t),new Promise(r=>setTimeout(r,1500))]);location.reload()}};
+ // страницата за вход на нашия сървър: щом бисквитката е дадена, връща човека там, откъдето е дошъл
+ async home(){const w=get('who');if(SRV&&!sOk&&w)await rights(w.t);if(SRV&&!sOk)return gate(true,MSG.srv);
+  let a=[];try{a=JSON.parse(sessionStorage.getItem('mbm.loop')||'[]')}catch{}const n=Date.now();a=a.filter(x=>n-x<3e4);
+  if(a.length>=3){try{sessionStorage.removeItem('mbm.loop')}catch{}return gate(true,MSG.cookie)}try{sessionStorage.setItem('mbm.loop',JSON.stringify([...a,n]))}catch{}
+  const x=take('next');location.replace(x&&ok(x)?x:ROOT)},
+ async leave(){const w=get('who');del('who');if(OWN&&SRV)await fetch(SRV+'session',{method:'DELETE'}).catch(()=>{});if(w&&w.t)await Promise.race([revoke(w.t),new Promise(r=>setTimeout(r,1500))]);location.reload()}};
 }

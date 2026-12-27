@@ -1,0 +1,40 @@
+# Сайтът на клуба на наш сървър. setup.sh слага истинския адрес на мястото на mbm.example.com
+# и копира файла в /etc/caddy/Caddyfile. Caddy сам взима и подновява сертификата (https).
+# Всичко освен входа минава през ключалката (/api/gate): без бисквитка от входа с Discord не се отваря нищо.
+mbm.example.com {
+	encode zstd gzip
+	header {
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+
+	# не се показват: git, сървърният код и бележките в хранилището
+	@hidden path /.git /.git/* /.github /.github/* /server /server/* /README.md /LICENSE
+	handle @hidden {
+		respond 404
+	}
+
+	# сървърът на клуба: сам проверява входа и ролите при всяка заявка
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8787
+	}
+
+	# входът: отворен за всички (само екранът „Влез с Discord“)
+	@open path /login /login/ /login/index.html /auth.js /logo.webp /icon-96.png /icon-180.png /share.jpg /favicon.ico
+	handle @open {
+		root * /srv/mbm/site
+		file_server
+	}
+
+	# всичко останало (новини, терминал, данни): само с бисквитката от входа
+	handle {
+		forward_auth 127.0.0.1:8787 {
+			uri /api/gate
+		}
+		root * /srv/mbm/site
+		file_server
+	}
+}

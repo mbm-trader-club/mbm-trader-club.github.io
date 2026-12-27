@@ -1,0 +1,30 @@
+[Unit]
+Description=MBM Trader CLUB: сървърът на клуба (индикаторът и ключалката на сайта)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mbm
+Group=mbm
+Environment=DATA_DIR=/var/lib/mbm-api HOST=127.0.0.1 PORT=8787
+EnvironmentFile=/etc/mbm/mbm.env
+ExecStart=/usr/bin/node /srv/mbm/site/server/index.js
+Restart=always
+RestartSec=2
+StateDirectory=mbm-api
+StateDirectoryMode=0700
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/mbm-api
+
+[Install]
+WantedBy=multi-user.target

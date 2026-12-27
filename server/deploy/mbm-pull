@@ -1,0 +1,8 @@
+#!/bin/sh
+# Взима новото от GitHub (новините идват там на всеки 3 часа). Ако е сменен кодът на сървъра, го рестартира.
+set -eu
+cd /srv/mbm/site
+old=$(runuser -u mbm -- git rev-parse HEAD:server)
+runuser -u mbm -- git pull -q --ff-only
+new=$(runuser -u mbm -- git rev-parse HEAD:server)
+[ "$old" = "$new" ] || systemctl restart mbm-api

@@ -1,0 +1,7 @@
+[Unit]
+Description=MBM Trader CLUB: новите новини и промени от GitHub
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/mbm-pull
