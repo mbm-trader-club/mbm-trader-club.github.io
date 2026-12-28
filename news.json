@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-27T23:48:25+02:00",
- "next_update": "2026-12-28T07:41:00+02:00",
- "note": "Почивни дни: борсите в САЩ отварят пак в понеделник, 28 декември, а Лондон във вторник, 29 декември. Крипто се търгува нормално.",
+ "updated": "2026-12-28T07:47:38+02:00",
+ "next_update": "2026-12-28T10:41:00+02:00",
+ "note": "Днес борсите в Лондон, Канада и Австралия са затворени заради празника. В САЩ търговията започва в 16:30 ч.",
  "lead": "chip-nosign-1227",
  "board": [
   {
    "name": "Биткойн",
-   "price": "49 497 $",
-   "chg": 0.44,
-   "asof": "27.12, 23:26",
+   "price": "48 225 $",
+   "chg": -2.0,
+   "asof": "28.12, 07:34",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 584 $",
-   "chg": 0.7,
-   "asof": "27.12, 23:26",
+   "price": "1 551 $",
+   "chg": -1.68,
+   "asof": "28.12, 07:34",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 635,80 $",
-   "chg": 0.3,
-   "asof": "24.12, 22:31",
-   "source": "Kitco",
-   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   "price": "3 592,51 $",
+   "chg": -1.3,
+   "asof": "28.12, 06:13",
+   "source": "Reuters през MyJoyOnline",
+   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
   },
   {
    "name": "Сребро",
-   "price": "42,50 $",
-   "chg": 1.23,
-   "asof": "24.12, 22:31",
-   "source": "Kitco",
-   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
+   "price": "41,75 $",
+   "chg": -1.6,
+   "asof": "28.12, 06:13",
+   "source": "Reuters през MyJoyOnline",
+   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
   },
   {
    "name": "Петрол Brent",
-   "price": "90,80 $",
-   "chg": 0.17,
-   "asof": "24.12, край",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/brent-crude-oil"
+   "price": "90,54 $",
+   "chg": -0.3,
+   "asof": "28.12, 04:30",
+   "source": "AFP през Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html"
   },
   {
    "name": "S&P 500",
@@ -70,35 +70,35 @@
   },
   {
    "name": "Nikkei 225",
-   "price": "60 247,34",
-   "chg": -0.6,
-   "asof": "25.12, край",
+   "price": "60 031,43",
+   "chg": -0.4,
+   "asof": "28.12, 07:13",
    "source": "AP",
-   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
   },
   {
    "name": "Индекс на долара",
-   "price": "106,13",
-   "chg": -0.21,
-   "asof": "24.12, край",
-   "source": "Global View",
-   "url": "https://global-view.com/market-desk/fx-start-tokyo-core-cpi-december/"
+   "price": "106,26",
+   "chg": 0.2,
+   "asof": "28.12, сутрин",
+   "source": "Finwire",
+   "url": "https://finwire.io/news/forex-news/asia-fx-yen-hits-5-month-low-as-boj-flags-inflation-risks-from-currency-weakness"
   },
   {
    "name": "USD/JPY",
-   "price": "161,80",
-   "chg": -0.06,
-   "asof": "25.12, 15:06",
-   "source": "FX Leaders",
-   "url": "https://www.fxleaders.com/news/2026/12/25/usd-jpy-forecast-dollar-capped-at-161-98-as-record-budget-offsets-tokyo-cpi/"
+   "price": "162,24",
+   "chg": 0.23,
+   "asof": "28.12, 07:13",
+   "source": "AP",
+   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
   },
   {
    "name": "EUR/USD",
-   "price": "1,0703",
-   "chg": 0,
-   "asof": "25.12, 06:34",
+   "price": "1,0684",
+   "chg": -0.12,
+   "asof": "28.12, 07:13",
    "source": "AP",
-   "url": "https://www.clickondetroit.com/business/2026/12/25/shares-fall-in-japan-and-china-after-us-stocks-finish-a-second-straight-winning-week/"
+   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
   }
  ],
  "news": [
@@ -117,6 +117,19 @@
    "url": "https://www.trumpstruth.org/statuses/44092"
   },
   {
+   "id": "asia-chips-1228",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T07:13:00+02:00",
+   "title": "Борсите в Азия падат заради закона за AI чиповете",
+   "text": "Сутринта Сеул губи 1,6%, Хонконг 1%, а Токио 0,4%. Фючърсите на S&P 500 са с 0,3% надолу. В Сеул SK Hynix падаше с около 3%, а Samsung с около 2%.",
+   "why": "Инвеститорите очакват законът скоро да влезе в сила и чакат отговора на Китай. В Южна Корея има и втора причина: големите акционери продават преди края на годината заради данъците.",
+   "source": "AP през ClickOrlando",
+   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+  },
+  {
    "id": "truce-1225",
    "cat": [
     "idx",
@@ -130,6 +143,58 @@
    "why": "Старият срок изтичаше на 10 януари. Спорът за чиповете обаче остава и Пекин заплашва с ответни мерки.",
    "source": "AP през 6abc",
    "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
+  },
+  {
+   "id": "yen-1228",
+   "cat": [
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T04:21:00+02:00",
+   "title": "Йената падна до най-ниското си ниво от пет месеца",
+   "text": "Доларът стигна 162,28 йени, най-много от 30 юли. Мненията от заседанието на Японската централна банка показаха, че тя се тревожи: слабата йена вдига цените. Ноемврийското производство в Япония се качи само с 0,2% при очаквани около 1,2%.",
+   "why": "Доларът е силен, защото пазарът дава 85% шанс Фед пак да вдигне лихвата през януари. Около тези нива Япония вече е купувала йени, за да спре спада.",
+   "source": "Investing.com",
+   "url": "https://investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233"
+  },
+  {
+   "id": "gold-1228",
+   "cat": [
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T06:47:00+02:00",
+   "title": "Златото падна под 3 600 $ заради силния долар",
+   "text": "Спот цената беше 3 592,51 $ в 06:13 ч. (-1,3%). Среброто падна с 1,6% до 41,75 $. От началото на годината златото е надолу с над 16%.",
+   "why": "Инфлацията в САЩ остава висока и пазарът чака още по-високи лихви. Част от хората прибират печалби, а търговията около празниците е слаба. Протоколът на Фед излиза в сряда.",
+   "source": "Reuters през MyJoyOnline",
+   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
+  },
+  {
+   "id": "oil-1228",
+   "cat": [
+    "oil"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T05:35:00+02:00",
+   "title": "Петролът стои около 90 $ въпреки нов удар по танкер в Ормуз",
+   "text": "Brent беше 90,25 $ в 03:39 ч. (-0,6%), а преди това за кратко падна под 90 $. В неделя вечер неизвестен снаряд уцели още един танкер в Ормузкия проток, край Оман. Екипажът е добре.",
+   "why": "Поканата на САЩ за преки преговори с Иран намалява страха от нова война, а за 2027 г. се чака излишък от петрол. Външният министър на Иран обаче каза, че сериозни преговори няма.",
+   "source": "Reuters през Business Recorder",
+   "url": "https://brecorder.com/news/40455589/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions"
+  },
+  {
+   "id": "btc-1228",
+   "cat": [
+    "crypto"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T07:26:00+02:00",
+   "title": "Биткойн пак не се задържа над 50 000 $ и падна към 48 200 $",
+   "text": "За едно денонощие цената стигна 50 285 $ и после слезе до около 48 240 $ (-1,9%). Етерът е надолу с 1,7% до около 1 550 $.",
+   "why": "Търговията около празниците е слаба, а в американските биткойн фондове за седмицата са влезли само 7,6 млн. $. Надолу са и акциите на компаниите за чипове.",
+   "source": "crypto.news",
+   "url": "https://crypto.news/why-is-bitcoin-price-down-today-6/"
   },
   {
    "id": "iran-letter-1227",
@@ -155,7 +220,7 @@
    "time": "2026-12-27T22:56:00+02:00",
    "title": "Хусите твърдят, че са ударили и петролен резервоар на пристанището в Джеда",
    "text": "Те обявиха четири атаки в неделя: в Рияд, на пристанището в Джеда и по военен щаб в Джизан. Коалицията, водена от Саудитска Арабия, потвърди само удар по трансформатор в Джеда и обеща твърд отговор.",
-   "why": "Саудитска Арабия е голям износител на петрол, а той не се търгува през уикенда. За резервоара няма потвърждение и не се съобщава за спрян износ. Саудитската борса завърши в неделя с 0,66% надолу.",
+   "why": "Саудитска Арабия е голям износител на петрол. За резервоара няма потвърждение и не се съобщава за спрян износ. Саудитската борса завърши в неделя с 0,66% надолу, а петролът в понеделник не поскъпна рязко.",
    "source": "Tafs",
    "url": "https://tafs.uz/en/2026/12/28/houthis-claim-four-attacks-on-sites-in-riyadh-jeddah-and-jizan"
   },
@@ -170,7 +235,7 @@
    "time": "2026-12-27T14:13:00+02:00",
    "title": "САЩ струпват самолети край Куба, Тръмп още решава за военни действия",
    "text": "За едно денонощие поне 22 самолета за зареждане във въздуха са отишли в бази във Флорида. Край острова е забелязан и американски военен кораб. Тръмп каза, че ще реши през следващите седмици дали са нужни военни действия.",
-   "why": "Заповед няма, а военните наричат движенията обичайни. Политици и от двете партии в САЩ са против удар. Куба не е голям производител на петрол, но нова война засяга настроението на всички пазари. Те отварят в нощта срещу понеделник.",
+   "why": "Заповед няма, а военните наричат движенията обичайни. Политици и от двете партии в САЩ са против удар. Куба не е голям производител на петрол, но нова война засяга настроението на всички пазари.",
    "source": "Al Jazeera",
    "url": "https://aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba"
   },
@@ -189,73 +254,6 @@
    "url": "https://world.storm.mg/articles/1194872"
   },
   {
-   "id": "tanker-jubail-1227",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-27T12:48:00+02:00",
-   "title": "Пак е ударен танкер край Саудитска Арабия, втори за три дни",
-   "text": "Неизвестен снаряд е уцелил машинното отделение на 69 морски мили от Джубайл около 00:45 ч. в неделя. На палубата е избухнал пожар, екипажът е добре. Британската морска служба UKMTO съобщи със закъснение и за танкер, ударен в петък на влизане в Ормузкия проток; той е продължил пътя си.",
-   "why": "Оттам минава голяма част от петрола в света, а той не се търгува през уикенда. Иран твърди, че в неделя още два танкера са се запалили от мини, но няма независимо потвърждение.",
-   "source": "JBizNews",
-   "url": "https://jbiznews.com/tanker-ablaze-off-jubail-iran-claims-mine-hits-near-hormuz-december-27/"
-  },
-  {
-   "id": "lebanon-strikes-1227",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-27T12:38:00+02:00",
-   "title": "Израел удари източен Ливан ден след убийството на военния шеф на Хизбула",
-   "text": "В неделя е имало над 17 въздушни удара в долината Бекаа. Преди това Израел предупреди хората да се изтеглят, за пръв път в Ливан от началото на септември. Ранени са двама спасители.",
-   "why": "Ударът в събота беше най-близкият до Бейрут от примирието през юни. Хизбула е съюзник на Иран, затова напрежението засяга петрола и златото, които не се търгуват през уикенда.",
-   "source": "Reuters през GMA News",
-   "url": "https://www.gmanetwork.com/news/topstories/world/1013852/israel-launches-wave-of-strikes-on-eastern-lebanon-in-escalating-attacks-on-hezbollah/story/"
-  },
-  {
-   "id": "china-profits-1227",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-27T05:42:00+02:00",
-   "title": "Китай: печалбите на заводите растат най-бавно от три месеца",
-   "text": "През ноември те са с 4,9% повече отпреди година, а през октомври ръстът беше 20,1%. От януари до ноември печалбите са нагоре с 14,8%. За същия период електрониката е нагоре със 103,1%, а автомобилите са надолу с 28,5%.",
-   "why": "Данните излязоха в почивен ден и китайските борси ще ги видят чак в понеделник. Търсенето в част от икономиката е слабо, а електрониката расте заради AI.",
-   "source": "Reuters през Business Standard",
-   "url": "https://www.business-standard.com/amp/world-news/china-s-industrial-profit-growth-slows-to-3-month-low-in-nov-on-weak-demand-126122700105_1.html"
-  },
-  {
-   "id": "coinbase-hack-1225",
-   "cat": [
-    "crypto"
-   ],
-   "impact": 2,
-   "time": "2026-12-25T21:00:00+02:00",
-   "title": "Coinbase потвърди кражба на Коледа, парите на клиентите не са засегнати",
-   "text": "Нападател е използвал грешка в системата за депозити и е взел пари на самата компания. Coinbase говори за малка сума и казва, че грешката е поправена. Анализаторите от Lookonchain смятат загубата за около 85,6 млн. $, но борсата не е потвърдила числото.",
-   "why": "Сумата е около 1% от парите на компанията в края на септември (8,6 млрд. $). През 2026 г. от крипто борси и услуги са откраднати над 8,96 млрд. $ (Chainalysis).",
-   "source": "CryptoSlate",
-   "url": "https://cryptoslate.com/coinbase-suffers-85-million-christmas-day-exploit-as-crypto-thefts-approach-9-billion-in-2026/"
-  },
-  {
-   "id": "gold-1224",
-   "cat": [
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-24T22:37:00+02:00",
-   "title": "Златото се върна над 3 600 $, след като доларът отслабна",
-   "text": "Спот цената беше 3 635,80 $ в четвъртък следобед в Ню Йорк (+0,30%). В сряда падна под 3 580 $. Среброто се качи с 1,23% до 42,50 $.",
-   "why": "По-слаб долар помага на златото, а очакванията за по-високи лихви му пречат. Следващият голям повод е протоколът на Фед на 30 декември.",
-   "source": "Kitco",
-   "url": "https://www.kitco.com/news/article/2026-12-24/gold-and-silver-gain-us-dollar-eases-equities-rally-christmas-eve-trading"
-  },
-  {
    "id": "wallst-1224",
    "cat": [
     "idx"
@@ -270,24 +268,6 @@
   }
  ],
  "calendar": [
-  {
-   "time": "2026-12-28T01:50:00+02:00",
-   "impact": 1,
-   "title": "Япония: мненията от заседанието на централната банка",
-   "note": "За йената.",
-   "source": "investingLive",
-   "url": "https://investinglive.com/central-banks/boj-summary-of-opinions-preview-7-2-vote-puts-the-pace-of-2027-rate-hikes-in-focus/"
-  },
-  {
-   "time": "2026-12-28T01:50:00+02:00",
-   "impact": 1,
-   "title": "Япония: промишлено производство, ноември",
-   "note": "За йената и японските акции.",
-   "source": "investingLive",
-   "url": "https://investinglive.com/central-banks/boj-summary-of-opinions-preview-7-2-vote-puts-the-pace-of-2027-rate-hikes-in-focus/",
-   "prev": "-1,4%",
-   "forecast": "+1,3%"
-  },
   {
    "time": "2026-12-28T15:30:00+02:00",
    "impact": 2,
@@ -499,6 +479,11 @@
   "jeddah-power-1227",
   "chip-nosign-1227",
   "iran-letter-1227",
-  "jeddah-port-1227"
+  "jeddah-port-1227",
+  "asia-chips-1228",
+  "yen-1228",
+  "gold-1228",
+  "oil-1228",
+  "btc-1228"
  ]
 }
