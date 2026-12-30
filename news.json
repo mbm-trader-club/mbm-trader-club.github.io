@@ -1,319 +1,274 @@
 {
- "updated": "2026-12-28T07:47:38+02:00",
- "next_update": "2026-12-28T10:41:00+02:00",
- "note": "Днес борсите в Лондон, Канада и Австралия са затворени заради празника. В САЩ търговията започва в 16:30 ч.",
- "lead": "chip-nosign-1227",
+ "updated": "2026-12-30T18:08:06+02:00",
+ "next_update": "2026-12-30T19:41:00+02:00",
+ "note": "Борсите в Япония и Южна Корея са затворени до 4 януари, а в САЩ не се търгува в петък, 1 януари.",
+ "lead": "cuba-strike-1230",
  "board": [
   {
    "name": "Биткойн",
-   "price": "48 225 $",
-   "chg": -2.0,
-   "asof": "28.12, 07:34",
+   "price": "48 881 $",
+   "chg": 1.26,
+   "asof": "30.12, 17:19",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 551 $",
-   "chg": -1.68,
-   "asof": "28.12, 07:34",
+   "price": "1 582 $",
+   "chg": 2.21,
+   "asof": "30.12, 17:19",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 592,51 $",
-   "chg": -1.3,
-   "asof": "28.12, 06:13",
-   "source": "Reuters през MyJoyOnline",
-   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
+   "price": "3 540,72 $",
+   "chg": -0.08,
+   "asof": "30.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Сребро",
-   "price": "41,75 $",
-   "chg": -1.6,
-   "asof": "28.12, 06:13",
-   "source": "Reuters през MyJoyOnline",
-   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
+   "price": "40,83 $",
+   "chg": -0.78,
+   "asof": "30.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Петрол Brent",
-   "price": "90,54 $",
-   "chg": -0.3,
-   "asof": "28.12, 04:30",
-   "source": "AFP през Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/world-indices/articles/asian-stocks-sink-trump-allow-024553679.html"
+   "price": "87,27 $",
+   "chg": -2.35,
+   "asof": "30.12, 17:17",
+   "source": "OilPrice",
+   "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html"
   },
   {
    "name": "S&P 500",
-   "price": "7 430,92",
-   "chg": 0.71,
-   "asof": "24.12, край",
-   "source": "Reuters през Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   "price": "7 397,32",
+   "chg": 0.05,
+   "asof": "30.12, 16:30",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
   },
   {
    "name": "Nasdaq",
-   "price": "25 187,15",
-   "chg": 0.63,
-   "asof": "24.12, край",
-   "source": "Reuters през Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   "price": "24 973,02",
+   "chg": 0.15,
+   "asof": "30.12, 16:30",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
   },
   {
    "name": "Dow Jones",
-   "price": "50 539,15",
-   "chg": 0.86,
-   "asof": "24.12, край",
-   "source": "Reuters през Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   "price": "50 448,66",
+   "chg": -0.01,
+   "asof": "30.12, 16:30",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
   },
   {
    "name": "Nikkei 225",
-   "price": "60 031,43",
-   "chg": -0.4,
-   "asof": "28.12, 07:13",
-   "source": "AP",
-   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+   "price": "61 060,46",
+   "chg": 0.5,
+   "asof": "30.12, край",
+   "source": "AP през KSAT",
+   "url": "https://www.ksat.com/business/2026/12/30/asian-shares-are-mixed-after-a-pullback-in-major-tech-stocks-drags-wall-st-lower/"
   },
   {
    "name": "Индекс на долара",
-   "price": "106,26",
-   "chg": 0.2,
-   "asof": "28.12, сутрин",
-   "source": "Finwire",
-   "url": "https://finwire.io/news/forex-news/asia-fx-yen-hits-5-month-low-as-boj-flags-inflation-risks-from-currency-weakness"
+   "price": "106,81",
+   "chg": 0.03,
+   "asof": "30.12, 17:18",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
   },
   {
    "name": "USD/JPY",
-   "price": "162,24",
-   "chg": 0.23,
-   "asof": "28.12, 07:13",
-   "source": "AP",
-   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+   "price": "162,29",
+   "chg": -0.28,
+   "asof": "30.12, 17:18",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
   },
   {
    "name": "EUR/USD",
-   "price": "1,0684",
-   "chg": -0.12,
-   "asof": "28.12, 07:13",
-   "source": "AP",
-   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
+   "price": "1,0618",
+   "chg": -0.06,
+   "asof": "30.12, 17:18",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
   }
  ],
  "news": [
   {
-   "id": "chip-nosign-1227",
-   "cat": [
-    "idx",
-    "fx"
-   ],
-   "impact": 3,
-   "time": "2026-12-27T23:26:00+02:00",
-   "title": "Тръмп: няма да подпиша закона за AI чиповете, но няма и да го спра",
-   "text": "В неделя вечер Тръмп написа, че законът не е нужен и вреди на отношенията с Китай. Той ще го остави да продължи без подпис, макар че на 24 декември обеща да го подпише. Срокът е 1 януари и след него законът най-вероятно влиза в сила.",
-   "why": "Законът пази поне за 18 месеца забраната най-мощните чипове на Nvidia да се изнасят за Китай, а Пекин заплаши с ответни мерки. Тръмп пише, че заради закона отпада голяма китайска покупка на земеделски стоки, но Китай не е обявявал отказ.",
-   "source": "Trump’s Truth (архив на Truth Social)",
-   "url": "https://www.trumpstruth.org/statuses/44092"
-  },
-  {
-   "id": "asia-chips-1228",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-28T07:13:00+02:00",
-   "title": "Борсите в Азия падат заради закона за AI чиповете",
-   "text": "Сутринта Сеул губи 1,6%, Хонконг 1%, а Токио 0,4%. Фючърсите на S&P 500 са с 0,3% надолу. В Сеул SK Hynix падаше с около 3%, а Samsung с около 2%.",
-   "why": "Инвеститорите очакват законът скоро да влезе в сила и чакат отговора на Китай. В Южна Корея има и втора причина: големите акционери продават преди края на годината заради данъците.",
-   "source": "AP през ClickOrlando",
-   "url": "https://www.clickorlando.com/business/2026/12/28/asian-shares-and-us-futures-slip-while-oil-prices-rise-as-a-tumultuous-year-winds-down/"
-  },
-  {
-   "id": "truce-1225",
+   "id": "cuba-strike-1230",
    "cat": [
     "idx",
     "fx",
+    "oil",
     "gold"
    ],
    "impact": 3,
-   "time": "2026-12-25T00:48:00+02:00",
-   "title": "Китай потвърди: търговското примирие със САЩ е удължено с шест месеца",
-   "text": "Китайското търговско министерство го обяви в четвъртък, ден след Вашингтон. Примирието вече важи до 10 юли 2027 г. То държи митата ниски и облекчава износа на редкоземни метали.",
-   "why": "Старият срок изтичаше на 10 януари. Спорът за чиповете обаче остава и Пекин заплашва с ответни мерки.",
-   "source": "AP през 6abc",
-   "url": "https://6abc.com/story/us-china-extend-trade-truce-6-months-trump-plans-new-chip-export-restrictions/20193938/"
+   "time": "2026-12-30T07:23:00+02:00",
+   "title": "САЩ удариха военен обект в Хавана, Тръмп твърди, че вече има разговори",
+   "text": "В понеделник самолети F-35 удариха военна корабостроителница на пристанището в Хавана. Куба съобщи за един ранен и скъса отношенията със САЩ. Във вторник Тръмп каза, че Рубио е предал условията на САЩ и говори с Куба всеки ден, а Хавана в понеделник отрече да има разговори.",
+   "why": "Тръмп заплаши с много по-силен удар, ако Куба отвърне. Засега пазарите са спокойни: в понеделник S&P 500 падна с 0,27%, а доларът леко поскъпна.",
+   "source": "BNO News",
+   "url": "https://bnonews.com/index.php/2026/12/trump-says-rubio-is-in-talks-with-cuba-to-deliver-u-s-terms-after-strikes/"
   },
   {
-   "id": "yen-1228",
-   "cat": [
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2026-12-28T04:21:00+02:00",
-   "title": "Йената падна до най-ниското си ниво от пет месеца",
-   "text": "Доларът стигна 162,28 йени, най-много от 30 юли. Мненията от заседанието на Японската централна банка показаха, че тя се тревожи: слабата йена вдига цените. Ноемврийското производство в Япония се качи само с 0,2% при очаквани около 1,2%.",
-   "why": "Доларът е силен, защото пазарът дава 85% шанс Фед пак да вдигне лихвата през януари. Около тези нива Япония вече е купувала йени, за да спре спада.",
-   "source": "Investing.com",
-   "url": "https://investing.com/news/forex-news/yen-briefly-hits-5month-low-after-boj-policy-signals-5104233"
-  },
-  {
-   "id": "gold-1228",
-   "cat": [
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-28T06:47:00+02:00",
-   "title": "Златото падна под 3 600 $ заради силния долар",
-   "text": "Спот цената беше 3 592,51 $ в 06:13 ч. (-1,3%). Среброто падна с 1,6% до 41,75 $. От началото на годината златото е надолу с над 16%.",
-   "why": "Инфлацията в САЩ остава висока и пазарът чака още по-високи лихви. Част от хората прибират печалби, а търговията около празниците е слаба. Протоколът на Фед излиза в сряда.",
-   "source": "Reuters през MyJoyOnline",
-   "url": "https://www.myjoyonline.com/gold-drops-over-1-as-fed-rate-hike-bets-firm-dollar-weigh/"
-  },
-  {
-   "id": "oil-1228",
+   "id": "oil-1230",
    "cat": [
     "oil"
    ],
    "impact": 2,
-   "time": "2026-12-28T05:35:00+02:00",
-   "title": "Петролът стои около 90 $ въпреки нов удар по танкер в Ормуз",
-   "text": "Brent беше 90,25 $ в 03:39 ч. (-0,6%), а преди това за кратко падна под 90 $. В неделя вечер неизвестен снаряд уцели още един танкер в Ормузкия проток, край Оман. Екипажът е добре.",
-   "why": "Поканата на САЩ за преки преговори с Иран намалява страха от нова война, а за 2027 г. се чака излишък от петрол. Външният министър на Иран обаче каза, че сериозни преговори няма.",
-   "source": "Reuters през Business Recorder",
-   "url": "https://brecorder.com/news/40455589/oil-falls-as-us-push-for-direct-talks-with-iran-reduces-middle-east-tensions"
+   "time": "2026-12-30T17:56:00+02:00",
+   "title": "Петролът падна под 88 $, защото запасите в САЩ скочиха неочаквано",
+   "text": "За седмицата до 25 декември запасите от суров петрол са се качили с 4,96 млн. барела. Очакваха се 0,5 млн., а седмица по-рано бяха 0,83 млн. Brent беше 87,27 $ в 17:17 ч. (-2,35%).",
+   "why": "Това е най-голямото увеличение от август. То натежа повече от ударите по танкери, а за 2027 г. се чака излишък от петрол.",
+   "source": "OilPrice",
+   "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html"
   },
   {
-   "id": "btc-1228",
-   "cat": [
-    "crypto"
-   ],
-   "impact": 2,
-   "time": "2026-12-28T07:26:00+02:00",
-   "title": "Биткойн пак не се задържа над 50 000 $ и падна към 48 200 $",
-   "text": "За едно денонощие цената стигна 50 285 $ и после слезе до около 48 240 $ (-1,9%). Етерът е надолу с 1,7% до около 1 550 $.",
-   "why": "Търговията около празниците е слаба, а в американските биткойн фондове за седмицата са влезли само 7,6 млн. $. Надолу са и акциите на компаниите за чипове.",
-   "source": "crypto.news",
-   "url": "https://crypto.news/why-is-bitcoin-price-down-today-6/"
-  },
-  {
-   "id": "iran-letter-1227",
+   "id": "jazan-tanker-1230",
    "cat": [
     "oil",
     "gold"
    ],
    "impact": 2,
-   "time": "2026-12-27T22:02:00+02:00",
-   "title": "САЩ са предложили на Иран преки преговори, Техеран още не е отговорил",
-   "text": "Висш ирански представител каза пред Reuters, че вицепрезидентът на САЩ Джей Ди Ванс е изпратил поканата по-рано през декември. Иран иска първо да се изпълнят седем условия, сред които край на морската блокада и по-леки санкции за износа на петрол.",
-   "why": "Без договорка ограниченията в Ормузкия проток остават, а оттам минава голяма част от петрола в света. Тръмп каза, че ще реши за следващите стъпки през новата година.",
-   "source": "Reuters през Arab News",
-   "url": "https://www.arabnews.com/middle-east/us-asked-iran-for-direct-talks-says-senior-iranian-official-3017976"
+   "time": "2026-12-30T16:27:00+02:00",
+   "title": "Уцелен е танкер при рафинерия на Aramco, хусите заплашват седем пристанища",
+   "text": "В сряда сутринта неизвестен снаряд удари танкер при рафинерията в Джизан, Саудитска Арабия. Екипажът е добре. Хусите поискаха да се опразнят седем саудитски пристанища на Червено море, сред тях Джеда и Янбу. Още един танкер беше уцелен в Ормузкия проток.",
+   "why": "Червено море е обходният път за петрола, докато Ормуз е опасен. Не е ясно дали танкерът е ударен от хусите.",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/world/gulf/saudi/houthi-warning-to-saudi-ports-raises-red-sea-shipping-fears-1.500800851"
   },
   {
-   "id": "jeddah-port-1227",
+   "id": "yields-1230",
    "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-27T22:56:00+02:00",
-   "title": "Хусите твърдят, че са ударили и петролен резервоар на пристанището в Джеда",
-   "text": "Те обявиха четири атаки в неделя: в Рияд, на пристанището в Джеда и по военен щаб в Джизан. Коалицията, водена от Саудитска Арабия, потвърди само удар по трансформатор в Джеда и обеща твърд отговор.",
-   "why": "Саудитска Арабия е голям износител на петрол. За резервоара няма потвърждение и не се съобщава за спрян износ. Саудитската борса завърши в неделя с 0,66% надолу, а петролът в понеделник не поскъпна рязко.",
-   "source": "Tafs",
-   "url": "https://tafs.uz/en/2026/12/28/houthis-claim-four-attacks-on-sites-in-riyadh-jeddah-and-jizan"
-  },
-  {
-   "id": "cuba-1227",
-   "cat": [
-    "oil",
+    "fx",
     "gold",
     "idx"
    ],
    "impact": 2,
-   "time": "2026-12-27T14:13:00+02:00",
-   "title": "САЩ струпват самолети край Куба, Тръмп още решава за военни действия",
-   "text": "За едно денонощие поне 22 самолета за зареждане във въздуха са отишли в бази във Флорида. Край острова е забелязан и американски военен кораб. Тръмп каза, че ще реши през следващите седмици дали са нужни военни действия.",
-   "why": "Заповед няма, а военните наричат движенията обичайни. Политици и от двете партии в САЩ са против удар. Куба не е голям производител на петрол, но нова война засяга настроението на всички пазари.",
-   "source": "Al Jazeera",
-   "url": "https://aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba"
+   "time": "2026-12-30T16:36:00+02:00",
+   "title": "Доходността на 10-годишните облигации на САЩ стигна 5,08%",
+   "text": "Това е най-високото ниво от почти четири седмици, а годината започна при около 4,15%. Пазарът дава между 83% и 85% шанс Фед пак да вдигне лихвата през януари.",
+   "why": "Високата доходност помага на долара и тежи на златото и акциите. Протоколът от декемврийското заседание на Фед излиза в сряда в 21:00 ч.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
-   "id": "china-probes-1227",
+   "id": "china-chips-1230",
    "cat": [
     "idx",
     "fx"
    ],
    "impact": 2,
-   "time": "2026-12-27T15:00:00+02:00",
-   "title": "Китай приключи две разследвания срещу търговията на САЩ, но мълчи за изводите",
-   "text": "Търговското министерство каза в неделя, че изводите са готови и ще бъдат обявени по-късно. Едното разследване е за мерки на САЩ, които пречат на световните доставки, другото е за пречки пред зелените стоки. И двете започнаха на 27 март.",
-   "why": "Китай заплаши с ответни мерки заради закона за чиповете. В неделя вечер Тръмп каза, че няма да го подпише, но ще го остави да продължи.",
-   "source": "Storm Media",
-   "url": "https://world.storm.mg/articles/1194872"
+   "time": "2026-12-29T22:53:00+02:00",
+   "title": "Китай обещава решителен отговор, ако законът за AI чиповете заработи",
+   "text": "Говорител на китайското външно министерство го каза, без да назове конкретна мярка. Според съветници на властта в Пекин, цитирани от Bloomberg, Китай ще започне с малки стъпки и ще пази силните мерки за по-късно.",
+   "why": "Законът спира износа на мощни AI чипове за Китай и се очаква да влезе в сила на 1 януари без подписа на Тръмп. Най-силният ход на Пекин са редкоземните метали.",
+   "source": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act"
   },
   {
-   "id": "wallst-1224",
+   "id": "wallst-1230",
    "cat": [
     "idx"
    ],
    "impact": 2,
-   "time": "2026-12-24T20:33:00+02:00",
-   "title": "Уолстрийт завърши коледната седмица нагоре",
-   "text": "S&P 500 се качи с 0,71% до 7 430,92, Dow Jones с 0,86% до 50 539,15, а Nasdaq с 0,63% до 25 187,15. За седмицата S&P 500 е с 1,78% нагоре.",
-   "why": "Поводът е удълженото търговско примирие с Китай. Търговията беше скъсена и с малък обем: 10,4 млрд. акции при средно 18,6 млрд.",
-   "source": "Reuters през Kitco",
-   "url": "https://www.kitco.com/news/off-the-wire/2026-12-24/wall-street-ends-higher-christmas-eve-trade-optimism-megacap-gains"
+   "time": "2026-12-30T16:36:00+02:00",
+   "title": "Уолстрийт отвори почти без промяна след два дни спад",
+   "text": "В началото на търговията S&P 500 беше 7 397,32 (+0,05%), Nasdaq се качи с 0,15%, а Dow Jones стоеше на място. Във вторник S&P 500 загуби 0,34%, а Nasdaq 0,61%.",
+   "why": "AI акциите се съвземат, но инвеститорите чакат протокола на Фед. Във вторник 50-дневната средна на S&P 500 и на Dow Jones падна под 200-дневната, за пръв път от април 2025 г.",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
+  },
+  {
+   "id": "yen-1230",
+   "cat": [
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T12:17:00+02:00",
+   "title": "Йената скочи рязко за кратко, намеса на Япония не е потвърдена",
+   "text": "В сряда доларът падна от около 162,7 до 162,05 йени, после върна част от спада. Индексът на долара остава около 106,8, близо до най-високото си ниво от 22 месеца.",
+   "why": "Търговията в края на годината е слаба и движенията са по-резки. Анализатор на SMBC Nikko смята, че това е прибиране на печалби, а не намеса.",
+   "source": "The Private Banker",
+   "url": "https://leprivatebanker.com/2026/12/30/yen-jumps-as-much-as-0-4-to-162-05-per-dollar-in-thin-year-end-trade-stoking-intervention-talk"
+  },
+  {
+   "id": "gold-1230",
+   "cat": [
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T05:17:00+02:00",
+   "title": "Златото падна до най-ниското си ниво от 25 ноември",
+   "text": "В сряда сутринта спот цената беше 3 553,71 $, а среброто 41,30 $. Във вторник златото загуби 1,3%. От началото на годината е надолу с над 17%.",
+   "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. Златото върви към най-слабата си година от 2013 г.",
+   "source": "Reuters през Business Recorder",
+   "url": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
+  },
+  {
+   "id": "stock-perps-court-1230",
+   "cat": [
+    "crypto",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T10:25:00+02:00",
+   "title": "Съд в САЩ спря безсрочните фючърси върху акции в Coinbase и Kalshi",
+   "text": "Във вторник федерален съдия в Ню Йорк замрази разрешенията, които регулаторът CFTC даде на 3 ноември. Решението засяга Coinbase, Kalshi и Bitnomial и важи, докато делото приключи.",
+   "why": "Безсрочните фючърси върху криптовалути не са пряко засегнати. CFTC смята да обжалва.",
+   "source": "CryptoTicker",
+   "url": "https://cryptoticker.io/en/crypto-market-december-30-2026/"
+  },
+  {
+   "id": "chicago-pmi-1230",
+   "cat": [
+    "fx",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T17:51:00+02:00",
+   "title": "Chicago PMI падна до 53,9 през декември, под очакванията",
+   "text": "Прогнозите бяха за над 56, а през ноември индексът беше 57,4.",
+   "why": "Над 50 означава ръст. Производството в района на Чикаго расте четвърти месец поред, но вече по-бавно.",
+   "source": "Advisor Perspectives",
+   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/30/chicago-pmi-december-2026"
+  },
+  {
+   "id": "goods-trade-1228",
+   "cat": [
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-28T16:46:00+02:00",
+   "title": "Дефицитът на САЩ в търговията със стоки стигна рекордните 162,7 млрд. $",
+   "text": "През ноември той е с 8,7% по-голям от октомври (149,7 млрд. $). Прогнозата беше 145,8 млрд. $. Вносът е 373,6 млрд. $, а износът 210,9 млрд. $.",
+   "why": "Расте най-вече вносът на машини и техника: 181,5 млрд. $, със 76,9% повече от преди година.",
+   "source": "Trend and Ticker",
+   "url": "https://trendandticker.com/news/markets/capital-markets/2026-12-28/us-goods-trade-deficit-november-162-billion-capital-goods"
+  },
+  {
+   "id": "btc-1230",
+   "cat": [
+    "crypto"
+   ],
+   "impact": 1,
+   "time": "2026-12-30T17:24:00+02:00",
+   "title": "Биткойн се държи около 48 900 $",
+   "text": "За едно денонощие цената се движи между 47 666 $ и 49 227 $. Във вторник от американските биткойн фондове са излезли 12,7 млн. $.",
+   "why": "Борсата CEX.IO спря всички операции, включително тегленията, заради необичайна активност в своя система. Тя твърди, че парите на клиентите са в безопасност (PANews).",
+   "source": "CoinGlass",
+   "url": "https://www.coinglass.com/currencies/BTC"
   }
  ],
  "calendar": [
-  {
-   "time": "2026-12-28T15:30:00+02:00",
-   "impact": 2,
-   "title": "САЩ: търговия със стоки, ноември",
-   "note": "За долара.",
-   "source": "Finviz",
-   "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-28",
-   "prev": "-149,7 млрд. $",
-   "forecast": "-145,8 млрд. $"
-  },
-  {
-   "time": "2026-12-28T20:00:00+02:00",
-   "impact": 1,
-   "title": "САЩ: търгове на държавни облигации за 139 млрд. $",
-   "note": "За долара и златото. Във вторник има още един за 44 млрд. $.",
-   "source": "Global View",
-   "url": "https://global-view.com/gv-radar-new-year-fed-minutes/"
-  },
-  {
-   "time": "2026-12-29T16:00:00+02:00",
-   "impact": 1,
-   "title": "САЩ: цени на жилищата, октомври",
-   "note": "За долара.",
-   "source": "Globe and Mail през Finwire",
-   "url": "https://finwire.io/news/stock-markets-news/calendar-what-investors-need-to-know-for-the-week-ahead-51",
-   "forecast": "+2,4% за година",
-   "prev": "+2,6% за година"
-  },
-  {
-   "time": "2026-12-30T16:45:00+02:00",
-   "impact": 2,
-   "title": "САЩ: Chicago PMI, декември",
-   "note": "За долара и индексите.",
-   "source": "Finviz",
-   "url": "https://finviz.com/calendar/economic?dateFrom=2026-12-28",
-   "prev": "57,4",
-   "forecast": "56,6"
-  },
-  {
-   "time": "2026-12-30T17:30:00+02:00",
-   "impact": 2,
-   "title": "САЩ: запаси от петрол (EIA)",
-   "note": "За петрола.",
-   "source": "Investrade",
-   "url": "https://investrade.com/weekly-event-calendar-12-27-2026-12-31-2026/"
-  },
   {
    "time": "2026-12-30T21:00:00+02:00",
    "impact": 3,
@@ -323,13 +278,12 @@
    "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
   },
   {
-   "time": "2026-12-31T00:00:00+02:00",
-   "allday": true,
+   "time": "2026-12-30T23:01:00+02:00",
    "impact": 1,
-   "title": "Русия и Украйна: новогодишно примирие до 2 януари",
-   "note": "За петрола и златото. Второ примирие е обявено за 6–8 януари.",
-   "source": "Al Jazeera",
-   "url": "https://www.aljazeera.com/news/2026/12/12/russia-ukraine-agree-holiday-ceasefire-will-it-hold"
+   "title": "Русия и Украйна: започва новогодишното примирие",
+   "note": "До 1 януари, 23:01 ч. За петрола и златото. Второ примирие е обявено за 6–8 януари.",
+   "source": "Kyiv Post",
+   "url": "https://www.kyivpost.com/post/94109"
   },
   {
    "time": "2026-12-31T03:30:00+02:00",
@@ -373,10 +327,50 @@
    "time": "2027-01-01T00:00:00+02:00",
    "allday": true,
    "impact": 2,
-   "title": "САЩ: последен ден за закона за AI чиповете",
-   "note": "За индексите. Тръмп каза, че няма да го подпише. Ако не го върне на Конгреса, най-вероятно влиза в сила.",
-   "source": "Financial Markets",
-   "url": "https://www.financialmarkets.com/article/financial-market-news-sunday-outlook-dec-27-2026"
+   "title": "САЩ: очаква се законът за AI чиповете да влезе в сила",
+   "note": "За индексите. Тръмп каза, че ще го остави да мине без подпис. Китай обеща ответни мерки.",
+   "source": "Al Jazeera",
+   "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it"
+  },
+  {
+   "time": "2027-01-05T15:00:00+02:00",
+   "impact": 1,
+   "title": "Германия: инфлация, декември",
+   "note": "За еврото.",
+   "source": "Admirals",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "prev": "2,7%",
+   "forecast": "2,9%"
+  },
+  {
+   "time": "2027-01-05T17:00:00+02:00",
+   "impact": 2,
+   "title": "САЩ: ISM за промишлеността, декември",
+   "note": "За долара и индексите.",
+   "source": "Admirals",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "prev": "55,4",
+   "forecast": "55,0"
+  },
+  {
+   "time": "2027-01-06T12:00:00+02:00",
+   "impact": 2,
+   "title": "Еврозона: инфлация, декември (първи данни)",
+   "note": "За еврото.",
+   "source": "Admirals",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "prev": "3,7%",
+   "forecast": "3,7%"
+  },
+  {
+   "time": "2027-01-06T15:15:00+02:00",
+   "impact": 2,
+   "title": "САЩ: нови работни места в частния сектор (ADP)",
+   "note": "За долара и златото.",
+   "source": "Admirals",
+   "url": "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+   "prev": "+76 000",
+   "forecast": "+40 000"
   },
   {
    "time": "2027-01-08T15:30:00+02:00",
@@ -384,7 +378,9 @@
    "title": "САЩ: нови работни места (NFP), декември",
    "note": "За всички пазари.",
    "source": "BLS",
-   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm"
+   "url": "https://www.bls.gov/schedule/2027/01_sched_list.htm",
+   "prev": "-6 000",
+   "forecast": "+70 000"
   },
   {
    "time": "2027-01-13T15:30:00+02:00",
@@ -484,6 +480,11 @@
   "yen-1228",
   "gold-1228",
   "oil-1228",
-  "btc-1228"
+  "btc-1228",
+  "cuba-strike-1230",
+  "oil-1230",
+  "jazan-tanker-1230",
+  "yields-1230",
+  "china-chips-1230"
  ]
 }
