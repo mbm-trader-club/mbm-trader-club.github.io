@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-30T19:46:25+02:00",
- "next_update": "2026-12-30T21:41:00+02:00",
+ "updated": "2026-12-30T21:45:45+02:00",
+ "next_update": "2026-12-30T23:41:00+02:00",
  "note": "Борсите в Япония и Южна Корея са затворени до 4 януари, а в САЩ не се търгува в петък, 1 януари.",
- "lead": "cuba-strike-1230",
+ "lead": "fed-minutes-1230",
  "board": [
   {
    "name": "Биткойн",
-   "price": "48 640 $",
-   "chg": 0.96,
-   "asof": "30.12, 19:29",
+   "price": "48 278 $",
+   "chg": 0.97,
+   "asof": "30.12, 21:21",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 568 $",
-   "chg": 1.42,
-   "asof": "30.12, 19:29",
+   "price": "1 556 $",
+   "chg": 1.89,
+   "asof": "30.12, 21:21",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 516,94 $",
-   "chg": -0.75,
+   "price": "3 524,01 $",
+   "chg": -0.55,
    "asof": "30.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Сребро",
-   "price": "40,37 $",
-   "chg": -1.9,
+   "price": "40,47 $",
+   "chg": -1.65,
    "asof": "30.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/gold"
@@ -46,27 +46,27 @@
   },
   {
    "name": "S&P 500",
-   "price": "7 346,28",
-   "chg": -0.64,
-   "asof": "30.12, 19:03",
-   "source": "Reuters през Devdiscourse",
-   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
+   "price": "7 307,76",
+   "chg": -1.16,
+   "asof": "30.12, 21:23",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
    "name": "Nasdaq",
-   "price": "24 756,71",
-   "chg": -0.72,
-   "asof": "30.12, 19:03",
-   "source": "Reuters през Devdiscourse",
-   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
+   "price": "24 604,61",
+   "chg": -1.33,
+   "asof": "30.12, 21:23",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
    "name": "Dow Jones",
-   "price": "50 106,99",
-   "chg": -0.69,
-   "asof": "30.12, 19:03",
-   "source": "Reuters през Devdiscourse",
-   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
+   "price": "49 896,19",
+   "chg": -1.11,
+   "asof": "30.12, 21:23",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
    "name": "Nikkei 225",
@@ -94,14 +94,30 @@
   },
   {
    "name": "EUR/USD",
-   "price": "1,0618",
-   "chg": -0.06,
-   "asof": "30.12, 17:18",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
+   "price": "1,0600",
+   "chg": -0.21,
+   "asof": "30.12, 21:13",
+   "source": "FXStreet",
+   "url": "https://fxstreet.com/news/euro-tests-10600-as-fed-minutes-signal-more-hikes-ahead-202612301913"
   }
  ],
  "news": [
+  {
+   "id": "fed-minutes-1230",
+   "cat": [
+    "fx",
+    "gold",
+    "idx",
+    "crypto"
+   ],
+   "impact": 3,
+   "time": "2026-12-30T21:03:26+02:00",
+   "title": "Протокол на Фед: почти всички очакват още вдигания на лихвата",
+   "text": "На заседанието на 8–9 декември почти всички участници са преценили, че вероятно ще трябват още вдигания. Двама допускат и стъпка над 0,25, ако инфлацията не тръгне убедително към 2%. Според повечето напредъкът срещу инфлацията е спрял.",
+   "why": "Преди протокола пазарът даваше около 85% шанс за ново вдигане на 27 януари. След него доходностите почти не се промениха, а еврото отслабна до около 1,0600 $.",
+   "source": "StockAnalysis",
+   "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
+  },
   {
    "id": "cuba-strike-1230",
    "cat": [
@@ -111,12 +127,53 @@
     "gold"
    ],
    "impact": 3,
-   "time": "2026-12-30T07:23:00+02:00",
-   "title": "САЩ удариха военен обект в Хавана, Тръмп твърди, че вече има разговори",
-   "text": "В понеделник самолети F-35 удариха военна корабостроителница на пристанището в Хавана. Куба съобщи за един ранен и скъса отношенията със САЩ. Във вторник Тръмп каза, че Рубио е предал условията на САЩ и говори с Куба всеки ден, а Хавана в понеделник отрече да има разговори.",
-   "why": "Тръмп заплаши с много по-силен удар, ако Куба отвърне. Засега пазарите са спокойни: в понеделник S&P 500 падна с 0,16%, а доларът леко поскъпна.",
-   "source": "BNO News",
-   "url": "https://bnonews.com/index.php/2026/12/trump-says-rubio-is-in-talks-with-cuba-to-deliver-u-s-terms-after-strikes/"
+   "time": "2026-12-30T18:00:00+02:00",
+   "title": "Тръмп обеща „свободна Куба“ след удара в Хавана, Куба отказва натиск",
+   "text": "В понеделник САЩ удариха военни обекти на пристанището в Хавана. Тръмп каза, че САЩ ще продължат, докато Куба стане свободна, и че Рубио води разговори. Кубинският президент отговори, че страната не преговаря под натиск.",
+   "why": "Тръмп заплаши с много по-силен удар, ако Куба отвърне. Нови удари, срокове или условия засега не са обявени.",
+   "source": "Reuters през Taipei Times",
+   "url": "https://taipeitimes.com/News/world/archives/2026/12/31/2003870398"
+  },
+  {
+   "id": "wallst-dow50k-1230",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T21:23:00+02:00",
+   "title": "Уолстрийт пада с над 1%, Dow Jones слезе под 50 000",
+   "text": "В 21:23 ч. S&P 500 беше 7 307,76 (-1,16%), Dow Jones 49 896,19 (-1,11%), а Nasdaq около 24 605 (-1,33%). SpaceX губи над 3%, а Nvidia и Meta по около 2%.",
+   "why": "Два часа по-рано спадът на S&P 500 беше около 0,6%. На пазара тежат съмненията около AI, чакането на по-високи лихви и напрежението по света.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+  },
+  {
+   "id": "houthi-four-1230",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T20:19:00+02:00",
+   "title": "Хусите твърдят, че са ударили четири обекта в Саудитска Арабия",
+   "text": "Те назоваха електроцентрала в Рияд, пристанищата в Джеда и Джизан и летището в Абха. Казват, че в Джизан са уцелили и петролен танкер. Британската морска служба UKMTO потвърди само, че танкер там е ударен от неизвестен снаряд и екипажът е добре.",
+   "why": "Саудитска Арабия не е потвърдила четирите удара. Червено море е обходният път за петрола, докато Ормуз е опасен, а хусите заплашват седем саудитски пристанища.",
+   "source": "Jerusalem Post",
+   "url": "https://www.jpost.com/middle-east/article-919848"
+  },
+  {
+   "id": "iran-seven-1230",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T12:09:00+02:00",
+   "title": "Иран: без разговори със САЩ, докато не приемат седем условия за Ормуз",
+   "text": "Зам.-председателят на иранския парламент го повтори в сряда. В понеделник Техеран каза, че ще отвори протока и ще започне разговори, ако условията бъдат приети. Сред тях са край на морската блокада, на петролните санкции и на боевете.",
+   "why": "Ванс и Бесент са изпратили послание до Техеран през Катар, ОАЕ и Ирак. През Ормуз сега минава около 69% от петрола отпреди войната, по данни на Kpler.",
+   "source": "Dawn",
+   "url": "https://dawn.com/news/2054768/irans-deputy-speaker-rules-out-us-talks-until-seven-hormuz-conditions-accepted"
   },
   {
    "id": "oil-1230",
@@ -132,33 +189,17 @@
    "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html"
   },
   {
-   "id": "jazan-tanker-1230",
+   "id": "gold-1230",
    "cat": [
-    "oil",
     "gold"
    ],
    "impact": 2,
-   "time": "2026-12-30T16:27:00+02:00",
-   "title": "Уцелен е танкер при рафинерия на Aramco, хусите заплашват седем пристанища",
-   "text": "В сряда сутринта неизвестен снаряд удари танкер при рафинерията в Джизан, Саудитска Арабия. Екипажът е добре. Хусите поискаха да се опразнят седем саудитски пристанища на Червено море, сред тях Джеда и Янбу. Още един танкер беше уцелен в Ормузкия проток.",
-   "why": "Червено море е обходният път за петрола, докато Ормуз е опасен. Не е ясно дали танкерът е ударен от хусите.",
-   "source": "Gulf News",
-   "url": "https://gulfnews.com/world/gulf/saudi/houthi-warning-to-saudi-ports-raises-red-sea-shipping-fears-1.500800851"
-  },
-  {
-   "id": "yields-1230",
-   "cat": [
-    "fx",
-    "gold",
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T16:36:00+02:00",
-   "title": "Доходността на 10-годишните облигации на САЩ стигна 5,08%",
-   "text": "Това е най-високото ниво от почти четири седмици, а годината започна при около 4,15%. Пазарът дава между 83% и 85% шанс Фед пак да вдигне лихвата през януари.",
-   "why": "Високата доходност помага на долара и тежи на златото и акциите. Протоколът от декемврийското заседание на Фед излиза в сряда в 21:00 ч.",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
+   "time": "2026-12-30T21:45:45+02:00",
+   "title": "Златото падна под 3 530 $, най-ниско от повече от месец",
+   "text": "Вечерта цената е около 3 524 $ (-0,55%), а среброто е 40,47 $ (-1,65%). По-рано златото слезе и до около 3 517 $.",
+   "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. От началото на годината е надолу с над 17% и върви към най-слабата си година от 2013 г.",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "id": "china-chips-1230",
@@ -173,19 +214,6 @@
    "why": "Законът спира износа на мощни AI чипове за Китай и се очаква да влезе в сила на 1 януари без подписа на Тръмп. Най-силният ход на Пекин са редкоземните метали.",
    "source": "Seoul Economic Daily",
    "url": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act"
-  },
-  {
-   "id": "wallst-fall-1230",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T19:22:00+02:00",
-   "title": "Уолстрийт пада трети ден, около 88% от големите акции са надолу",
-   "text": "В 19:03 ч. S&P 500 беше 7 346,28 (-0,64%), Dow Jones 50 106,99 (-0,69%), а Nasdaq 24 756,71 (-0,72%). Nvidia и Meta губят по 2,2%.",
-   "why": "Сутрешното възстановяване на AI акциите се стопи, а търговията преди празника е слаба. Протоколът на Фед излиза в 21:00 ч. и пазарът дава 85% шанс за ново вдигане на лихвата през януари.",
-   "source": "Reuters през Devdiscourse",
-   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
   },
   {
    "id": "google-gemini-1230",
@@ -214,19 +242,6 @@
    "url": "https://leprivatebanker.com/2026/12/30/yen-jumps-as-much-as-0-4-to-162-05-per-dollar-in-thin-year-end-trade-stoking-intervention-talk"
   },
   {
-   "id": "gold-1230",
-   "cat": [
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T19:46:25+02:00",
-   "title": "Златото падна до около 3 517 $, най-ниско от повече от месец",
-   "text": "Цената е надолу с 0,75% за деня, а среброто с 1,9% до 40,37 $. Сутринта златото стигна 3 530,70 $, най-ниското от 25 ноември (Reuters), качи се до 3 564 $ и после пак тръгна надолу.",
-   "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. От началото на годината е надолу с над 17% и върви към най-слабата си година от 2013 г.",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/gold"
-  },
-  {
    "id": "stock-perps-court-1230",
    "cat": [
     "crypto",
@@ -241,42 +256,20 @@
    "url": "https://cryptoticker.io/en/crypto-market-december-30-2026/"
   },
   {
-   "id": "chicago-pmi-1230",
-   "cat": [
-    "fx",
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T17:51:00+02:00",
-   "title": "Chicago PMI падна до 53,9 през декември, под очакванията",
-   "text": "Прогнозите бяха за над 56, а през ноември индексът беше 57,4.",
-   "why": "Над 50 означава ръст. Производството в района на Чикаго расте четвърти месец поред, но вече по-бавно.",
-   "source": "Advisor Perspectives",
-   "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/30/chicago-pmi-december-2026"
-  },
-  {
    "id": "btc-1230",
    "cat": [
     "crypto"
    ],
    "impact": 1,
-   "time": "2026-12-30T19:29:00+02:00",
-   "title": "Биткойн се държи около 48 600 $",
+   "time": "2026-12-30T21:21:00+02:00",
+   "title": "Биткойн е около 48 300 $, CEX.IO пусна отново тегленията",
    "text": "За едно денонощие цената се движи между 47 661 $ и 49 177 $. Във вторник от американските биткойн фондове са излезли 12,7 млн. $.",
-   "why": "Борсата CEX.IO спря всички операции, включително тегленията, заради необичайна активност в своя система. Тя твърди, че парите на клиентите са в безопасност (PANews).",
+   "why": "Борсата CEX.IO спря работа във вторник заради атака срещу своя система и в сряда в 13:37 ч. възстанови тегленията. Тя твърди, че парите на клиентите не са засегнати.",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   }
  ],
  "calendar": [
-  {
-   "time": "2026-12-30T21:00:00+02:00",
-   "impact": 3,
-   "title": "Фед: протокол от заседанието на 8–9 декември",
-   "note": "За долара, златото и индексите. Най-важното за седмицата.",
-   "source": "Фед",
-   "url": "https://www.federalreserve.gov/newsevents/2026-december.htm"
-  },
   {
    "time": "2026-12-30T23:01:00+02:00",
    "impact": 1,
@@ -434,8 +427,6 @@
   }
  ],
  "discord_sent": [
-  "chip-bill-1225",
-  "truce-1225",
   "oil-hormuz-1225",
   "btc-50k-1225",
   "tokyo-cpi-1225",
@@ -490,6 +481,11 @@
   "google-gemini-1230",
   "gold-1230",
   "yen-1230",
-  "chicago-pmi-1230"
+  "chicago-pmi-1230",
+  "fed-minutes-1230",
+  "wallst-dow50k-1230",
+  "houthi-four-1230",
+  "iran-seven-1230",
+  "stock-perps-court-1230"
  ]
 }
