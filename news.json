@@ -1,37 +1,37 @@
 {
- "updated": "2026-12-30T18:08:06+02:00",
- "next_update": "2026-12-30T19:41:00+02:00",
+ "updated": "2026-12-30T19:46:25+02:00",
+ "next_update": "2026-12-30T21:41:00+02:00",
  "note": "Борсите в Япония и Южна Корея са затворени до 4 януари, а в САЩ не се търгува в петък, 1 януари.",
  "lead": "cuba-strike-1230",
  "board": [
   {
    "name": "Биткойн",
-   "price": "48 881 $",
-   "chg": 1.26,
-   "asof": "30.12, 17:19",
+   "price": "48 640 $",
+   "chg": 0.96,
+   "asof": "30.12, 19:29",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 582 $",
-   "chg": 2.21,
-   "asof": "30.12, 17:19",
+   "price": "1 568 $",
+   "chg": 1.42,
+   "asof": "30.12, 19:29",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 540,72 $",
-   "chg": -0.08,
+   "price": "3 516,94 $",
+   "chg": -0.75,
    "asof": "30.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Сребро",
-   "price": "40,83 $",
-   "chg": -0.78,
+   "price": "40,37 $",
+   "chg": -1.9,
    "asof": "30.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/commodity/gold"
@@ -46,27 +46,27 @@
   },
   {
    "name": "S&P 500",
-   "price": "7 397,32",
-   "chg": 0.05,
-   "asof": "30.12, 16:30",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
+   "price": "7 346,28",
+   "chg": -0.64,
+   "asof": "30.12, 19:03",
+   "source": "Reuters през Devdiscourse",
+   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
   },
   {
    "name": "Nasdaq",
-   "price": "24 973,02",
-   "chg": 0.15,
-   "asof": "30.12, 16:30",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
+   "price": "24 756,71",
+   "chg": -0.72,
+   "asof": "30.12, 19:03",
+   "source": "Reuters през Devdiscourse",
+   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
   },
   {
    "name": "Dow Jones",
-   "price": "50 448,66",
-   "chg": -0.01,
-   "asof": "30.12, 16:30",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
+   "price": "50 106,99",
+   "chg": -0.69,
+   "asof": "30.12, 19:03",
+   "source": "Reuters през Devdiscourse",
+   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
   },
   {
    "name": "Nikkei 225",
@@ -78,11 +78,11 @@
   },
   {
    "name": "Индекс на долара",
-   "price": "106,81",
-   "chg": 0.03,
-   "asof": "30.12, 17:18",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
+   "price": "107,00",
+   "chg": 0.2,
+   "asof": "30.12, 19:25",
+   "source": "TheStreet",
+   "url": "https://pro.thestreet.com/stock-market-today/2026-12-30"
   },
   {
    "name": "USD/JPY",
@@ -175,17 +175,30 @@
    "url": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act"
   },
   {
-   "id": "wallst-1230",
+   "id": "wallst-fall-1230",
    "cat": [
     "idx"
    ],
    "impact": 2,
-   "time": "2026-12-30T16:36:00+02:00",
-   "title": "Уолстрийт отвори почти без промяна след два дни спад",
-   "text": "В началото на търговията S&P 500 беше 7 397,32 (+0,05%), Nasdaq се качи с 0,15%, а Dow Jones стоеше на място. Във вторник S&P 500 загуби 0,34%, а Nasdaq 0,61%.",
-   "why": "AI акциите се съвземат, но инвеститорите чакат протокола на Фед. Във вторник 50-дневната средна на S&P 500 и на Dow Jones падна под 200-дневната, за пръв път от април 2025 г.",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/sp-500-nasdaq-open-higher-as-ai-stocks-recover-before-fed-minutes-5107465"
+   "time": "2026-12-30T19:22:00+02:00",
+   "title": "Уолстрийт пада трети ден, около 88% от големите акции са надолу",
+   "text": "В 19:03 ч. S&P 500 беше 7 346,28 (-0,64%), Dow Jones 50 106,99 (-0,69%), а Nasdaq 24 756,71 (-0,72%). Nvidia и Meta губят по 2,2%.",
+   "why": "Сутрешното възстановяване на AI акциите се стопи, а търговията преди празника е слаба. Протоколът на Фед излиза в 21:00 ч. и пазарът дава 85% шанс за ново вдигане на лихвата през януари.",
+   "source": "Reuters през Devdiscourse",
+   "url": "https://www.devdiscourse.com/article/international/4027212-us-stocks-wall-st-wobbles-as-ai-recovery-fizzles-out-ahead-of-fed-minutes"
+  },
+  {
+   "id": "google-gemini-1230",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-30T16:50:00+02:00",
+   "title": "Google потвърди кражба на код от Gemini, акциите за киберсигурност скачат",
+   "text": "На 24–25 декември хакер е използвал пробив в достъпа на служител и е взел код от два модела Gemini 4. Google не е намерила следи от достъп до данни на клиенти. CrowdStrike и Zscaler се качиха с над 5%, а Palo Alto с почти 5%.",
+   "why": "Случаят засили тревогите за атаки срещу AI компании. Alphabet, компанията майка на Google, губи около 1,4%.",
+   "source": "Benzinga",
+   "url": "https://www.benzinga.com/markets/tech/26/12/64502816/google-confirms-gemini-code-theft-why-are-palo-alto-networks-and-crowdstrike-rallying"
   },
   {
    "id": "yen-1230",
@@ -195,7 +208,7 @@
    "impact": 2,
    "time": "2026-12-30T12:17:00+02:00",
    "title": "Йената скочи рязко за кратко, намеса на Япония не е потвърдена",
-   "text": "В сряда доларът падна от около 162,7 до 162,05 йени, после върна част от спада. Индексът на долара остава около 106,8, близо до най-високото си ниво от 22 месеца.",
+   "text": "В сряда доларът падна от около 162,7 до 162,05 йени, после върна част от спада. Индексът на долара остава около 107, близо до най-високото си ниво от 22 месеца.",
    "why": "Търговията в края на годината е слаба и движенията са по-резки. Анализатор на SMBC Nikko смята, че това е прибиране на печалби, а не намеса.",
    "source": "The Private Banker",
    "url": "https://leprivatebanker.com/2026/12/30/yen-jumps-as-much-as-0-4-to-162-05-per-dollar-in-thin-year-end-trade-stoking-intervention-talk"
@@ -206,12 +219,12 @@
     "gold"
    ],
    "impact": 2,
-   "time": "2026-12-30T05:17:00+02:00",
-   "title": "Златото падна до най-ниското си ниво от 25 ноември",
-   "text": "В сряда сутринта спот цената беше 3 553,71 $, а среброто 41,30 $. Във вторник златото загуби 1,3%. От началото на годината е надолу с над 17%.",
-   "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. Златото върви към най-слабата си година от 2013 г.",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40455983/gold-hovers-near-more-than-one-month-low-ahead-of-fed-minutes"
+   "time": "2026-12-30T19:46:25+02:00",
+   "title": "Златото падна до около 3 517 $, най-ниско от повече от месец",
+   "text": "Цената е надолу с 0,75% за деня, а среброто с 1,9% до 40,37 $. Сутринта златото стигна 3 530,70 $, най-ниското от 25 ноември (Reuters), качи се до 3 564 $ и после пак тръгна надолу.",
+   "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. От началото на годината е надолу с над 17% и върви към най-слабата си година от 2013 г.",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "id": "stock-perps-court-1230",
@@ -242,30 +255,17 @@
    "url": "https://www.advisorperspectives.com/dshort/updates/2026/12/30/chicago-pmi-december-2026"
   },
   {
-   "id": "goods-trade-1228",
-   "cat": [
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2026-12-28T16:46:00+02:00",
-   "title": "Дефицитът на САЩ в търговията със стоки стигна рекордните 162,7 млрд. $",
-   "text": "През ноември той е с 8,7% по-голям от октомври (149,7 млрд. $). Прогнозата беше 145,8 млрд. $. Вносът е 373,6 млрд. $, а износът 210,9 млрд. $.",
-   "why": "Расте най-вече вносът на машини и техника: 181,5 млрд. $, със 76,9% повече от преди година.",
-   "source": "Trend and Ticker",
-   "url": "https://trendandticker.com/news/markets/capital-markets/2026-12-28/us-goods-trade-deficit-november-162-billion-capital-goods"
-  },
-  {
    "id": "btc-1230",
    "cat": [
     "crypto"
    ],
    "impact": 1,
-   "time": "2026-12-30T17:24:00+02:00",
-   "title": "Биткойн се държи около 48 900 $",
-   "text": "За едно денонощие цената се движи между 47 666 $ и 49 227 $. Във вторник от американските биткойн фондове са излезли 12,7 млн. $.",
+   "time": "2026-12-30T19:29:00+02:00",
+   "title": "Биткойн се държи около 48 600 $",
+   "text": "За едно денонощие цената се движи между 47 661 $ и 49 177 $. Във вторник от американските биткойн фондове са излезли 12,7 млн. $.",
    "why": "Борсата CEX.IO спря всички операции, включително тегленията, заради необичайна активност в своя система. Тя твърди, че парите на клиентите са в безопасност (PANews).",
-   "source": "CoinGlass",
-   "url": "https://www.coinglass.com/currencies/BTC"
+   "source": "Binance",
+   "url": "https://www.binance.com/en/price/bitcoin"
   }
  ],
  "calendar": [
@@ -485,6 +485,11 @@
   "oil-1230",
   "jazan-tanker-1230",
   "yields-1230",
-  "china-chips-1230"
+  "china-chips-1230",
+  "wallst-fall-1230",
+  "google-gemini-1230",
+  "gold-1230",
+  "yen-1230",
+  "chicago-pmi-1230"
  ]
 }
