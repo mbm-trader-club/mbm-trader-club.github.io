@@ -1,70 +1,70 @@
 {
- "updated": "2026-12-30T21:45:45+02:00",
- "next_update": "2026-12-30T23:41:00+02:00",
+ "updated": "2026-12-30T23:46:26+02:00",
+ "next_update": "2026-12-31T07:41:00+02:00",
  "note": "Борсите в Япония и Южна Корея са затворени до 4 януари, а в САЩ не се търгува в петък, 1 януари.",
- "lead": "fed-minutes-1230",
+ "lead": "trump-iran-meeting-1230",
  "board": [
   {
    "name": "Биткойн",
-   "price": "48 278 $",
-   "chg": 0.97,
-   "asof": "30.12, 21:21",
+   "price": "48 372 $",
+   "chg": 0.87,
+   "asof": "30.12, 23:20",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 556 $",
-   "chg": 1.89,
-   "asof": "30.12, 21:21",
+   "price": "1 558 $",
+   "chg": 1.52,
+   "asof": "30.12, 23:20",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 524,01 $",
-   "chg": -0.55,
-   "asof": "30.12",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/gold"
+   "price": "3 523,10 $",
+   "chg": -0.5,
+   "asof": "30.12, 23:21",
+   "source": "investingLive",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/"
   },
   {
    "name": "Сребро",
-   "price": "40,47 $",
-   "chg": -1.65,
-   "asof": "30.12",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/gold"
+   "price": "40,45 $",
+   "chg": -1.75,
+   "asof": "30.12, 23:21",
+   "source": "investingLive",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/"
   },
   {
    "name": "Петрол Brent",
-   "price": "87,27 $",
-   "chg": -2.35,
-   "asof": "30.12, 17:17",
-   "source": "OilPrice",
-   "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html"
+   "price": "87,03 $",
+   "chg": -2.6,
+   "asof": "30.12, край",
+   "source": "Rigzone",
+   "url": "https://www.rigzone.com/news/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article"
   },
   {
    "name": "S&P 500",
-   "price": "7 307,76",
-   "chg": -1.16,
-   "asof": "30.12, 21:23",
+   "price": "7 331,17",
+   "chg": -0.84,
+   "asof": "30.12, край",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
    "name": "Nasdaq",
-   "price": "24 604,61",
-   "chg": -1.33,
-   "asof": "30.12, 21:23",
+   "price": "24 729,82",
+   "chg": -0.83,
+   "asof": "30.12, край",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
   {
    "name": "Dow Jones",
-   "price": "49 896,19",
-   "chg": -1.11,
-   "asof": "30.12, 21:23",
+   "price": "49 961,35",
+   "chg": -0.98,
+   "asof": "30.12, край",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
@@ -78,30 +78,46 @@
   },
   {
    "name": "Индекс на долара",
-   "price": "107,00",
-   "chg": 0.2,
-   "asof": "30.12, 19:25",
-   "source": "TheStreet",
-   "url": "https://pro.thestreet.com/stock-market-today/2026-12-30"
+   "price": "106,92",
+   "chg": 0.13,
+   "asof": "30.12, вечер",
+   "source": "Reuters през WHTC",
+   "url": "https://whtc.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/"
   },
   {
    "name": "USD/JPY",
-   "price": "162,29",
+   "price": "162,28",
    "chg": -0.28,
-   "asof": "30.12, 17:18",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/economy-news/dollar-gains-before-fed-meeting-minutes-5107528"
+   "asof": "30.12, вечер",
+   "source": "Reuters през WHTC",
+   "url": "https://whtc.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/"
   },
   {
    "name": "EUR/USD",
-   "price": "1,0600",
-   "chg": -0.21,
-   "asof": "30.12, 21:13",
-   "source": "FXStreet",
-   "url": "https://fxstreet.com/news/euro-tests-10600-as-fed-minutes-signal-more-hikes-ahead-202612301913"
+   "price": "1,0604",
+   "chg": -0.19,
+   "asof": "30.12, вечер",
+   "source": "Reuters през WHTC",
+   "url": "https://whtc.com/2026/12/30/dollar-gains-before-fed-meeting-minutes/"
   }
  ],
  "news": [
+  {
+   "id": "trump-iran-meeting-1230",
+   "cat": [
+    "oil",
+    "gold",
+    "idx",
+    "fx"
+   ],
+   "impact": 3,
+   "time": "2026-12-30T22:57:51+02:00",
+   "title": "Тръмп събира екипа си за Иран и обмисля нови удари",
+   "text": "Срещата се очаква в сряда вечер в Мар-а-Лаго, с Ванс, Рубио, министъра на отбраната и шефа на ЦРУ. Обсъждат се нови удари, които да върнат Иран на масата за преговори. По думите на американски представител решение още няма.",
+   "why": "Техеран отказва разговори, докато не свършат морската блокада, санкциите и боевете. През Ормуз сега минава около 69% от петрола отпреди войната, по данни на Kpler.",
+   "source": "Axios",
+   "url": "https://www.axios.com/2026/12/30/trump-iran-meeting-national-security-team"
+  },
   {
    "id": "fed-minutes-1230",
    "cat": [
@@ -135,15 +151,15 @@
    "url": "https://taipeitimes.com/News/world/archives/2026/12/31/2003870398"
   },
   {
-   "id": "wallst-dow50k-1230",
+   "id": "wallst-close-1230",
    "cat": [
     "idx"
    ],
    "impact": 2,
-   "time": "2026-12-30T21:23:00+02:00",
-   "title": "Уолстрийт пада с над 1%, Dow Jones слезе под 50 000",
-   "text": "В 21:23 ч. S&P 500 беше 7 307,76 (-1,16%), Dow Jones 49 896,19 (-1,11%), а Nasdaq около 24 605 (-1,33%). SpaceX губи над 3%, а Nvidia и Meta по около 2%.",
-   "why": "Два часа по-рано спадът на S&P 500 беше около 0,6%. На пазара тежат съмненията около AI, чакането на по-високи лихви и напрежението по света.",
+   "time": "2026-12-30T23:00:19+02:00",
+   "title": "Dow Jones затвори под 50 000, Уолстрийт пада трети ден поред",
+   "text": "S&P 500 завърши на 7 331,17 (-0,84%), Dow Jones на 49 961,35 (-0,98%), а Nasdaq на 24 729,82 (-0,83%). Паднаха и 11-те сектора на S&P 500, а индексът на малките компании Russell 2000 загуби над 1,5%.",
+   "why": "Протоколът на Фед показа, че вероятно ще има още вдигания на лихвата. Тежат и съмненията около AI компаниите. Към края на деня малка част от спада се върна.",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
   },
@@ -162,31 +178,17 @@
    "url": "https://www.jpost.com/middle-east/article-919848"
   },
   {
-   "id": "iran-seven-1230",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T12:09:00+02:00",
-   "title": "Иран: без разговори със САЩ, докато не приемат седем условия за Ормуз",
-   "text": "Зам.-председателят на иранския парламент го повтори в сряда. В понеделник Техеран каза, че ще отвори протока и ще започне разговори, ако условията бъдат приети. Сред тях са край на морската блокада, на петролните санкции и на боевете.",
-   "why": "Ванс и Бесент са изпратили послание до Техеран през Катар, ОАЕ и Ирак. През Ормуз сега минава около 69% от петрола отпреди войната, по данни на Kpler.",
-   "source": "Dawn",
-   "url": "https://dawn.com/news/2054768/irans-deputy-speaker-rules-out-us-talks-until-seven-hormuz-conditions-accepted"
-  },
-  {
    "id": "oil-1230",
    "cat": [
     "oil"
    ],
    "impact": 2,
-   "time": "2026-12-30T17:56:00+02:00",
-   "title": "Петролът падна под 88 $, защото запасите в САЩ скочиха неочаквано",
-   "text": "За седмицата до 25 декември запасите от суров петрол са се качили с 4,96 млн. барела. Анкета на Reuters очакваше спад с около 0,5 млн., а седмица по-рано имаше ръст с 0,83 млн. Brent беше 87,27 $ в 17:17 ч. (-2,35%).",
+   "time": "2026-12-30T22:41:00+02:00",
+   "title": "Петролът падна с над 2%, запасите в САЩ скочиха неочаквано",
+   "text": "Brent завърши деня на 87,03 $ (-2,6%), а американският WTI на 76,36 $ (-3,3%). Запасите от суров петрол в САЩ са се качили с 4,96 млн. барела за седмицата до 25 декември, а анкета на Reuters очакваше спад с около 0,5 млн.",
    "why": "Това е най-голямото увеличение от август. То натежа повече от ударите по танкери, а за 2027 г. се чака излишък от петрол.",
-   "source": "OilPrice",
-   "url": "https://oilprice.com/Energy/Crude-Oil/US-Petroleum-Inventories-See-Major-Growth-As-Year-Ends.html"
+   "source": "Rigzone",
+   "url": "https://www.rigzone.com/news/oil_slides_as_us_crude_stockpiles_surge-30-dec-2026-185440-article"
   },
   {
    "id": "gold-1230",
@@ -194,12 +196,12 @@
     "gold"
    ],
    "impact": 2,
-   "time": "2026-12-30T21:45:45+02:00",
+   "time": "2026-12-30T23:21:00+02:00",
    "title": "Златото падна под 3 530 $, най-ниско от повече от месец",
-   "text": "Вечерта цената е около 3 524 $ (-0,55%), а среброто е 40,47 $ (-1,65%). По-рано златото слезе и до около 3 517 $.",
+   "text": "Късно вечерта цената е около 3 523 $ (-0,50%), а среброто е 40,45 $ (-1,75%). По-рано през деня златото слезе и до около 3 517 $.",
    "why": "Тежат му силният долар и очакването за по-високи лихви в САЩ. От началото на годината е надолу с над 17% и върви към най-слабата си година от 2013 г.",
-   "source": "Trading Economics",
-   "url": "https://tradingeconomics.com/commodity/gold"
+   "source": "investingLive",
+   "url": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/"
   },
   {
    "id": "china-chips-1230",
@@ -261,8 +263,8 @@
     "crypto"
    ],
    "impact": 1,
-   "time": "2026-12-30T21:21:00+02:00",
-   "title": "Биткойн е около 48 300 $, CEX.IO пусна отново тегленията",
+   "time": "2026-12-30T23:20:00+02:00",
+   "title": "Биткойн е около 48 400 $, CEX.IO пусна отново тегленията",
    "text": "За едно денонощие цената се движи между 47 661 $ и 49 177 $. Във вторник от американските биткойн фондове са излезли 12,7 млн. $.",
    "why": "Борсата CEX.IO спря работа във вторник заради атака срещу своя система и в сряда в 13:37 ч. възстанови тегленията. Тя твърди, че парите на клиентите не са засегнати.",
    "source": "Binance",
@@ -270,14 +272,6 @@
   }
  ],
  "calendar": [
-  {
-   "time": "2026-12-30T23:01:00+02:00",
-   "impact": 1,
-   "title": "Русия и Украйна: започва новогодишното примирие",
-   "note": "До 1 януари, 23:01 ч. За петрола и златото. Второ примирие е обявено за 6–8 януари.",
-   "source": "Kyiv Post",
-   "url": "https://www.kyivpost.com/post/94109"
-  },
   {
    "time": "2026-12-31T03:30:00+02:00",
    "impact": 2,
@@ -324,6 +318,14 @@
    "note": "За индексите. Тръмп каза, че ще го остави да мине без подпис. Китай обеща ответни мерки.",
    "source": "Al Jazeera",
    "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it"
+  },
+  {
+   "time": "2027-01-01T23:01:00+02:00",
+   "impact": 1,
+   "title": "Русия и Украйна: край на новогодишното примирие",
+   "note": "За петрола и златото. Започна на 30 декември в 23:01 ч. Следващото е за 6 и 7 януари, а за януари се обсъждат и нови преговори в Абу Даби.",
+   "source": "BBC през Yahoo",
+   "url": "https://www.yahoo.com/news/world/articles/second-48-hour-ceasefire-between-210854055.html"
   },
   {
    "time": "2027-01-05T15:00:00+02:00",
@@ -427,8 +429,6 @@
   }
  ],
  "discord_sent": [
-  "oil-hormuz-1225",
-  "btc-50k-1225",
   "tokyo-cpi-1225",
   "btc-under50k-1225",
   "japan-budget-1225",
@@ -486,6 +486,8 @@
   "wallst-dow50k-1230",
   "houthi-four-1230",
   "iran-seven-1230",
-  "stock-perps-court-1230"
+  "stock-perps-court-1230",
+  "trump-iran-meeting-1230",
+  "wallst-close-1230"
  ]
 }
