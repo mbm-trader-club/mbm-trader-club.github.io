@@ -11,6 +11,9 @@ const b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').
 const MSG={out:'Не си в сървъра MBM Trader CLUB. Влез първо в него в Discord и опитай пак.',old:'Входът ти изтече. Влез пак с Discord.',net:'Няма връзка с Discord, за да проверя дали си в сървъра. Опитай пак след минута.',nosite:'В сървъра MBM Trader CLUB нямаш роля за сайта. Вземи абонамент или помоли собственика в Discord. Щом получиш ролята, влез пак.',srv:'Сървърът на сайта не отговаря. Опитай пак след минута.',cookie:'Браузърът не пази бисквитката за входа. Разреши бисквитките за този сайт и опитай пак.'};
 // сървърът на клуба: на нашия адрес е на същото място (/api/); на github.io още няма (за проба: адрес в mbmt.api)
 const SRV=(a=>typeof a==='string'&&/^(https:\/\/[^\s"<>]+|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/api\/$/.test(a)?a:OWN?location.origin+'/api/':'')(get('api'));
+// индикаторът на клуба (💎 CFX VIP): където сайтът има сървър, е той; на github.io е сървърът на клуба в Cloudflare.
+// Там се пита само индикаторът: сайтът остава отворен за всеки член на сървъра. (за проба: адрес в mbmt.ind)
+const IND=(a=>typeof a==='string'&&/^(https:\/\/[^\s"<>]+|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)\/api\/$/.test(a)?a:SRV||'https://mbm-trader-club.bogdan-borov1.workers.dev/api/')(get('ind'));
 const drop=()=>{if(OWN&&SRV)fetch(SRV+'session',{method:'DELETE',keepalive:true}).catch(()=>{})};let sOk=false;
 const revoke=t=>fetch(API+'oauth2/token/revoke',{...form({client_id:CLIENT,token:t}),keepalive:true}).catch(()=>{});
 
@@ -20,8 +23,11 @@ async function member(t){try{const c=new AbortController,T=setTimeout(()=>c.abor
 /* роля за сайта и за индикатора на клуба; същата заявка подновява бисквитката на сайта. Ако сървърът не отговаря, отворената страница остава (новите не се зареждат без бисквитка) */
 async function rights(t){if(!SRV)return null;try{const c=new AbortController,T=setTimeout(()=>c.abort(),8000),r=await fetch(SRV+'session',{method:'POST',headers:{Authorization:'Bearer '+t},cache:'no-store',signal:c.signal});clearTimeout(T);
  if(r.ok){const j=await r.json();sOk=!!j.site;return{site:!!j.site,sub:!!j.sub,owner:!!j.owner,ind:j.ind||null,link:j.link||''}}if(r.status===403){const j=await r.json().catch(()=>({}));if(j.err==='NOSITE')return{site:false}}return null}catch{return null}}
-async function check(w){if(w.exp<Date.now())return'old';const m=await member(w.t);if(m.s!=='in')return m.s;const r=await rights(w.t),n=get('who');if(r&&!r.site)return'nosite';
- if(n&&n.t===w.t){w.ok=Date.now();if(m.name)w.name=m.name;if(r)Object.assign(w,{sub:r.sub,owner:r.owner,ind:r.ind,link:r.link});set('who',w)}return'in'}
+/* на github.io: ролята за индикатора на клуба и токен за смятането (6 часа; подновява се при всяко отваряне и на всеки час). Не спира сайта */
+async function club(t){if(SRV||!IND)return null;try{const c=new AbortController,T=setTimeout(()=>c.abort(),8000),r=await fetch(IND+'session',{method:'POST',headers:{Authorization:'Bearer '+t},cache:'no-store',signal:c.signal});clearTimeout(T);
+ if(r.ok){const j=await r.json();return{sub:!!j.sub,owner:!!j.owner,ind:j.ind||null,link:j.link||'',ss:typeof j.sess==='string'?j.sess:'',se:+j.sessExp||0}}if(r.status===403||r.status===401)return{sub:false,owner:false,ss:'',se:0};return null}catch{return null}}
+async function check(w){if(w.exp<Date.now())return'old';const m=await member(w.t);if(m.s!=='in')return m.s;const r=await rights(w.t),k=r?null:await club(w.t),n=get('who');if(r&&!r.site)return'nosite';
+ if(n&&n.t===w.t){w.ok=Date.now();if(m.name)w.name=m.name;if(r)Object.assign(w,{sub:r.sub,owner:r.owner,ind:r.ind,link:r.link});if(k)Object.assign(w,k);set('who',w)}return'in'}
 
 async function login(o={}){const v=b64(crypto.getRandomValues(new Uint8Array(48))),s=b64(crypto.getRandomValues(new Uint8Array(16))),c=b64(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
  set('pk',{v,s,at:Date.now(),home:HERE!==BACK,...(o.need==='member'?{need:'member'}:{}),...(o.next&&ok(o.next)?{next:o.next}:{})});
@@ -31,7 +37,7 @@ async function finish(q,k){if(q.get('error'))throw Error('Входът беше 
  if(!r.ok)throw Error('Discord не потвърди входа. Опитай пак.');const j=await r.json(),m=await member(j.access_token);if(m.s!=='in'){del('seen');revoke(j.access_token);throw Error(m.s==='out'?MSG.out:'Discord не отговори. Опитай пак след минута.')}
  // без роля за сайта: входът става само за страницата „Абонамент“ (за да си плати), иначе спира тук
  const R=await rights(j.access_token);if(R&&!R.site&&k.need!=='member'){revoke(j.access_token);throw Error(MSG.nosite)}
- const n=Date.now(),w={name:m.name,t:j.access_token,ok:n,exp:n+Math.min(j.expires_in||604800,604800)*1e3-6e4,...(R?{sub:R.sub,owner:R.owner,ind:R.ind,link:R.link}:{})};set('who',w);set('seen',1);return w}
+ const K=R?null:await club(j.access_token),n=Date.now(),w={name:m.name,t:j.access_token,ok:n,exp:n+Math.min(j.expires_in||604800,604800)*1e3-6e4,...(R?{sub:R.sub,owner:R.owner,ind:R.ind,link:R.link}:{}),...(K||{})};set('who',w);set('seen',1);return w}
 
 /* екранът за вход */
 const CSS=`#gate{position:fixed;inset:0;z-index:99;overflow:auto;background:#000;color:#fff;display:grid;place-items:center;padding:24px max(20px,4vw);font:17px/1.5 "Sofia Sans",system-ui,sans-serif}
@@ -49,7 +55,9 @@ let tried=0;async function again(){const w=get('who'),n=Date.now();if(!w)return 
 function pass(w,fn){gate(false);setInterval(again,6e4);document.addEventListener('visibilitychange',()=>document.hidden||again());addEventListener('storage',e=>{if(e.key==='mbmt.who'&&!e.newValue)location.reload()});fn(w)}
 
 window.MBM={
- api:SRV,token:()=>(get('who')||{}).t||'',who:()=>get('who')||{},
+ api:SRV,ind:IND,token:()=>(get('who')||{}).t||'',who:()=>get('who')||{},
+ // токенът за индикатора на клуба на github.io (на нашия адрес е бисквитката)
+ sess:()=>{const w=get('who')||{};return w.ss&&w.se>Date.now()+6e4?w.ss:''},
  async enter(fn){const q=new URLSearchParams(location.search),back=HERE===BACK&&(q.has('code')||q.has('error')),nx=q.get('next');if(DOOR&&nx&&ok(nx))set('next',nx);if(back||(DOOR&&nx))history.replaceState(null,'',HERE);let w=get('who'),note=take('note');
   if(w&&!w.t){del('who');w=null;note='Вече проверяваме при всяко отваряне дали си в сървъра. Влез с Discord още веднъж.'}
   const home=k=>k&&k.home&&HERE===BACK;

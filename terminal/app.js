@@ -458,14 +458,14 @@ const step=()=>{const d=chart.getDataList(),n=d.length;return n>1?d[n-1].timesta
 /* код, който зависи от видимата част (chart.left_visible_bar_time), се смята пак след местене, както в TradingView */
 let vT;const moved=()=>{if(!inds.some(i=>(i.k==='p'||i.k==='s')&&i.R&&i.R.view))return;clearTimeout(vT);vT=setTimeout(()=>{const v=view();if(v)for(const x of inds)if((x.k==='p'||x.k==='s')&&x.R&&x.R.view&&x.vw&&(x.vw[0]!==v[0]||Math.abs(x.vw[1]-v[1])>step()))compute(x,true)},450)};
 /* индикаторът на клуба: смята се на сървъра на клуба, кодът му не идва тук; идват само линиите, зоните и надписите */
-const CLUB=()=>MBM.who(),SRV=MBM.api;let sReq=null;
+const CLUB=()=>MBM.who(),SRV=MBM.ind||MBM.api,SH=()=>{const t=MBM.sess&&MBM.sess();return t?{'X-Mbm-Session':t}:{}};let sReq=null;
 const clubErr=e=>({NOSUB:'Индикаторът на клуба е с допълнителната роля в Discord. Абонаментът се урежда при собственика.',NOSITE:'В сървъра в Discord нямаш роля за сайта.',NOCODE:'Индикаторът на клуба още не е качен. Опитай по-късно.',
  SLOW:'Много смятания за минута. Индикаторът ще се обнови след малко.',BUSY:'Сървърът на клуба е зает. Опитай след малко.',TIMEOUT:'Сървърът на клуба не смогна. Опитай пак.',NETS:'Няма връзка със сървъра на клуба. Опитай пак.',
  LOGIN:'Входът ти изтече. Влез пак с Discord.',OUT:'Не си в сървъра MBM Trader CLUB.',NODATA:'Сървърът няма свещи за този пазар.',PCOFF:'Компютърът, който смята индикатора на клуба, сега е изключен. Индикаторът ще се появи сам, щом се включи.',NET:'Сървърът на клуба няма връзка с борсата. Опитай пак.',BAD:'Индикаторът на клуба не върви на секунди и на таймфрейм, който не дели деня.',NOTF:'Индикаторът на клуба не върви на секунди.'})[e]||'Индикаторът на клуба не успя да се сметне. Опитай пак.';
 async function club(x,now){if(tvOn()||!bars0)return;if(!SRV){dropInd(x);return say('Индикаторът на клуба работи, щом сайтът е на нашия сървър.',6000)}const T=tfo(tf);if(T.sec){if(!x.R)say(clubErr('NOTF'),6000);return}
  if(sReq&&sReq.x===x&&sReq.k===sym+tf&&!now)return;if(!now&&(document.hidden||Date.now()-(x.at||0)<15000))return;
  const k=sym+tf,vw=view(),q=sReq={x,k};x.key=k;x.at=Date.now();x.vw=vw;setTimeout(calc,350);let r;
- try{const c=new AbortController,t=setTimeout(()=>c.abort(),60000),res=await fetch(SRV+'run',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+MBM.token()},body:JSON.stringify({sym,tf:T.pine,inputs:x.inp||{},view:vw}),cache:'no-store',signal:c.signal});clearTimeout(t);
+ try{const c=new AbortController,t=setTimeout(()=>c.abort(),60000),res=await fetch(SRV+'run',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+MBM.token(),...SH()},body:JSON.stringify({sym,tf:T.pine,inputs:x.inp||{},view:vw}),cache:'no-store',signal:c.signal});clearTimeout(t);
   r=await res.json().catch(()=>({ok:false,err:'NETS'}))}catch{r={ok:false,err:'NETS'}}
  if(sReq===q)sReq=null;calc();if(!inds.includes(x)||x.key!==sym+tf)return;
  if(!r.ok&&/^(NOSUB|NOSITE|NOCODE|LOGIN|OUT)$/.test(r.err)){say(clubErr(r.err),8000);dropInd(x);return}
@@ -473,7 +473,7 @@ async function club(x,now){if(tvOn()||!bars0)return;if(!SRV){dropInd(x);return s
  if(!r.ok){if(!x.live){say(clubErr(r.err),7000);dropInd(x)}else x.at=Date.now()-5000;return}
  x.ce=null;r.at=Date.now();done(x,r)}
 /* алармите на индикатора на клуба: сървърът връща и какво е пратил индикаторът (al), без кода */
-async function clubAl(s,f,inputs){if(!SRV)throw Error('NOAL');let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),60000),q=await fetch(SRV+'run',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+MBM.token()},body:JSON.stringify({sym:s,tf:f,inputs,view:null}),cache:'no-store',signal:c.signal});clearTimeout(t);r=await q.json()}catch{throw Error('NETS')}
+async function clubAl(s,f,inputs){if(!SRV)throw Error('NOAL');let r;try{const c=new AbortController,t=setTimeout(()=>c.abort(),60000),q=await fetch(SRV+'run',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+MBM.token(),...SH()},body:JSON.stringify({sym:s,tf:f,inputs,view:null}),cache:'no-store',signal:c.signal});clearTimeout(t);r=await q.json()}catch{throw Error('NETS')}
  if(!r.ok)throw Error(r.err||'ERR');if(!r.al)throw Error('NOAL');return{...r.al,ms:r.ms}}
 /* десен бутон на графиката: аларма на тази цена; върху хоризонтална линия: точно на нейната цена */
 function rightClick(){const k=$('k');let kind='';k.addEventListener('pointerdown',e=>kind=e.pointerType,true);let over=null;k.addEventListener('contextmenu',()=>{const h=chart.getChartStore().getHoverOverlayInfo();over=h&&h.overlay},true);
