@@ -106,7 +106,8 @@ function open(t){const d=A.$('dlg');if(d.open)d.close();if(t)tab=t;unseen=0;badg
 /* ---------- прозорец „Нова аларма“ ---------- */
 function create(o={}){if(!A.ready())return A.say('Изчакай графиката да се зареди и опитай пак.');const a=o.edit;if(!a){if(A.isTV(A.sym()))return A.say('За '+A.mi(A.sym()).t+' има само готовата графика на TradingView и тя не ни дава цената. Аларма за този пазар се слага вътре в TradingView.',9000);if(!A.ours())return}
  const s=a?a.sym:A.sym(),f=a&&a.k==='c'?a.tf:A.tf(),d=A.$('dlg');if(d.open)d.close();view=null;wake();
- const src=[];for(const x of A.inds()){if(x.k==='p'){const q=A.scripts().find(y=>y.id===x.s);if(q&&!src.some(y=>y.s===q.id))src.push({s:q.id,i:x.id,inp:x.inp,t:(x.R&&x.R.meta&&(x.R.meta.short||x.R.meta.title))||q.name})}else if(x.k==='s')src.push({s:'club',i:x.id,inp:x.inp,t:A.clubName()})}
+ const src=[];for(const x of A.inds()){if(x.k==='p'){const q=A.scripts().find(y=>y.id===x.s);if(q&&!src.some(y=>y.s===q.id))src.push({s:q.id,i:x.id,inp:x.inp,has:/\balert(condition)?\s*\(/.test(q.code),t:(x.R&&x.R.meta&&(x.R.meta.short||x.R.meta.title))||q.name})}else if(x.k==='s')src.push({s:'club',i:x.id,inp:x.inp,has:true,t:A.clubName()})}
+ /* първо тези, които имат аларми в кода */src.sort((x,y)=>!!y.has-!!x.has);
  if(a&&a.k==='c'&&!src.some(x=>x.s===a.s))src.push({s:a.s,i:a.i,inp:a.inp,t:a.title});
  const sel=(L,v,lab)=>{const e=A.el('select',{ariaLabel:lab});for(const[k,t]of L)e.append(A.el('option',{value:k,selected:k===v},t));return e},last=A.last(s),dp=A.dpOf(s),
   on1=sel([['p','Цена'],...src.map((x,i)=>['c'+i,x.t])],a&&a.k==='c'?'c'+src.findIndex(x=>x.s===a.s):o.code&&src.length?'c0':'p','Какво следи алармата'),
