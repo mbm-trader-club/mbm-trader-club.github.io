@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-31T13:46:51+02:00",
- "next_update": "2026-12-31T15:41:00+02:00",
- "note": "Днес борсите в Лондон и Париж са с кратък ден, а в Германия и Япония са затворени. В петък, 1 януари, не се търгува и в САЩ.",
+ "updated": "2026-12-31T15:47:51+02:00",
+ "next_update": "2026-12-31T17:41:00+02:00",
+ "note": "Днес борсите в Лондон и Париж вече затвориха след кратък ден, а в Германия и Япония не се търгува. В петък, 1 януари, е затворено и в САЩ.",
  "lead": "iran-warns-1231",
  "board": [
   {
    "name": "Биткойн",
-   "price": "50 988 $",
-   "chg": 4.34,
-   "asof": "31.12, 13:31",
+   "price": "50 863 $",
+   "chg": 4.86,
+   "asof": "31.12, 15:26",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 637 $",
-   "chg": 3.35,
-   "asof": "31.12, 13:31",
+   "price": "1 634 $",
+   "chg": 3.86,
+   "asof": "31.12, 15:26",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 549,95 $",
-   "chg": 0.81,
-   "asof": "31.12, 13:00",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-31-110923931.html"
+   "price": "3 553,90 $",
+   "chg": 0.82,
+   "asof": "31.12, 15:11",
+   "source": "investingLive",
+   "url": "https://investinglive.com/technical-analysis/morning-kickstart-stocks-under-pressure-as-2026-winds-down-copper-and-bitcoin-surge/"
   },
   {
    "name": "Сребро",
-   "price": "41,93 $",
-   "chg": 3.7,
-   "asof": "31.12, 13:00",
-   "source": "Yahoo Finance",
-   "url": "https://finance.yahoo.com/markets/commodities/articles/silver-price-today-silver-rises-110918613.html"
+   "price": "41,95 $",
+   "chg": 3.69,
+   "asof": "31.12, 15:11",
+   "source": "investingLive",
+   "url": "https://investinglive.com/technical-analysis/morning-kickstart-stocks-under-pressure-as-2026-winds-down-copper-and-bitcoin-surge/"
   },
   {
    "name": "Петрол Brent",
-   "price": "89,42 $",
-   "chg": 6.05,
-   "asof": "31.12, 12:15",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40456135/oil-prices-up-6-after-report-that-us-is-weighing-new-iran-strikes"
+   "price": "89,46 $",
+   "chg": 6.1,
+   "asof": "31.12, 13:30",
+   "source": "EnergyNow",
+   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
   },
   {
    "name": "S&P 500",
@@ -78,27 +78,27 @@
   },
   {
    "name": "Индекс на долара",
-   "price": "106,97",
-   "chg": -0.03,
-   "asof": "31.12, 11:53",
-   "source": "Benzinga",
-   "url": "https://www.benzinga.com/markets/equities/26/12/64523881/stock-market-today-dow-jones-sp-500-futures-fall-after-fed-minutes-hint-at-further-rate-hikes-fcx-net-cai-in-focus"
+   "price": "107,18",
+   "chg": 0.17,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/united-states/currency"
   },
   {
    "name": "USD/JPY",
-   "price": "162,40",
-   "chg": 0.01,
-   "asof": "31.12, 09:32",
-   "source": "Investing.com",
-   "url": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458"
+   "price": "162,56",
+   "chg": 0.08,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/japan/currency"
   },
   {
    "name": "EUR/USD",
-   "price": "1,0593",
-   "chg": -0.05,
-   "asof": "31.12, 13:00",
-   "source": "Investing.com",
-   "url": "https://in.investing.com/news/stock-market-news/european-shares-ease-on-new-years-eve-cap-12-annual-rally-5776941"
+   "price": "1,0575",
+   "chg": -0.22,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/euro-area/currency"
   }
  ],
  "news": [
@@ -113,7 +113,7 @@
    "impact": 3,
    "time": "2026-12-31T11:39:07+02:00",
    "title": "Иран предупреди: нова атака на САЩ застрашава целия регион",
-   "text": "Външният министър Арагчи каза в четвъртък, че армията е в пълна готовност да отговори. Тръмп обсъди нови големи удари по Иран с екипа си в сряда вечер, но още не е взел решение.",
+   "text": "Външният министър Арагчи каза в четвъртък, че армията е в пълна готовност да отговори. Тръмп обсъди нови големи удари по Иран с екипа си в сряда вечер, но още няма данни за решение. Според Jerusalem Post кабинетът по сигурността на Израел трябва да заседава днес следобед.",
    "why": "Страхът от нови удари вдигна петрола с около 6% и доходностите в САЩ, а борсите са предпазливи. Според Арагчи целта на тези новини е да се провалят преговорите.",
    "source": "Reuters през bdnews24",
    "url": "https://bdnews24.com/world/middle-east/r3uv4tgg1r"
@@ -135,17 +135,32 @@
    "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
   },
   {
+   "id": "claims-1231",
+   "cat": [
+    "fx",
+    "gold",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T15:36:47+02:00",
+   "title": "Молбите за помощ при безработица в САЩ са 188 000, все още малко",
+   "text": "Данните са за седмицата до 26 декември. Предишната седмица молбите бяха 182 000, а прогнозите сега бяха между 185 000 и 190 000. Хората, които вече получават помощ, са 1,637 млн., почти без промяна.",
+   "why": "Числата показват, че фирмите в САЩ почти не съкращават хора. Здравият пазар на труда дава на Фед повече място да вдига лихвата.",
+   "source": "ActionForex",
+   "url": "https://www.actionforex.com/live-comments/665501-us-initial-jobless-claims-rise-to-188k-but-continuing-claims-extend-decline/"
+  },
+  {
    "id": "oil-jump-1231",
    "cat": [
     "oil"
    ],
    "impact": 2,
-   "time": "2026-12-31T13:12:00+02:00",
+   "time": "2026-12-31T15:00:00+02:00",
    "title": "Петролът скочи с 6%, Brent е над 89 $",
-   "text": "Към 12:15 ч. Brent беше 89,42 $ (+6,05%), а американският WTI 80,95 $ (+6%). Сутринта ръстът беше около 4%. За 2026 г. Brent е нагоре с 45%.",
+   "text": "Към 13:30 ч. Brent беше 89,46 $ (+6,1%), а американският WTI 81,12 $ (+6,2%). Сутринта ръстът беше около 4%. За 2026 г. Brent е нагоре с около 45%.",
    "why": "Причините са вестта за възможни нови удари по Иран и атаките на хусите срещу Саудитска Арабия. Между празниците се търгува малко и цената се движи по-рязко.",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40456135/oil-prices-up-6-after-report-that-us-is-weighing-new-iran-strikes"
+   "source": "EnergyNow",
+   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
   },
   {
    "id": "yields-1231",
@@ -177,6 +192,19 @@
    "url": "https://finance.yahoo.com/markets/commodities/articles/copper-miners-rise-trump-announces-103355577.html"
   },
   {
+   "id": "stocks-1231",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T14:44:31+02:00",
+   "title": "Лондон завърши годината с ръст от 10%, фючърсите в САЩ падат",
+   "text": "FTSE 100 затвори на 10 954,15 (+0,1%), девети ден нагоре поред, а в Париж CAC 40 падна с 0,3%. За 2026 г. европейският STOXX 600 е нагоре с около 12%. Към 15:00 ч. фючърсите на Dow Jones бяха с 279 пункта надолу, а на S&P 500 с 42,5.",
+   "why": "Миньорите в Лондон поскъпнаха заради митото на САЩ върху медта: Antofagasta с 6,2%, Glencore с 5,4%. На Уолстрийт тежат очакването за по-високи лихви и скъпият петрол. В сряда Dow Jones затвори под 50 000.",
+   "source": "Brit Brief",
+   "url": "https://britbrief.co.uk/business/markets/ftse-100-edges-higher-on-muted-final-day-of-2026.html"
+  },
+  {
    "id": "hormuz-tankers-1231",
    "cat": [
     "oil",
@@ -189,33 +217,6 @@
    "why": "Ормуз е главният морски път за петрола от Персийския залив. По-рано през декември американската армия оспори подобно твърдение и каза, че основните пътища са изчистени от мини.",
    "source": "Reuters през Business Recorder",
    "url": "https://www.brecorder.com/news/40456168/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-hormuz"
-  },
-  {
-   "id": "china-cars-1231",
-   "cat": [
-    "idx",
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T10:30:00+02:00",
-   "title": "Тръмп подписа закон, който забранява китайските коли в САЩ",
-   "text": "Забраната е поне до 2042 г. и може да бъде удължавана. За китайските тежки камиони и автобуси срокът е 2032 г. Китай нарече закона протекционизъм и каза, че ще защити интересите си.",
-   "why": "Това е още едно напрежение между двете най-големи икономики. На 1 януари се очаква да влезе в сила и законът, който спира износа на мощни AI чипове за Китай.",
-   "source": "Reuters през Investing.com",
-   "url": "https://www.investing.com/news/stock-market-news/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5108445"
-  },
-  {
-   "id": "stocks-1231",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T13:02:00+02:00",
-   "title": "Европа завършва годината близо до рекорд, фючърсите в САЩ падат",
-   "text": "Към 13:00 ч. индексът STOXX 600 е без промяна, а за 2026 г. е нагоре с около 12%. Фючърсите на S&P 500, Dow Jones и Nasdaq бяха с около 0,5% надолу преди обяд.",
-   "why": "В сряда Уолстрийт падна трети ден поред и Dow Jones затвори под 50 000. Тежат очакването за по-високи лихви и скъпият петрол. Минните компании в Европа поскъпват заради медта.",
-   "source": "Investing.com",
-   "url": "https://in.investing.com/news/stock-market-news/european-shares-ease-on-new-years-eve-cap-12-annual-rally-5776941"
   },
   {
    "id": "euro-dollar-1231",
@@ -244,20 +245,18 @@
    "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-31-110923931.html"
   },
   {
-   "id": "cuba-talks-1231",
+   "id": "china-cars-1231",
    "cat": [
     "idx",
-    "fx",
-    "oil",
-    "gold"
+    "fx"
    ],
    "impact": 2,
-   "time": "2026-12-31T08:22:00+02:00",
-   "title": "Тръмп говори за „много добри разговори“ с Куба, Хавана отрича преговори",
-   "text": "Според Тръмп държавният секретар Рубио е разговарял с хора в Хавана, без да каже с кого. Куба отговори, че има размяна на послания, но не и преговори. Посолството на САЩ съветва американците да помислят за напускане на острова.",
-   "why": "В понеделник САЩ удариха военен обект на пристанището в Хавана. Тръмп предупреди, че може да има още удари, но не назова срок.",
-   "source": "AFP през IOL",
-   "url": "https://iol.co.za/news/world/2026-12-31-cuba-vows-never-to-kneel-before-us-in-wake-of-airstrike/"
+   "time": "2026-12-31T10:30:00+02:00",
+   "title": "Тръмп подписа закон, който забранява китайските коли в САЩ",
+   "text": "Забраната е поне до 2042 г. и може да бъде удължавана. За китайските тежки камиони и автобуси срокът е 2032 г. Китай нарече закона протекционизъм и каза, че ще защити интересите си.",
+   "why": "Това е още едно напрежение между двете най-големи икономики. На 1 януари се очаква да влезе в сила и законът, който спира износа на мощни AI чипове за Китай.",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5108445"
   },
   {
    "id": "btc-1231",
@@ -275,16 +274,6 @@
  ],
  "calendar": [
   {
-   "time": "2026-12-31T15:30:00+02:00",
-   "impact": 2,
-   "title": "САЩ: молби за помощ при безработица",
-   "note": "За долара и златото.",
-   "source": "Globe and Mail през Finwire",
-   "url": "https://finwire.io/news/stock-markets-news/calendar-what-investors-need-to-know-for-the-week-ahead-51",
-   "prev": "181 000",
-   "forecast": "185 000"
-  },
-  {
    "time": "2027-01-01T00:00:00+02:00",
    "allday": true,
    "impact": 1,
@@ -298,9 +287,9 @@
    "allday": true,
    "impact": 2,
    "title": "САЩ и Канада: срок за мита от 50% върху коли и стомана",
-   "note": "За индексите и канадския долар. Още няма официална заповед и може да се отложи.",
-   "source": "Global News",
-   "url": "https://globalnews.ca/news/12198682/donald-trump-tariffs-jan-1/"
+   "note": "За индексите и канадския долар. Към четвъртък сутрин в списъка на Белия дом няма заповед и срокът може да се отложи.",
+   "source": "JBizNews",
+   "url": "https://jbiznews.com/trump-50-percent-tariff-canada-cars-parts-jan-1-no-order/"
   },
   {
    "time": "2027-01-01T00:00:00+02:00",
@@ -448,7 +437,6 @@
   }
  ],
  "discord_sent": [
-  "houthi-riyadh-1226",
   "iraq-embassy-tankers-1226",
   "iraq-alert-1226",
   "riyadh-deaths-1226",
@@ -507,6 +495,7 @@
   "yields-1231",
   "oil-jump-1231",
   "copper-miners-1231",
-  "stocks-1231"
+  "stocks-1231",
+  "claims-1231"
  ]
 }
