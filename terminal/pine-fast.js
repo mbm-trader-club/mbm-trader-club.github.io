@@ -22,11 +22,16 @@ function trim(src,name,types){const q=split(src);if(!q||/\bstrategy\./.test(src)
  plain.forEach((s,i)=>{if(keep[i]===1||/^ {2}(indicator|strategy|library)\(/.test(s))take(i)});
  while(stack.length){const t=stack.pop();if(decl.has(t))take(decl.get(t));for(const i of defs.get(t)||[])take(i);if(t.startsWith('$.')&&!scalar(t))for(const i of uses.get(t)||[])take(i)}
  return head+'\n'+st.filter((s,i)=>keep[i]).join('\n')+'\n}'}
+/* request.security вътре в if или else: на другия таймфрейм условието често е обратното и изразът никога не се смята.
+   Затова там изразът се изнася преди условието (ако ползва само неща от най-горно ниво). */
+function hoist(src,name){const q=split(src);if(!q)return src;const{head,st}=q,re=new RegExp("^( {4,})const "+name+" = (request\\.param\\(.*, undefined, '"+name+"'\\));$",'m');let done=false;
+ const out=st.map(s=>{const m=done?null:s.match(re);if(!m||!/^ {2}(if|\{|switch|for|while)\b|^ {2}\{/.test(s)||/\$\.(let|var|const)\.(?!glb1_)/.test(strip(m[2]))||/\bp\d+\b/.test(strip(m[2])))return s;done=true;return'  const '+name+'_h = '+m[2]+';\n'+s.replace(re,'$1const '+name+' = '+name+'_h;')});
+ return done?head+'\n'+out.join('\n')+'\n}':src}
 function prepare(ind){const p=ind.prepare({});if(p.fast)return p;p.fast=true;const src=p.fn.toString(),types=new Map();for(const m of src.matchAll(/^ {2}"__pineTypedVar:([\w$]+)=([^"]*)";$/gm))for(const c of['let','var'])types.set('$.'+c+'.glb1_'+m[1],m[2]);
- const info=p.info={slices:{}};if(p.ltfSlices)for(const k in p.ltfSlices){const f=p.ltfSlices[k],s=f.toString();let r=null;try{r=trim(s,k,types)}catch(e){info.err=String(e)}try{p.ltfSlices[k]=make(once(r||s),f);info.slices[k]=[s.length,(r||s).length]}catch(e){info.err=String(e)}}
+ const info=p.info={slices:{}};if(p.ltfSlices)for(const k in p.ltfSlices){const f=p.ltfSlices[k];let s=f.toString(),r=null;try{s=hoist(s,k)}catch(e){info.err=String(e)}try{r=trim(s,k,types)}catch(e){info.err=String(e)}try{p.ltfSlices[k]=make(once(r||s),f);info.slices[k]=[s.length,(r||s).length]}catch(e){info.err=String(e)}}
  try{const f=make(lazy(once(src)),p.fn);if(p.fn._ltfSlices)f._ltfSlices=p.ltfSlices;p.fn=f}catch(e){info.err=String(e)}return p}
 // рисунките се записват накрая, а не след всяка свещ
 function patch(P){const I=P.PineTS.prototype,o=I._initializeContext;if(!o||I.__fast)return;I.__fast=true;I._initializeContext=function(...a){const c=o.apply(this,a);
  c.__here=t=>{if(c.isSecondaryContext)return true;if(Array.isArray(t)&&t.length===2&&typeof t[1]==='string')t=t[0];if(t&&typeof t==='object'&&typeof t.get==='function')t=t.get(0);t=String(t??'');const f=x=>{x=String(x).toUpperCase();return/^[DWM]$/.test(x)?'1'+x:x};return t===''||f(t)===f(c.timeframe)};
  for(const h of c._drawingHelpers||[]){const s=h.syncToPlot;if(typeof s==='function')h.syncToPlot=function(){if(c.isSecondaryContext)return;if(c.idx>=c.length-1||c.idx%100===99)return s.call(h)}}return c}}
-return{prepare,patch,split,trim}})();
+return{prepare,patch,split,trim,hoist}})();

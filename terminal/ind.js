@@ -23,7 +23,7 @@ const avg=(...x)=>x[0].map((_,i)=>x.reduce((s,a)=>s+a[i],0)/x.length);
 const ad=d=>d.map(b=>b.close===b.high&&b.close===b.low||b.high===b.low?0:(2*b.close-b.low-b.high)/(b.high-b.low)*(b.volume||0));
 const cum=a=>{let s=0;return a.map(v=>s+=ok(v)?v:0)};
 /* към кой ден, седмица, месец или година е свещта (по UTC, като на борсата) */
-const per=(m,t)=>{if(m===1)return Math.floor(t/DAY);if(m===2)return Math.floor((Math.floor(t/DAY)+3)/7);const D=new Date(t);return m===3?D.getUTCFullYear()*12+D.getUTCMonth():D.getUTCFullYear()};
+const per=(m,t)=>{t=IndLib.day(t);if(m===1)return Math.floor(t/DAY);if(m===2)return Math.floor((Math.floor(t/DAY)+3)/7);const D=new Date(t);return m===3?D.getUTCFullYear()*12+D.getUTCMonth():D.getUTCFullYear()};
 const al=(c,a)=>/^#[0-9a-f]{6}$/i.test(c||'')?c+a:c;
 
 /* ---------- описания ----------

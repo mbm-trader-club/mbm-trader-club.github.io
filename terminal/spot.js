@@ -3,14 +3,14 @@
    Индексът на същия договор се смята от спот цените на метала, затова: спот = индекс / (USDC към USDT) * (USDC към долар).
    Обемът е от договора, защото спот пазарът няма общ обем. Свещите излизат във вида на Binance: [начало, О, В, Н, З, обем, край, оборот].
    Докато истинският пазар е затворен (17 до 18 ч. в Ню Йорк, уикенд, празници), индексът тръгва след договора и не е спот цена:
-   за тези часове няма свещи, както при OANDA. Затова свещите над 1 час се сглобяват от часовите.
+   за тези часове няма свещи, както при OANDA. Свещите над 1 час се сглобяват от часовите и започват в същите часове като при OANDA.
    Ползва се от графиката (app.js), от кода на Pine (pine-worker.js) и от двигателя на индикатора на клуба (engine.js), за да смятат по едни и същи свещи.
    Петролът, газът и медта не са тук: индексът им е от друг месец и не съвпада с OANDA. */
 (function(g){'use strict';
 const DP={XAUUSDT:2,XAGUSDT:3,XPTUSDT:2,XPDUSDT:2},USDC=.9999,HR=36e5,DAY=864e5,CH=1000,
  FROM={XAUUSDT:Date.UTC(2025,11,10),XAGUSDT:Date.UTC(2026,0,7),XPTUSDT:Date.UTC(2026,0,30),XPDUSDT:Date.UTC(2026,0,30)},
  F='https://fapi.binance.com/fapi/v1/',R=['https://api.binance.com/api/v3/','https://data-api.binance.vision/api/v3/'],
- MS={'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':HR},BIG={'2h':2*HR,'4h':4*HR,'6h':6*HR,'8h':8*HR,'12h':12*HR,'1d':DAY,'3d':3*DAY,'1w':7*DAY,'1M':31*DAY};
+ MS={'1m':6e4,'3m':18e4,'5m':3e5,'15m':9e5,'30m':18e5,'1h':HR},BIG={'2h':2*HR,'4h':4*HR,'6h':6*HR,'8h':8*HR,'12h':12*HR,'1d':DAY,'2d':2*DAY,'3d':3*DAY,'1w':7*DAY,'1M':31*DAY};
 const has=s=>Object.prototype.hasOwnProperty.call(DP,s),conv=(s,i,r)=>+(i*USDC/r).toFixed(DP[s]);
 
 /* ---------- кога пазарът на металите е затворен (час в Ню Йорк) ---------- */
@@ -21,6 +21,22 @@ const dn=(y,m,d)=>Date.UTC(y,m-1,d)/DAY,D=x=>dn(...x.split('-').map(Number)),
 const sun=(y,m,n)=>{const f=dn(y,m,1),w=(f+4)%7;return(f+(7-w)%7+7*(n-1))*DAY},dst=new Map();
 const ny=t=>{const y=new Date(t).getUTCFullYear();let b=dst.get(y);if(!b)dst.set(y,b=[sun(y,3,2)+7*HR,sun(y,11,1)+6*HR]);return t-(t>=b[0]&&t<b[1]?4:5)*HR};
 function closed(t){const L=ny(t),d=Math.floor(L/DAY),m=(L-d*DAY)/6e4;if(m>=1020&&m<1080)return true;const n=m>=1080?d+1:d,w=(n+4)%7;if(w===0||w===6||HOL.has(n))return true;const e=EARLY.get(d);return e!=null&&m>=e&&m<1080}
+
+/* ---------- денят на металите: от 17 ч. до 17 ч. в Ню Йорк ----------
+   Както при OANDA в TradingView и в MetaTrader: дневната свещ на вторник започва в понеделник в 17 ч., четиричасовите тръгват от същия час,
+   седмицата започва в неделя в 17 ч. tf е във вида на Binance ('4h', '1d', '1w', '1M') или на Pine ('240', '1D', '1W', '1M', '45'). */
+const TF=new Map(),ptf=x=>{let r=TF.get(x);if(r)return r;const m=/^(\d*)([mhdwMDWS]?)$/.exec(String(x)),n=m?+m[1]||1:1,c=m?m[2]:'';
+  r=c==='S'?{u:'t',n,ms:n*1e3}:c==='h'?{u:'t',n,ms:n*HR}:c==='d'||c==='D'?{u:'d',n}:c==='w'||c==='W'?{u:'w',n}:c==='M'?{u:'M',n}:{u:'t',n,ms:n*6e4};TF.set(x,r);return r},
+ // кой търговски ден е (дни от 1970 г.) и кога започва в UTC
+ tday=t=>Math.floor((ny(t)+7*HR)/DAY),open0=d=>{const L=d*DAY-7*HR,t=L+5*HR;return ny(t)===L?t:L+4*HR},
+ mday=(y,m)=>{let d=Math.floor(Date.UTC(y,m,1)/DAY);while((d+4)%7===0||(d+4)%7===6||HOL.has(d))d++;return d};
+/* начало на свещта, в която е моментът t, и нейният край (= началото на следващата, без уикенда) */
+function at(tf,t){const f=ptf(tf),d=tday(t);if(f.u==='t'){const o=open0(d);return o+Math.floor((t-o)/f.ms)*f.ms}
+ if(f.u==='d')return open0(Math.floor(d/f.n)*f.n);if(f.u==='w')return open0(Math.floor((d-4)/(7*f.n))*7*f.n+4);
+ const D=new Date(d*DAY);return open0(mday(D.getUTCFullYear(),Math.floor(D.getUTCMonth()/f.n)*f.n))}
+function next(tf,o){const f=ptf(tf),d=tday(o);if(f.u==='t')return Math.min(o+f.ms,open0(d)+DAY);
+ if(f.u==='d')return open0(d+f.n-1)+DAY;if(f.u==='w')return open0(d+7*f.n-3)+DAY;
+ const D=new Date(d*DAY);return open0(Math.floor(Date.UTC(D.getUTCFullYear(),Math.floor(D.getUTCMonth()/f.n)*f.n+f.n,1)/DAY)-1)+DAY}
 
 /* ---------- свещи до 1 час ---------- */
 /* get(адрес) връща готовия JSON или хвърля грешка; курсът има и втори адрес, ако първият не отговаря */
@@ -54,11 +70,7 @@ function hours(get,s,a,f){let h=HC.get(s);if(!h)HC.set(s,h={b:[],from:Infinity,a
   if(now-h.at>900){const l=h.b[h.b.length-1][0],z=await range(get,s,'1h',l,now,f);if(z.length)h.b=h.b.filter(k=>k[0]<z[0][0]).concat(z);h.at=now}
   return h.b};
  const p=h.q.then(work);h.q=p.catch(()=>{});return p}
-/* последният час на неделята вече е понеделник за пазара: дните излизат пет в седмицата, без малка свещ в неделя */
-const mon=t=>new Date(t).getUTCDay()===0?(Math.floor(t/DAY)+1)*DAY:t;
-const at=(iv,t)=>{if(BIG[iv]<DAY)return Math.floor(t/BIG[iv])*BIG[iv];t=mon(t);if(iv==='1M'){const d=new Date(t);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1)}return iv==='1w'?Math.floor((t-4*DAY)/BIG[iv])*BIG[iv]+4*DAY:Math.floor(t/BIG[iv])*BIG[iv]};
-const end=(iv,o)=>{if(iv!=='1M')return o+BIG[iv]-1;const d=new Date(o);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1)-1};
-function fold(a,iv,d){const out=[];let q=null;for(const k of a){const o=at(iv,k[0]);if(!q||q[0]!==o)out.push(q=[o,+k[1],+k[2],+k[3],+k[4],+k[5],end(iv,o),+k[7]]);else{q[2]=Math.max(q[2],+k[2]);q[3]=Math.min(q[3],+k[3]);q[4]=+k[4];q[5]+=+k[5];q[7]+=+k[7]}}
+function fold(a,iv,d){const out=[];let q=null;for(const k of a){const o=at(iv,k[0]);if(!q||q[0]!==o)out.push(q=[o,+k[1],+k[2],+k[3],+k[4],+k[5],next(iv,o)-1,+k[7]]);else{q[2]=Math.max(q[2],+k[2]);q[3]=Math.min(q[3],+k[3]);q[4]=+k[4];q[5]+=+k[5];q[7]+=+k[7]}}
  return out.map(k=>[k[0],k[1].toFixed(d),k[2].toFixed(d),k[3].toFixed(d),k[4].toFixed(d),String(k[5]),k[6],String(k[7])])}
 
 /* последните L свещи (или L след startTime). o = '&startTime=…' и/или '&endTime=…'; f = друг адрес на фючърсите (за проби).
@@ -66,8 +78,8 @@ function fold(a,iv,d){const out=[];let q=null;for(const k of a){const o=at(iv,k[
 async function klines(get,s,iv,L,o,f){f=f||F;const p=k=>{const m=new RegExp(k+'=(\\d+)').exec(o||'');return m?+m[1]:null},st=p('startTime'),en=Math.min(p('endTime')==null?Infinity:p('endTime'),Date.now()),ms=MS[iv];
  if(ms){if(st!=null)return(await range(get,s,iv,st,ahead(ms,st,L,en),f)).slice(0,L);return(await range(get,s,iv,back(ms,en,L,FROM[s]),en,f)).slice(-L)}
  if(!BIG[iv])throw Error('NOTF '+iv);
- const a=st!=null?at(iv,st):at(iv,Math.max(FROM[s],en-(Math.ceil(L*1.5)+4)*BIG[iv])),H=await hours(get,s,Math.max(FROM[s],a),f),r=fold(H.filter(k=>k[0]>=a&&k[0]<=en),iv,DP[s]).filter(k=>st==null||k[0]>=st);
+ const a=at(iv,st!=null?st:Math.max(FROM[s],en-(Math.ceil(L*1.5)+4)*BIG[iv])),H=await hours(get,s,Math.max(FROM[s],a),f),r=fold(H.filter(k=>k[0]>=a&&k[0]<=en),iv,DP[s]).filter(k=>st==null||k[0]>=st);
  return st!=null?r.slice(0,L):r.slice(-L)}
-const S={DP,SYMS:Object.keys(DP),has,conv,rate,closed,klines};
+const S={DP,SYMS:Object.keys(DP),has,conv,rate,closed,klines,at,next,day:t=>tday(t)*DAY};
 if(typeof module==='object'&&module.exports)module.exports=S;else g.Spot=S;
 })(typeof self!=='undefined'?self:globalThis);
