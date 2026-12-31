@@ -41,16 +41,24 @@ function next(tf,o){const f=ptf(tf),d=tday(o);if(f.u==='t')return Math.min(o+f.m
 /* ---------- свещи до 1 час ---------- */
 /* get(адрес) връща готовия JSON или хвърля грешка; курсът има и втори адрес, ако първият не отговаря */
 const rget=(get,q)=>get(R[0]+q).catch(()=>get(R[1]+q)),rate=get=>rget(get,'ticker/price?symbol=USDCUSDT').then(j=>+j.price);
-async function chunk(get,s,iv,t0,n,f){const q='&interval='+iv+'&startTime='+t0+'&endTime='+(t0+n*MS[iv]-1)+'&limit='+n,
+/* Първата минута след почивката: индексът още стои на цената от затворения час, после скача на новата.
+   За отварянията от последния месец (и за понеделниците от 4 месеца) първият час се взима по минути и старата цена отпада. */
+const OP=new Map();function open1(get,s,t,f){const k=s+t,now=Date.now();let r=OP.get(k);if(r&&(r.full||now-r.at<2e4))return r.p;r={at:now,full:now>t+HR+1e4};
+ r.p=get(f+'indexPriceKlines?pair='+s+'&interval=1m&startTime='+t+'&endTime='+(t+HR-1)+'&limit=60').then(a=>{if(!a.length)return null;const[,O,H,L,C]=a[0].map(Number),up=C>O,m=[[C,up?H:C,up?C:L]];for(let i=1;i<a.length;i++){const q=m[m.length-1];m[Math.round((a[i][0]-t)/6e4)]=[C,Math.max(q[1],+a[i][2]),Math.min(q[2],+a[i][3])]}return m}).catch(()=>{OP.delete(k);return null});
+ OP.set(k,r);if(OP.size>400)OP.delete(OP.keys().next().value);return r.p}
+/* [отваряне, най-висока, най-ниска] на свещ от ms, която започва с отварянето */
+const op=(m,ms)=>{if(!m)return null;for(let i=Math.min(ms/6e4,m.length)-1;i>=0;i--)if(m[i])return m[i];return null};
+async function chunk(get,s,iv,t0,n,f){const W={},now=Date.now();for(let t=Math.ceil(t0/HR)*HR,e=Math.min(t0+n*MS[iv],now);t<e;t+=HR)if(closed(t-1)&&!closed(t)&&(now-t<31*DAY||now-t<120*DAY&&(tday(t)+4)%7===1))W[t]=open1(get,s,t,f);
+ const q='&interval='+iv+'&startTime='+t0+'&endTime='+(t0+n*MS[iv]-1)+'&limit='+n,
   [I,V,K]=await Promise.all([get(f+'indexPriceKlines?pair='+s+q),get(f+'klines?symbol='+s+q),rget(get,'klines?symbol=USDCUSDT'+q)]);
- if(!I.length)return[];if(!K.length)throw Error('NET');
+ for(const t in W)W[t]=await W[t];if(!I.length)return[];if(!K.length)throw Error('NET');
  const v=new Map(V.map(k=>[+k[0],k])),d=DP[s],out=[];let j=0;
  for(const k of I){const t=+k[0];while(j+1<K.length&&+K[j+1][0]<=t)j++;if(closed(t))continue;
   /* курсът е от същата свещ; ако още няма такава, важи последният известен */
   const same=+K[j][0]===t,before=+K[j][0]<t,ro=same||!before?+K[j][1]:+K[j][4],rc=same||before?+K[j][4]:+K[j][1],rm=(ro+rc)/2,x=(p,r)=>p*USDC/r,w=v.get(t),C=x(+k[4],rc);
   let O=x(+k[1],ro),H=x(+k[2],rm),N=x(+k[3],rm);
   /* при отваряне индексът за секунди още стои на цената от затворения час: свещта се държи в хода на договора, свален до спот */
-  if(w&&closed(t-1)){const z=C/w[4],h=w[2]*z,l=w[3]*z;O=Math.min(h,Math.max(l,O));H=Math.min(H,h);N=Math.max(N,l)}
+  if(w&&closed(t-1)){const z=C/w[4],h=w[2]*z,l=w[3]*z;O=Math.min(h,Math.max(l,O));H=Math.min(H,h);N=Math.max(N,l);const u=op(W[t],MS[iv]);if(u){O=x(u[0],ro);H=x(u[1],rm);N=x(u[2],rm)}}
   H=Math.max(H,O,C);N=Math.min(N,O,C);
   out.push([t,O.toFixed(d),H.toFixed(d),N.toFixed(d),C.toFixed(d),w?w[5]:'0',+k[6],w?w[7]:'0'])}
  return out}
