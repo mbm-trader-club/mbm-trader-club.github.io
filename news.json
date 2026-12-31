@@ -1,72 +1,72 @@
 {
- "updated": "2026-12-31T15:47:51+02:00",
- "next_update": "2026-12-31T17:41:00+02:00",
- "note": "Днес борсите в Лондон и Париж вече затвориха след кратък ден, а в Германия и Япония не се търгува. В петък, 1 януари, е затворено и в САЩ.",
+ "updated": "2026-12-31T17:49:03+02:00",
+ "next_update": "2026-12-31T19:41:00+02:00",
+ "note": "Днес борсите в САЩ работят до 23:00 ч., а търговията с облигации свършва по-рано, в 21:00 ч. В петък, 1 януари, те са затворени.",
  "lead": "iran-warns-1231",
  "board": [
   {
    "name": "Биткойн",
-   "price": "50 863 $",
-   "chg": 4.86,
-   "asof": "31.12, 15:26",
+   "price": "50 473 $",
+   "chg": 3.18,
+   "asof": "31.12, 17:28",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 634 $",
-   "chg": 3.86,
-   "asof": "31.12, 15:26",
+   "price": "1 630 $",
+   "chg": 3.08,
+   "asof": "31.12, 17:28",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 553,90 $",
-   "chg": 0.82,
-   "asof": "31.12, 15:11",
-   "source": "investingLive",
-   "url": "https://investinglive.com/technical-analysis/morning-kickstart-stocks-under-pressure-as-2026-winds-down-copper-and-bitcoin-surge/"
+   "price": "3 578,91 $",
+   "chg": 1.54,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/gold"
   },
   {
    "name": "Сребро",
-   "price": "41,95 $",
-   "chg": 3.69,
-   "asof": "31.12, 15:11",
-   "source": "investingLive",
-   "url": "https://investinglive.com/technical-analysis/morning-kickstart-stocks-under-pressure-as-2026-winds-down-copper-and-bitcoin-surge/"
+   "price": "42,63 $",
+   "chg": 5.41,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/silver"
   },
   {
    "name": "Петрол Brent",
-   "price": "89,46 $",
-   "chg": 6.1,
-   "asof": "31.12, 13:30",
-   "source": "EnergyNow",
-   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
+   "price": "89,91 $",
+   "chg": 6.63,
+   "asof": "31.12",
+   "source": "Trading Economics",
+   "url": "https://tradingeconomics.com/commodity/brent-crude-oil"
   },
   {
    "name": "S&P 500",
-   "price": "7 331,44",
-   "chg": -0.84,
-   "asof": "30.12, край",
-   "source": "AP през News4JAX",
-   "url": "https://www.news4jax.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+   "price": "7 281,25",
+   "chg": -0.68,
+   "asof": "31.12, 17:31",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
   },
   {
    "name": "Nasdaq",
-   "price": "24 729,82",
-   "chg": -0.83,
-   "asof": "30.12, край",
-   "source": "AP през News4JAX",
-   "url": "https://www.news4jax.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+   "price": "24 516,41",
+   "chg": -0.86,
+   "asof": "31.12, 17:31",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
   },
   {
    "name": "Dow Jones",
-   "price": "49 962,51",
-   "chg": -0.98,
-   "asof": "30.12, край",
-   "source": "AP през News4JAX",
-   "url": "https://www.news4jax.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+   "price": "49 613,95",
+   "chg": -0.7,
+   "asof": "31.12, 17:31",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
   },
   {
    "name": "Nikkei 225",
@@ -78,16 +78,16 @@
   },
   {
    "name": "Индекс на долара",
-   "price": "107,18",
-   "chg": 0.17,
+   "price": "107,13",
+   "chg": 0.12,
    "asof": "31.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/united-states/currency"
   },
   {
    "name": "USD/JPY",
-   "price": "162,56",
-   "chg": 0.08,
+   "price": "162,77",
+   "chg": 0.21,
    "asof": "31.12",
    "source": "Trading Economics",
    "url": "https://tradingeconomics.com/japan/currency"
@@ -113,7 +113,7 @@
    "impact": 3,
    "time": "2026-12-31T11:39:07+02:00",
    "title": "Иран предупреди: нова атака на САЩ застрашава целия регион",
-   "text": "Външният министър Арагчи каза в четвъртък, че армията е в пълна готовност да отговори. Тръмп обсъди нови големи удари по Иран с екипа си в сряда вечер, но още няма данни за решение. Според Jerusalem Post кабинетът по сигурността на Израел трябва да заседава днес следобед.",
+   "text": "Външният министър Арагчи каза в четвъртък, че армията е в пълна готовност да отговори. Според CNN Тръмп сериозно обмисля нови удари, но към 17:45 ч. няма данни за решение. Кабинетът по сигурността на Израел трябва да заседава днес и страната е в повишена готовност.",
    "why": "Страхът от нови удари вдигна петрола с около 6% и доходностите в САЩ, а борсите са предпазливи. Според Арагчи целта на тези новини е да се провалят преговорите.",
    "source": "Reuters през bdnews24",
    "url": "https://bdnews24.com/world/middle-east/r3uv4tgg1r"
@@ -135,6 +135,61 @@
    "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
   },
   {
+   "id": "wallst-open-1231",
+   "cat": [
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T17:31:06+02:00",
+   "title": "Уолстрийт пада в последния търговски ден на 2026 г.",
+   "text": "Към 17:31 ч. Dow Jones е 49 613,95 (-0,7%), S&P 500 губи 0,7%, а Nasdaq 0,9%. В Европа STOXX 600 затвори почти без промяна на 662,73 и за годината е нагоре с 11,9%.",
+   "why": "Тежат скокът на петрола заради Иран и протоколът на Фед, който засили очакването за още вдигания на лихвата. До сряда S&P 500 беше с 6,9% нагоре за годината, Nasdaq с 6,4%, а Dow Jones с 3,3%.",
+   "source": "Yahoo Finance",
+   "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-31-dow-sp-500-nasdaq-final-trading-day-123612599.html"
+  },
+  {
+   "id": "oil-jump-1231",
+   "cat": [
+    "oil"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T15:00:00+02:00",
+   "title": "Петролът скочи с над 6%, Brent е близо до 90 $",
+   "text": "Следобед Brent стигна 89,91 $ (+6,6%) по данни на Trading Economics. Към 13:30 ч. беше 89,46 $, а американският WTI 81,12 $ (+6,2%). За 2026 г. Brent е нагоре с над 45%.",
+   "why": "Причините са вестта за възможни нови удари по Иран и атаките на хусите срещу Саудитска Арабия. Между празниците се търгува малко и цената се движи по-рязко.",
+   "source": "EnergyNow",
+   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
+  },
+  {
+   "id": "red-sea-mines-1231",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T16:26:52+02:00",
+   "title": "Хусите пускат мини в Червено море, твърди коалицията на Рияд",
+   "text": "Говорителят на водената от Саудитска Арабия коалиция каза, че флотът ѝ е открил и махнал 26 мини по международните морски пътища в южната част на морето. Няма независимо потвърждение. Иран пък твърди, че 13 кораба са се ударили в мини край Ормуз за две нощи.",
+   "why": "Рискът вече е по два от главните пътища за петрола от региона, Червено море и Ормуз. По-опасните пътища оскъпяват превоза и могат да забавят доставките.",
+   "source": "Arab News",
+   "url": "https://www.arabnews.com/saudi-arabia/coalition-accuses-houthis-of-planting-naval-mines-in-southern-red-sea-3018425"
+  },
+  {
+   "id": "yields-1231",
+   "cat": [
+    "fx",
+    "gold",
+    "idx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T12:59:52+02:00",
+   "title": "Доходността по 10-годишните облигации на САЩ стигна 5,17%",
+   "text": "Още при 5,15% към обяд това беше най-високото ниво от шест седмици. При 30-годишните е около 5,56%. Ако се задържи, 10-годишната ще завърши година над 5% за пръв път от 2001 г.",
+   "why": "Скъпият петрол и протоколът на Фед засилват очакването за нови вдигания на лихвата. Високата доходност оскъпява заемите и тежи на акциите и златото.",
+   "source": "TokenPost",
+   "url": "https://www.tokenpost.com/news/investing/84659"
+  },
+  {
    "id": "claims-1231",
    "cat": [
     "fx",
@@ -150,34 +205,6 @@
    "url": "https://www.actionforex.com/live-comments/665501-us-initial-jobless-claims-rise-to-188k-but-continuing-claims-extend-decline/"
   },
   {
-   "id": "oil-jump-1231",
-   "cat": [
-    "oil"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T15:00:00+02:00",
-   "title": "Петролът скочи с 6%, Brent е над 89 $",
-   "text": "Към 13:30 ч. Brent беше 89,46 $ (+6,1%), а американският WTI 81,12 $ (+6,2%). Сутринта ръстът беше около 4%. За 2026 г. Brent е нагоре с около 45%.",
-   "why": "Причините са вестта за възможни нови удари по Иран и атаките на хусите срещу Саудитска Арабия. Между празниците се търгува малко и цената се движи по-рязко.",
-   "source": "EnergyNow",
-   "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
-  },
-  {
-   "id": "yields-1231",
-   "cat": [
-    "fx",
-    "gold",
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T12:59:52+02:00",
-   "title": "Доходността по 10-годишните облигации на САЩ стигна 5,15%",
-   "text": "Това е най-високото ниво от шест седмици. При 30-годишните е 5,56%, най-много от близо три месеца. Ако се задържи, 10-годишната ще завърши година над 5% за пръв път от 2001 г.",
-   "why": "Скъпият петрол и протоколът на Фед засилват очакването за нови вдигания на лихвата. Високата доходност оскъпява заемите и тежи на акциите и златото.",
-   "source": "TokenPost",
-   "url": "https://www.tokenpost.com/news/investing/84659"
-  },
-  {
    "id": "copper-miners-1231",
    "cat": [
     "idx",
@@ -186,37 +213,10 @@
    "impact": 2,
    "time": "2026-12-31T12:35:03+02:00",
    "title": "Медта върна голяма част от скока, миньорите в САЩ поскъпват",
-   "text": "В Лондон медта беше с 9% нагоре, но към 12:00 ч. ръстът е 2,6% до 12 321 $ за тон. Преди отварянето в САЩ акциите на Freeport-McMoRan са с около 13% нагоре.",
+   "text": "В Лондон медта беше с 9% нагоре, но към 12:00 ч. ръстът е 2,6% до 12 321 $ за тон. Медта в САЩ е с около 10% нагоре, а акциите на Freeport-McMoRan поскъпват с над 10% след отварянето.",
    "why": "От 1 януари САЩ слагат 15% мито върху рафинираната мед, а от 1 януари 2028 г. то става 30%. Рудата и скрапът са извън митото.",
    "source": "Reuters през Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/commodities/articles/copper-miners-rise-trump-announces-103355577.html"
-  },
-  {
-   "id": "stocks-1231",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T14:44:31+02:00",
-   "title": "Лондон завърши годината с ръст от 10%, фючърсите в САЩ падат",
-   "text": "FTSE 100 затвори на 10 954,15 (+0,1%), девети ден нагоре поред, а в Париж CAC 40 падна с 0,3%. За 2026 г. европейският STOXX 600 е нагоре с около 12%. Към 15:00 ч. фючърсите на Dow Jones бяха с 279 пункта надолу, а на S&P 500 с 42,5.",
-   "why": "Миньорите в Лондон поскъпнаха заради митото на САЩ върху медта: Antofagasta с 6,2%, Glencore с 5,4%. На Уолстрийт тежат очакването за по-високи лихви и скъпият петрол. В сряда Dow Jones затвори под 50 000.",
-   "source": "Brit Brief",
-   "url": "https://britbrief.co.uk/business/markets/ftse-100-edges-higher-on-muted-final-day-of-2026.html"
-  },
-  {
-   "id": "hormuz-tankers-1231",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T09:55:15+02:00",
-   "title": "Иран: седем танкера се запалиха след мини в Ормузкия проток",
-   "text": "Иранската армия твърди, че това е станало от сряда вечер насам. Reuters не е успяла да го потвърди от независим източник. Няма данни за пострадали.",
-   "why": "Ормуз е главният морски път за петрола от Персийския залив. По-рано през декември американската армия оспори подобно твърдение и каза, че основните пътища са изчистени от мини.",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40456168/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-hormuz"
   },
   {
    "id": "euro-dollar-1231",
@@ -238,11 +238,24 @@
    ],
    "impact": 2,
    "time": "2026-12-31T13:09:00+02:00",
-   "title": "Златото е около 3 550 $, годината му е най-слабата от 2013 г.",
-   "text": "Към 13:00 ч. то е 3 550 $ (+0,8%), след като сутринта беше 3 570 $. През нощта падна до 3 518,75 $, най-ниско от 25 ноември. Среброто е 41,93 $ (+3,7%).",
+   "title": "Златото се качи към 3 580 $, но годината му е най-слабата от 2013 г.",
+   "text": "През нощта то падна до 3 518,75 $, най-ниско от 25 ноември. Към 13:00 ч. беше 3 550 $, а следобед е около 3 580 $ (+1,5%) по данни на Trading Economics. Среброто е над 42 $ (+5,4%).",
    "why": "За една година златото губи близо 18%. Тежат му силният долар и очакването за по-високи лихви в САЩ.",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/commodities/articles/gold-price-today-december-31-110923931.html"
+  },
+  {
+   "id": "btc-1231",
+   "cat": [
+    "crypto"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T16:46:00+02:00",
+   "title": "Биткойн е над 50 000 $, нагоре с около 3% за денонощие",
+   "text": "През нощта цената стигна до 51 740 $, а към 17:28 ч. е 50 473 $. За денонощие борсите затвориха принудително сделки с биткойн за 407 млн. $, от които 82% бяха залози на спад. Етерът е около 1 630 $.",
+   "why": "Затворените залози на спад засилиха покачването. На 30 декември в американските фондове за биткойн са влезли и 53,2 млн. $.",
+   "source": "CoinGlass",
+   "url": "https://www.coinglass.com/currencies/BTC"
   },
   {
    "id": "china-cars-1231",
@@ -257,19 +270,6 @@
    "why": "Това е още едно напрежение между двете най-големи икономики. На 1 януари се очаква да влезе в сила и законът, който спира износа на мощни AI чипове за Китай.",
    "source": "Reuters през Investing.com",
    "url": "https://www.investing.com/news/stock-market-news/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5108445"
-  },
-  {
-   "id": "btc-1231",
-   "cat": [
-    "crypto"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T10:30:00+02:00",
-   "title": "Биткойн е около 51 000 $, нагоре с над 4% за денонощие",
-   "text": "През нощта цената стигна до 51 740 $. За денонощие борсите затвориха принудително сделки с биткойн за 412 млн. $, от които 83% бяха залози на спад. Етерът е около 1 640 $.",
-   "why": "Затворените залози на спад засилиха покачването. На 30 декември в американските фондове за биткойн са влезли и 53,2 млн. $.",
-   "source": "CoinGlass",
-   "url": "https://www.coinglass.com/currencies/BTC"
   }
  ],
  "calendar": [
@@ -287,7 +287,7 @@
    "allday": true,
    "impact": 2,
    "title": "САЩ и Канада: срок за мита от 50% върху коли и стомана",
-   "note": "За индексите и канадския долар. Към четвъртък сутрин в списъка на Белия дом няма заповед и срокът може да се отложи.",
+   "note": "За индексите и канадския долар. Към четвъртък сутрин в списъка на Белия дом няма подписана заповед и срокът може да се отложи.",
    "source": "JBizNews",
    "url": "https://jbiznews.com/trump-50-percent-tariff-canada-cars-parts-jan-1-no-order/"
   },
@@ -437,8 +437,6 @@
   }
  ],
  "discord_sent": [
-  "iraq-embassy-tankers-1226",
-  "iraq-alert-1226",
   "riyadh-deaths-1226",
   "canada-tariffs-1226",
   "poland-drone-1226",
@@ -496,6 +494,8 @@
   "oil-jump-1231",
   "copper-miners-1231",
   "stocks-1231",
-  "claims-1231"
+  "claims-1231",
+  "red-sea-mines-1231",
+  "wallst-open-1231"
  ]
 }
