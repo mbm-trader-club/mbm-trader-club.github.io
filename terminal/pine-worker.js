@@ -2,7 +2,7 @@
 // Сам взема от Binance свещите за другите таймфреймове, които кодът иска с request.security.
 let logs=[];
 console.log=(...a)=>{logs.push(a.join(' '));if(logs.length>40)logs.shift()};
-importScripts('lib/pinets.min.browser.js','pine-fast.js?1');
+importScripts('lib/pinets.min.browser.js','pine-fast.js?1','spot.js?1');
 PineFast.patch(PineTSLib);
 const num=v=>typeof v==='number'&&isFinite(v)?v:null;
 
@@ -17,7 +17,9 @@ const norm=t=>{t=String(t).toUpperCase();return/^[DWM]$/.test(t)?'1'+t:t},dur=t=
 const after=(o,t)=>{t=norm(t);if(/M$/.test(t)){const d=new Date(o);return Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+(parseInt(t)||1),1)}return o+dur(t)};
 const clean=s=>String(s).split(';')[0].replace(/^.*:/,'').replace(/\.P$|PERP$/,'').toUpperCase(),row=(k,t)=>({openTime:+k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5],closeTime:after(+k[0],t)});
 const store=new Map();let cur={sym:'',tf:'',bars:[],info:null};
-async function load(s,t,n,from){for(let i=0;;i++){let r;try{r=await fetch(URL_+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+(from?'&startTime='+from:''))}catch{}if(r&&r.ok)return(await r.json()).map(k=>row(k,t));if(r&&r.status===400)throw Error('NODATA '+s);if(i>=2)throw Error('NET');await new Promise(f=>setTimeout(f,400*(i+1)))}}
+async function get(u,s){for(let i=0;;i++){let r;try{r=await fetch(u)}catch{}if(r&&r.ok)return r.json();if(r&&r.status===400)throw Error('NODATA '+s);if(i>=2)throw Error('NET');await new Promise(f=>setTimeout(f,400*(i+1)))}}
+// металите са със същите спот цени като на графиката
+async function load(s,t,n,from){const o=from?'&startTime='+from:'';return(Spot.has(s)?await Spot.klines(u=>get(u,s),s,NAT[t],n,o):await get(URL_+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+o,s)).map(k=>row(k,t))}
 function group(a,t){const ms=dur(t),m=/M$/.test(t),out=[];let q=null,k=null;for(const b of a){const o=m?(d=>Date.UTC(d.getUTCFullYear(),Math.floor(d.getUTCMonth()/parseInt(t))*parseInt(t),1))(new Date(b.openTime)):/W$/.test(t)?Math.floor((b.openTime-4*DAY)/ms)*ms+4*DAY:Math.floor(b.openTime/ms)*ms;if(o!==k){k=o;out.push(q={openTime:o,open:b.open,high:b.high,low:b.low,close:b.close,volume:0,closeTime:after(o,t)})}q.high=Math.max(q.high,b.high);q.low=Math.min(q.low,b.low);q.close=b.close;q.volume+=b.volume}return out}
 const base=t=>{if(NAT[t])return t;const ms=dur(t);if(/S$/.test(t)||ms<6e4)throw Error('NOTF '+t);return Object.keys(NAT).filter(k=>/^\d+$/.test(k)===/^\d+$/.test(t)&&ms%dur(k)===0&&k.slice(-1)===(/^\d+$/.test(t)?k.slice(-1):t.slice(-1))).pop()||(/^\d+$/.test(t)?'1':'1D')};
 // връща запомнените свещи и тегли само каквото липсва

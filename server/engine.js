@@ -6,6 +6,8 @@
 'use strict';
 const {parentPort,workerData}=require('node:worker_threads'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const E=process.env,WD=workerData||{},FAPI=WD.fapi||E.BINANCE_API||'https://fapi.binance.com/fapi/v1/',MOCK_F=WD.mockKlines||E.MOCK_KLINES||'',MOCK=MOCK_F?require(MOCK_F):null;
+// металите: същите спот цени като на графиката (terminal/spot.js; на компютъра на клуба файлът е копиран до този)
+const Spot=(()=>{try{return require('./spot.js')}catch(e){if(e.code!=='MODULE_NOT_FOUND')throw e;return require('../terminal/spot.js')}})();
 // проба: фиксирано "сега" (MOCK_NOW), за да виждат двата двигателя едни и същи свещи
 const MNOW=+(WD.mockNow||E.MOCK_NOW||0),NOW=()=>MNOW||Date.now(),TMO=+WD.timeout||+E.CALC_MS||20000;
 
@@ -18,14 +20,14 @@ const after=(o,t)=>{t=norm(t);if(/M$/.test(t)){const d=new Date(o);return Date.U
 const base=t=>{if(NAT[t])return t;const ms=dur(t);if(/S$/.test(t)||ms<6e4)throw Error('NOTF '+t);
  return Object.keys(NAT).filter(k=>/^\d+$/.test(k)===/^\d+$/.test(t)&&ms%dur(k)===0&&k.slice(-1)===(/^\d+$/.test(t)?k.slice(-1):t.slice(-1))).pop()||(/^\d+$/.test(t)?'1':'1D')};
 const row=(k,t)=>({openTime:+k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5],closeTime:after(+k[0],t)});
-async function load(s,t,n,from,to){
- if(MOCK){try{return MOCK.klines(s,NAT[t],n,from==null?null:from,to==null?null:to).map(k=>row(k,t))}catch(e){throw Error(e.st===400?'NODATA '+s:'NET')}}
- const u=FAPI+'klines?symbol='+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+(from!=null?'&startTime='+from:'')+(to!=null?'&endTime='+to:'');
- for(let i=0;;i++){let r;const c=new AbortController,T=setTimeout(()=>c.abort(),10000);
-  try{r=await fetch(u,{signal:c.signal})}catch{}finally{clearTimeout(T)}
-  if(r&&r.ok)return(await r.json()).map(k=>row(k,t));
+async function get(u,s){for(let i=0;;i++){let r;const c=new AbortController,T=setTimeout(()=>c.abort(),10000);
+  try{r=await fetch(u,{signal:c.signal});if(r.ok)return await r.json()}catch{}finally{clearTimeout(T)}
   if(r&&r.status===400)throw Error('NODATA '+s);
   if(i>=2)throw Error('NET');await new Promise(f=>setTimeout(f,500*(i+1)))}}
+async function load(s,t,n,from,to){
+ if(MOCK){try{return MOCK.klines(s,NAT[t],n,from==null?null:from,to==null?null:to).map(k=>row(k,t))}catch(e){throw Error(e.st===400?'NODATA '+s:'NET')}}
+ const o=(from!=null?'&startTime='+from:'')+(to!=null?'&endTime='+to:'');
+ return(Spot.has(s)?await Spot.klines(u=>get(u,s),s,NAT[t],n,o,FAPI):await get(FAPI+'klines?symbol='+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+o,s)).map(k=>row(k,t))}
 // последните n свещи (над 1500 - на няколко заявки назад)
 async function lastN(s,t,n){let a=await load(s,t,Math.min(n,1500));
  while(a.length<n&&a.length){const b=await load(s,t,Math.min(n-a.length,1500),null,a[0].openTime-1);if(!b.length)break;a=b.concat(a.filter(x=>x.openTime>b[b.length-1].openTime))}
