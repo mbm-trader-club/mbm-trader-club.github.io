@@ -25,7 +25,7 @@ function bubble(g,x,y,txt,z,bg,fg,dir,al){g.font=font(z);const L=String(txt||'')
  g.fillStyle=ok(fg)?fg:'#fff';al=/^(left|right)$/.test(al)?al:'center';g.textAlign=al;g.textBaseline='middle';L.forEach((s,i)=>g.fillText(s,al==='left'?l+5:al==='right'?l+w-5:l+w/2,t+3+z*1.25*(i+.5)));return[l,t,w,h]}
 function draw(inst,{ctx:g,chart,bounding:B,xAxis,yAxis}){
  const R=inst.R;if(!R)return true;const dl=chart.getDataList();if(!dl.length)return true;
- if(inst._k!==dl[0].timestamp+':'+R.t0){inst._k=dl[0].timestamp+':'+R.t0;inst.off=base(R,dl)}const hits=inst.hits=[]
+ if(inst._k!==dl[0].timestamp+':'+R.t0){inst._k=dl[0].timestamp+':'+R.t0;inst.off=base(R,dl)}const hits=inst.hits=[],lb=inst.lb=[]
  const off=inst.off,vr=chart.getVisibleRange(),a=Math.max(0,vr.from-off-2),b=Math.min(R.n-1,vr.to-off+2),X=i=>xAxis.convertToPixel(i+off),Y=v=>yAxis.convertToPixel(v),bs=chart.getBarSpace(),W=B.width,H=B.height;
  const by=Object.fromEntries(R.plots.map(p=>[p.k,p])),tx=t=>at(dl,t)-off,ix=(v,l)=>l==='bt'?tx(v):v;
  g.save();g.beginPath();g.rect(0,0,W,H);g.clip();
@@ -59,7 +59,7 @@ function draw(inst,{ctx:g,chart,bounding:B,xAxis,yAxis}){
  for(const l of D.labels||[]){const i=ix(l.x,l.xloc),x=X(i);if(x<-200||x>W+200)continue;const K=dl[Math.round(i)+off],y=l.yloc==='ab'&&K?Y(K.high)-4:l.yloc==='bl'&&K?Y(K.low)+4:Y(l.y),s=(l.style||'').replace('style_',''),z=fs(l.size);
   const bg=l.color===''?'#2962ff':l.color,fg=l.textcolor===''?'#fff':ok(l.textcolor)?l.textcolor:'transparent';let q=null;if(/^label_(down|up|left|right|center|lower|upper)/.test(s)||s==='label_down')q=bubble(g,x,y,l.text,z,bg,fg,/lower|down/.test(s)?'down':/up/.test(s)?'up':/left/.test(s)?'left':/right/.test(s)?'right':'center',l.textalign);
   else if(/none|text/.test(s))q=bubble(g,x,y,l.text,z,null,fg,'none',l.textalign);else{shape(g,'shape_'+s.replace('triangleup','triangle_up').replace('triangledown','triangle_down').replace('arrowup','arrow_up').replace('arrowdown','arrow_down'),x,y,z*.5,bg);q=[x-z,y-z,2*z,2*z];if(l.text)bubble(g,x,y-z,l.text,z,null,fg,'none',l.textalign)}
-  if(q&&l.tooltip)hits.push([...q,l.tooltip])}
+  if(q){lb.push(q);if(l.tooltip)hits.push([...q,l.tooltip])}}
  if(R.st)for(const t of R.st.trades){const f=(i,buy,p)=>{if(i==null||i<a||i>b)return;const K=dl[i+off];if(!K)return;const y=buy?Y(K.low)+12:Y(K.high)-12;shape(g,buy?'shape_arrow_up':'shape_arrow_down',X(i),y,6,buy?'#4d7bff':'#f0405c')};f(t.a,t.s>0);f(t.b,!(t.s>0))}
  for(const t of D.tables||[]){let F=W<600?9:16;const cs=t.cells||[],z=c=>Math.min(F,fs(c&&c.text_size||'normal')),nr=cs.length,nc=Math.max(0,...cs.map(r=>r?r.length:0)),span=new Map(),hid=new Set();if(!cs.some(r=>r&&r.some(c=>c&&!c._merged)))continue;
   for(const m of t.merges||[]){span.set(m.startRow+':'+m.startCol,m);for(let i=m.startRow;i<=m.endRow;i++)for(let j=m.startCol;j<=m.endCol;j++)if(i!==m.startRow||j!==m.startCol)hid.add(i+':'+j)}

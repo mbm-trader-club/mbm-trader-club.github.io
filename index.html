@@ -28,7 +28,7 @@ nav{display:flex;gap:22px}nav a{color:var(--ink);text-decoration:none;font-weigh
 #art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 50%,rgba(0,0,0,.6) 60%)}#ring.r #art:after{background:linear-gradient(270deg,#0000 42%,rgba(0,0,0,.6) 54%)}#ring.e #art:after{display:none}
 #tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-inline:calc(var(--g)*-1)}
 #tiles button{appearance:none;border:0;border-radius:0;color:#fff;font:600 15px/1.2 "Sofia Sans",sans-serif;text-align:left;padding:8px 6px 9px 16px;cursor:pointer;display:grid;gap:1px;align-content:end;position:relative}
-#tiles b{font:900 32px/1 var(--big)}#tiles small{font-size:14px;font-weight:400}
+#tiles b{font:900 32px/1 var(--big)}#tiles small{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}#tiles em{font-size:12.5px;font-style:normal;font-weight:400;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#tiles .lv em:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px}
 #tiles button[aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:#fff}
 #tiles button:hover{filter:brightness(1.12)}#tiles button:focus-visible{outline-offset:-4px}
 #sub{background:var(--panel);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;column-gap:40px}#sub .w{padding-inline:0}#fx{max-width:100%}
@@ -68,7 +68,7 @@ main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}#chart{height:430px}}
 <header class="w"><h1><img src="icon-96.png" width="42" height="42" alt="">MBM Trader CLUB</h1><nav aria-label="Раздели"><a href="#news">Новини</a><a href="#charts">Графики</a><a href="#calbox">Календар</a><a href="#ratebox">Лихви</a></nav><p id="upd">Зареждам новините…</p><a id="term" href="terminal/" title="Графики на живо, чертане и индикатори">Терминал</a></header>
 <section id="live" aria-label="Цени на живо"><div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div></div></section>
 <div id="stale" class="w" hidden><p></p></div>
-<section id="ring" class="w" aria-label="Кой води на пазарите" hidden><div id="call"><div><h2></h2><p>Промяна за последната сесия, за крипто за 24 часа.</p><div id="note" hidden><p></p></div></div><div id="art" aria-hidden="true"></div></div><div id="tiles"></div></section>
+<section id="ring" class="w" aria-label="Кой води на пазарите" hidden><div id="call"><div><h2></h2><p>Промяна от предишното затваряне. Под всяка цена пише дали е на живо, или от колко часа е.</p><div id="note" hidden><p></p></div></div><div id="art" aria-hidden="true"></div></div><div id="tiles"></div></section>
 <div id="sub" class="w"><div id="fx"><div class="w"></div></div></div>
 <main class="w">
 <section id="lead" aria-label="Водеща новина"></section>
@@ -80,7 +80,7 @@ main{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}#chart{height:430px}}
 <footer class="w"><p>Новините са обобщени с наши думи. Линкът под всяка води към източника, където е пълният текст.</p><p>Това е информация, не финансов съвет и не сигнал за сделка.</p><p id="me"></p></footer>
 </div>
 <noscript><p style="padding:24px">Включи JavaScript, за да влезеш с Discord.</p></noscript>
-<script src="auth.js?4"></script>
+<script src="auth.js?4"></script><script src="terminal/spot.js?2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),TZ='Europe/Sofia';
@@ -94,8 +94,20 @@ const when=d=>{const k=key(d),n=Date.now();return(k===key(n)?'днес':k===key(
 const link=(n,u)=>{if(!/^https:\/\//.test(u||''))return el('span','',n);const a=el('a','',n);a.href=u;a.target='_blank';a.rel='noopener';return a};
 const pct=v=>(v>0?'+':v<0?'−':'')+String(+Math.abs(v).toFixed(2)).replace('.',',')+'%';
 const CATS=[['all','Всички'],['fx','Валути'],['gold','Злато и сребро'],['oil','Петрол'],['idx','Индекси и акции'],['crypto','Крипто']];
-const TV={'Биткойн':'BITSTAMP:BTCUSD','Етер':'BITSTAMP:ETHUSD','Злато':'OANDA:XAUUSD','Сребро':'OANDA:XAGUSD','Петрол Brent':'OANDA:BCOUSD','S&P 500':'FOREXCOM:SPXUSD','Nasdaq':'FOREXCOM:NSXUSD','Dow Jones':'FOREXCOM:DJI','Nikkei 225':'OANDA:JP225USD','Индекс на долара':'CAPITALCOM:DXY','USD/JPY':'FX:USDJPY','EUR/USD':'FX:EURUSD'};
-const TM={'Биткойн':'BTC','Етер':'ETH','Злато':'XAU','Сребро':'XAG','Петрол Brent':'BZ','S&P 500':'SPY','Nasdaq':'QQQ'};
+const TV={'Биткойн':'BINANCE:BTCUSDT.P','Етер':'BINANCE:ETHUSDT.P','Злато':'OANDA:XAUUSD','Сребро':'OANDA:XAGUSD','Петрол Brent':'OANDA:BCOUSD','S&P 500':'FOREXCOM:SPXUSD','Nasdaq':'FOREXCOM:NSXUSD','Dow Jones':'FOREXCOM:DJI','Nikkei 225':'OANDA:JP225USD','Индекс на долара':'CAPITALCOM:DXY','USD/JPY':'FX:USDJPY','EUR/USD':'FX:EURUSD'};
+/* същият пазар в терминала */
+const TM={'Биткойн':'BTCUSDT','Етер':'ETHUSDT','Злато':'XAUUSDT','Сребро':'XAGUSDT','Петрол Brent':'BZUSDT','S&P 500':'TV:FOREXCOM:SPXUSD','Nasdaq':'TV:FOREXCOM:NSXUSD','Dow Jones':'TV:FOREXCOM:DJI','Nikkei 225':'TV:OANDA:JP225USD','Индекс на долара':'TV:CAPITALCOM:DXY','USD/JPY':'TV:FX:USDJPY','EUR/USD':'TV:FX:EURUSD'};
+/* Живите цени в цветната лента: същите като в терминала. Крипто е договорът на Binance, металите са спот цена в долари (terminal/spot.js),
+   процентът е от предишното дневно затваряне. Другите пазари нямат безплатен източник на живо, затова стоят с часа си от news.json */
+const LV={'Биткойн':['BTCUSDT',2],'Етер':['ETHUSDT',2],'Злато':['XAUUSDT',2],'Сребро':['XAGUSDT',3]},LP=new Map(),F='https://fapi.binance.com/fapi/v1/',J=u=>fetch(u,{signal:AbortSignal.timeout(8000)}).then(r=>{if(!r.ok)throw Error(r.status);return r.json()});
+const val=b=>{const l=LP.get(b.name);return l&&Date.now()-l.at<6e4?{chg:l.chg,price:l.price,live:true}:{chg:b.chg,price:b.price.replace('около ',''),live:false}};
+const PV=new Map();let fxR=0,fxAt=0,busy=false;
+/* затварянето на предишния ден; day сменя стойността, щом почне нов ден */
+async function prevClose(s){const m=Spot.has(s),n=Date.now(),day=m?Spot.closed(n)?0:Spot.at('1d',n):Math.floor(n/864e5)*864e5,r=PV.get(s);if(r&&r.day===day&&n-r.at<9e5)return r;
+ const a=m?await Spot.klines(J,s,'1d',2):await J(F+'klines?symbol='+s+'&interval=1d&limit=2');if(!a.length)throw Error('NO');const l=a[a.length-1],p=day&&+l[0]<day?+l[4]:a.length>1?+a[a.length-2][4]:+l[1],o={day,at:n,p,last:+l[4]};PV.set(s,o);return o}
+async function pull(){if(busy||document.hidden||!D)return;busy=true;try{if(Date.now()-fxAt>3e4){fxR=await Spot.rate(J);fxAt=Date.now()}
+  const got=await Promise.all(Object.entries(LV).map(async([n,[s,dp]])=>{try{const y=await prevClose(s),t=Date.now(),shut=Spot.has(s)&&(Spot.closed(t)||Spot.closed(t-6e4)),p=!Spot.has(s)?+(await J(F+'ticker/price?symbol='+s)).price:shut?y.last:Spot.conv(s,+(await J(F+'premiumIndex?symbol='+s)).indexPrice,fxR);if(!(p>0&&y.p>0))return;
+   LP.set(n,{at:Date.now(),shut,chg:(p/y.p-1)*100,price:p.toFixed(dp).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/,' ')+' $'})}catch{}}));paint()}catch{paint()}finally{busy=false}}
 const names=c=>(c||[]).map(k=>(CATS.find(x=>x[0]===k)||[])[1]).filter(Boolean).join(', ');
 const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 let D,cat=get('pn-cat','all'),mk=get('pn-mk','Биткойн'),shown;
@@ -112,22 +124,24 @@ const next=()=>{const late=(Date.now()-new Date(D.next_update||D.updated))/36e5;
  const m=Math.round((new Date(e.time)-Date.now())/6e4),d=Math.floor(m/1440),h=Math.floor(m%1440/60);
  N.replaceChildren(el('span','','Следващото важно събитие е след'),el('b','big',d?d+' д. '+h+' ч.':h?h+' ч. '+m%60+' мин.':m+' мин.'),el('span','',e.title+', '+when(e.time)))};
 const chart=()=>{const b=D.board.find(x=>x.name===mk)||D.board[0];if(!b)return;for(const x of document.querySelectorAll('[data-m]'))x.setAttribute('aria-pressed',x.dataset.m===b.name);
- $('cname').textContent=b.name+' на живо';const p=$('cprice');p.replaceChildren(el('span','','При обновяването: '+b.price+' ('+pct(b.chg)+'), '+b.asof+'. Източник: '));p.append(link(b.source,b.url));
- $('go').href='terminal/'+(TM[b.name]?'#'+TM[b.name]+'USDT':'');
+ $('cname').textContent=b.name+' на живо';const p=$('cprice');p.hidden=!!LV[b.name];p.replaceChildren(el('span','','Графиката е на живо. Цената в лентата горе е от '+b.asof+', източник: '));p.append(link(b.source,b.url));
+ $('go').href='terminal/'+(TM[b.name]?'#'+TM[b.name]:'');
  if(shown===b.name)return;shown=b.name;const c=$('chart');c.replaceChildren();if(!TV[b.name]){c.append(el('p','dim','За този пазар няма графика.'));return}
  const o=el('div','tradingview-widget-container'),i=el('div','tradingview-widget-container__widget'),s=el('script');o.style.height=i.style.height='100%';s.src='https://s3.tradingview.com/external-embedding/embed-widget-symbol-overview.js';s.async=true;
  s.textContent=JSON.stringify({symbols:[[b.name,TV[b.name]+'|1M']],chartOnly:false,width:'100%',height:'100%',locale:'en',colorTheme:'dark',autosize:true,showVolume:false,showMA:false,hideDateRanges:false,hideMarketStatus:false,hideSymbolLogo:true,scalePosition:'right',scaleMode:'Normal',fontSize:'12',noTimeScale:false,valuesTracking:'1',changeMode:'price-and-percent',chartType:'candlesticks',backgroundColor:'#15171d',gridLineColor:'rgba(255,255,255,.06)',upColor:'#4d7bff',downColor:'#f0405c',borderUpColor:'#4d7bff',borderDownColor:'#f0405c',wickUpColor:'#4d7bff',wickDownColor:'#f0405c',dateRanges:['1d|15','1m|240','3m|1D','12m|1W','all|1M']});
  o.append(i,s);c.append(o)};
 const pick=(n,go)=>{mk=n;put('pn-mk',n);chart();if(go)$('charts').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 const mix=(a,b,t)=>'color-mix(in srgb,var(--'+a+') '+Math.round(t*100)+'%,var(--'+b+'))';
-const ring=()=>{const isFx=b=>/\/|долар/i.test(b.name),M=D.board.filter(b=>!isFx(b)).sort((a,b)=>b.chg-a.chg),F=D.board.filter(isFx),u=M.filter(b=>b.chg>0).length,d=M.filter(b=>b.chg<0).length;
- const mu=Math.max(...M.map(b=>b.chg),.01),md=Math.max(...M.map(b=>-b.chg),.01),col=b=>b.chg>0?mix('bull','bull2',Math.sqrt(b.chg/mu)):b.chg<0?mix('bear','bear2',Math.sqrt(-b.chg/md)):'#3a3f4b';
- const R=$('ring');R.hidden=!M.length;if(!M.length)return;R.classList.toggle('r',d>u);R.classList.toggle('e',d===u);
- R.style.setProperty('--edge','linear-gradient(90deg,'+col(M[0])+' 50%,'+col(M[M.length-1])+' 50%)');
- $('call').querySelector('h2').textContent=u===d?'Равен бой, '+u+' на '+d:u>d?'Биковете водят '+u+' на '+d:'Мечките водят '+d+' на '+u;
- 
- $('tiles').replaceChildren(...M.map(b=>{const t=el('button');t.type='button';t.dataset.m=b.name;t.style.background=col(b);t.append(el('span','',b.name),el('b','',pct(b.chg)),el('small','',b.price.replace('около ','')));t.title='Към '+b.asof+', '+b.source;t.onclick=()=>pick(b.name,innerWidth<1000);return t}));
- $('fx').hidden=!F.length;$('fx').firstChild.replaceChildren(el('span','dim','Валути'),...F.map(b=>{const t=el('button');t.type='button';t.dataset.m=b.name;t.append(el('b','',b.name),' '+b.price+' ('+pct(b.chg)+')');t.onclick=()=>pick(b.name,innerWidth<1000);return t}))};
+const isFx=b=>/\/|долар/i.test(b.name);
+/* цветът, числата и „Биковете водят“ идват от едни и същи стойности; paint ги сменя на място, без да мести плочките под мишката */
+function paint(){const M=D.board.filter(b=>!isFx(b)).map(b=>({b,...val(b)})),u=M.filter(b=>b.chg>0).length,d=M.filter(b=>b.chg<0).length,mu=Math.max(...M.map(b=>b.chg),.01),md=Math.max(...M.map(b=>-b.chg),.01),col=c=>c>0?mix('bull','bull2',Math.sqrt(c/mu)):c<0?mix('bear','bear2',Math.sqrt(-c/md)):'#3a3f4b',set=(e,t)=>{t=nb(t);if(e.textContent!==t)e.textContent=t},T=[...$('tiles').children];
+ const R=$('ring');R.classList.toggle('r',d>u);R.classList.toggle('e',d===u);set($('call').querySelector('h2'),u===d?'Равен бой, '+u+' на '+d:u>d?'Биковете водят '+u+' на '+d:'Мечките водят '+d+' на '+u);
+ for(const t of T){const x=M.find(m=>m.b.name===t.dataset.m);if(!x)continue;const l=LP.get(x.b.name);t.style.background=col(x.chg);t.classList.toggle('lv',x.live);set(t.children[1],pct(x.chg));set(t.children[2],x.price);set(t.children[3],x.live?l.shut?'затворена борса':'на живо':x.b.asof);t.title=x.live?'Същата цена като в терминала':'Към '+x.b.asof+', '+x.b.source;x.t=t}
+ if(T.length)R.style.setProperty('--edge','linear-gradient(90deg,'+T[0].style.background+' 50%,'+T[T.length-1].style.background+' 50%)')}
+const ring=()=>{const M=D.board.filter(b=>!isFx(b)).sort((a,b)=>val(b).chg-val(a).chg),F=D.board.filter(isFx);
+ $('ring').hidden=!M.length;
+ $('tiles').replaceChildren(...M.map(b=>{const t=el('button');t.type='button';t.dataset.m=b.name;t.append(el('span','',b.name),el('b'),el('small'),el('em'));t.onclick=()=>pick(b.name,innerWidth<1000);return t}));if(M.length)paint();
+ $('fx').hidden=!F.length;$('fx').firstChild.replaceChildren(el('span','dim','Валути'+(F[0]?', '+F[0].asof:'')),...F.map(b=>{const t=el('button');t.type='button';t.dataset.m=b.name;t.title='Към '+b.asof+', '+b.source;t.append(el('b','',b.name),' '+b.price+' ('+pct(b.chg)+')');t.onclick=()=>pick(b.name,innerWidth<1000);return t}))};
 const draw=()=>{
  const u=$('upd');u.replaceChildren('Обновено '+when(D.updated));if(new Date(D.next_update)>Date.now())u.append(el('br'),' Следващо: '+when(D.next_update));
  $('note').hidden=!D.note;$('note').firstChild.textContent=D.note||'';
@@ -139,9 +153,9 @@ const draw=()=>{
  $('rates').replaceChildren(...(D.rates||[]).map(r=>{const d=el('div');d.append(el('span','',r.bank),el('b','big',r.rate));const p=el('p','dim',r.last+' Следващо решение: '+r.next+'. ');p.append(link(r.source,r.url));d.append(p);return d}));
  next()};
 const load=()=>fetch('news.json?'+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{if(D&&D.updated===j.updated)return;D=j;draw()}).catch(()=>{if(!D)$('upd').textContent='Новините не се заредиха. Опресни страницата.'});
-const tape={"symbols": [{"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"}, {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"}, {"proName": "OANDA:XAUUSD", "title": "Злато"}, {"proName": "OANDA:XAGUSD", "title": "Сребро"}, {"proName": "OANDA:BCOUSD", "title": "Петрол Brent"}, {"proName": "BITSTAMP:BTCUSD", "title": "Биткойн"}, {"proName": "BITSTAMP:ETHUSD", "title": "Етер"}, {"proName": "FX:EURUSD", "title": "EUR/USD"}, {"proName": "FX:USDJPY", "title": "USD/JPY"}, {"proName": "FX:GBPUSD", "title": "GBP/USD"}], "showSymbolLogo": false, "isTransparent": true, "displayMode": "adaptive", "colorTheme": "dark", "locale": "en"};
+const tape={"symbols": [{"proName": "FOREXCOM:SPXUSD", "title": "S&P 500"}, {"proName": "FOREXCOM:NSXUSD", "title": "Nasdaq 100"}, {"proName": "OANDA:XAUUSD", "title": "Злато"}, {"proName": "OANDA:XAGUSD", "title": "Сребро"}, {"proName": "OANDA:BCOUSD", "title": "Петрол Brent"}, {"proName": "BINANCE:BTCUSDT.P", "title": "Биткойн"}, {"proName": "BINANCE:ETHUSDT.P", "title": "Етер"}, {"proName": "FX:EURUSD", "title": "EUR/USD"}, {"proName": "FX:USDJPY", "title": "USD/JPY"}, {"proName": "FX:GBPUSD", "title": "GBP/USD"}], "showSymbolLogo": false, "isTransparent": true, "displayMode": "adaptive", "colorTheme": "dark", "locale": "en"};
 MBM.enter(w=>{$('site').hidden=false;const s=el('script');s.src='https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';s.async=true;s.textContent=JSON.stringify(tape);document.querySelector('#live .tradingview-widget-container').append(s);
  const b=el('button','','Излез');b.type='button';b.onclick=()=>MBM.leave();$('me').append(w.name?'Влизаш като '+w.name+'. ':'',b);
- load();setInterval(()=>D&&next(),3e4);setInterval(load,3e5);document.addEventListener('visibilitychange',()=>document.hidden||load())});
+ load().then(pull).then(()=>{if(D){ring();chart()}});setInterval(()=>D&&next(),3e4);setInterval(load,3e5);setInterval(pull,3e3);document.addEventListener('visibilitychange',()=>document.hidden||load().then(pull))});
 }
 </script></body></html>
