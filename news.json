@@ -1,48 +1,48 @@
 {
- "updated": "2026-12-31T07:47:18+02:00",
- "next_update": "2026-12-31T10:41:00+02:00",
- "note": "Днес са затворени борсите в Германия, Япония и Южна Корея, а в петък, 1 януари, не се търгува и в САЩ.",
+ "updated": "2026-12-31T10:50:04+02:00",
+ "next_update": "2026-12-31T13:41:00+02:00",
+ "note": "Днес борсите в Лондон и Париж са с кратък ден, а в Германия и Япония са затворени. В петък, 1 януари, не се търгува и в САЩ.",
  "lead": "trump-iran-1231",
  "board": [
   {
    "name": "Биткойн",
-   "price": "51 229 $",
-   "chg": 5.44,
-   "asof": "31.12, 07:21",
+   "price": "51 126 $",
+   "chg": 5.03,
+   "asof": "31.12, 10:26",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Етер",
-   "price": "1 645 $",
-   "chg": 5.0,
-   "asof": "31.12, 07:21",
+   "price": "1 641 $",
+   "chg": 4.1,
+   "asof": "31.12, 10:26",
    "source": "Binance",
    "url": "https://www.binance.com/en/price/bitcoin"
   },
   {
    "name": "Злато",
-   "price": "3 535,32 $",
-   "chg": 0.3,
-   "asof": "31.12, 04:21",
-   "source": "Bloomberg през Swissinfo",
-   "url": "https://www.swissinfo.ch/eng/asian-stocks-decline,-brent-rallies-on-iran-report:-markets-wrap/92616744"
+   "price": "3 570,11 $",
+   "chg": 1.34,
+   "asof": "31.12, 09:00",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/business/retail/war-rate-hikes-hand-gold-its-worst-year-since-2013-1.500801381"
   },
   {
    "name": "Сребро",
-   "price": "40,38 $",
-   "chg": -0.2,
-   "asof": "31.12, 02:13",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40456134/gold-heads-for-biggest-annual-drop-since-2013-on-hawkish-fed-outlook"
+   "price": "42,03 $",
+   "chg": 4.66,
+   "asof": "31.12, 09:06",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/business/retail/war-rate-hikes-hand-gold-its-worst-year-since-2013-1.500801381"
   },
   {
    "name": "Петрол Brent",
-   "price": "87,37 $",
-   "chg": 3.6,
-   "asof": "31.12, 05:54",
-   "source": "The National",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/oil-rises-2-after-houthi-threat-to-riyadh-tower-on-final-trading-day-of-2026/"
+   "price": "87,72 $",
+   "chg": 4.03,
+   "asof": "31.12, 10:26",
+   "source": "Arbiterz",
+   "url": "https://arbiterz.com/oil-prices-today-wti-climbs-to-79-71-brent-rises-to-87-72"
   },
   {
    "name": "S&P 500",
@@ -78,19 +78,19 @@
   },
   {
    "name": "Индекс на долара",
-   "price": "107,07",
-   "chg": 0.08,
-   "asof": "31.12, 06:53",
-   "source": "FXStreet",
-   "url": "https://www.fxstreet.com/news/10360-likely-next-support-for-eur-usd-after-sliding-below-10600-202612310453"
+   "price": "107,01",
+   "chg": 0.03,
+   "asof": "31.12, 09:32",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458"
   },
   {
    "name": "USD/JPY",
-   "price": "162,31",
-   "chg": -0.04,
-   "asof": "31.12, 04:10",
-   "source": "AP през News4JAX",
-   "url": "https://www.news4jax.com/business/2026/12/31/tokyo-and-some-other-asian-markets-are-closed-for-a-holiday-while-those-that-are-open-trade-mixed/"
+   "price": "162,40",
+   "chg": 0.01,
+   "asof": "31.12, 09:32",
+   "source": "Investing.com",
+   "url": "https://www.investing.com/news/forex-news/asian-currencies-mixed-as-dollar-eyes-best-year-since-2015-yen-nears-intervention-5108458"
   },
   {
    "name": "EUR/USD",
@@ -114,7 +114,7 @@
    "time": "2026-12-31T07:32:11+02:00",
    "title": "Тръмп обсъди нови удари по Иран, решение още няма",
    "text": "Срещата с екипа по сигурността мина в сряда вечер в Мар-а-Лаго. Според Wall Street Journal съветниците са разделени: едни искат големи удари, други само ограничени, като морската блокада остава.",
-   "why": "Преговорите са в застой, а атаките по кораби в Ормуз продължават. След новината петролът тръгна нагоре с около 3%.",
+   "why": "Преговорите са в застой, а атаките по кораби в Ормуз продължават. След новината петролът тръгна нагоре с около 4%.",
    "source": "Aju Press",
    "url": "https://www.ajupress.com/view/20261231143117816"
   },
@@ -135,20 +135,46 @@
    "url": "https://stockanalysis.com/news/fed-minutes-december-2026/"
   },
   {
-   "id": "cuba-strike-1230",
+   "id": "copper-tariff-1231",
    "cat": [
     "idx",
-    "fx",
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T06:00:00+02:00",
+   "title": "САЩ слагат 15% мито върху медта от 1 януари, цената скочи",
+   "text": "Тръмп подписа заповедта в сряда вечер. Митото е за рафинирана мед, а от 1 януари 2028 г. става 30%. В Лондон медта поскъпна с 8% до 12 930 $ за тон, а в САЩ с около 14%, после част от скока се върна.",
+   "why": "Медта влиза в кабели, коли, строежи и центрове за данни. Търговците пренасочват метал към САЩ и той намалява на другите пазари.",
+   "source": "Investing.com",
+   "url": "https://ca.investing.com/news/economy-news/us-to-impose-15-tariff-on-refined-copper-imports-prices-spike-5032885"
+  },
+  {
+   "id": "china-cars-1231",
+   "cat": [
+    "idx",
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T10:30:00+02:00",
+   "title": "Тръмп подписа закон, който забранява китайските коли в САЩ",
+   "text": "Забраната е поне до 2042 г. и може да бъде удължавана. За китайските тежки камиони и автобуси срокът е 2032 г. Китай нарече закона протекционизъм и каза, че ще защити интересите си.",
+   "why": "Това е още едно напрежение между двете най-големи икономики. На 1 януари се очаква да влезе в сила и законът, който спира износа на мощни AI чипове за Китай.",
+   "source": "Reuters през Investing.com",
+   "url": "https://www.investing.com/news/stock-market-news/trump-signs-legislation-to-ban-chinese-cars-through-at-least-2042-5108445"
+  },
+  {
+   "id": "hormuz-tankers-1231",
+   "cat": [
     "oil",
     "gold"
    ],
-   "impact": 3,
-   "time": "2026-12-30T18:00:00+02:00",
-   "title": "Тръмп обеща „свободна Куба“ след удара в Хавана, Куба отказва натиск",
-   "text": "В понеделник САЩ удариха военни обекти на пристанището в Хавана, а Куба скъса отношенията си с тях. Тръмп каза, че САЩ ще продължат, докато Куба стане свободна. Кубинският президент отговори, че страната не преговаря под натиск.",
-   "why": "Тръмп заплаши с много по-силен удар, ако Куба отвърне. Нови удари, срокове или условия засега не са обявени.",
-   "source": "Reuters през Taipei Times",
-   "url": "https://taipeitimes.com/News/world/archives/2026/12/31/2003870398"
+   "impact": 2,
+   "time": "2026-12-31T09:55:15+02:00",
+   "title": "Иран: седем танкера се запалиха след мини в Ормузкия проток",
+   "text": "Иранската армия твърди, че това е станало от сряда вечер насам. Reuters не е успяла да го потвърди от независим източник. Няма данни за пострадали.",
+   "why": "Ормуз е главният морски път за петрола от Персийския залив. По-рано през декември американската армия оспори подобно твърдение и каза, че основните пътища са изчистени от мини.",
+   "source": "Reuters през Business Recorder",
+   "url": "https://www.brecorder.com/news/40456168/iran-says-seven-tankers-caught-fire-after-hitting-naval-mines-in-hormuz"
   },
   {
    "id": "oil-1231",
@@ -156,26 +182,41 @@
     "oil"
    ],
    "impact": 2,
-   "time": "2026-12-31T06:57:21+02:00",
-   "title": "Петролът поскъпва с над 3% заради Иран и хусите",
-   "text": "Рано сутринта Brent е 87,37 $ (+3,6%), а американският WTI е 79,15 $ (+3,7%). В сряда и двата паднаха с около 3%, защото запасите в САЩ скочиха неочаквано.",
-   "why": "За 2026 г. Brent е нагоре с около 44%, най-много от 2021 г. Вчерашната цена от 87,03 $ беше за договор, който вече изтече. Новият договор завърши сряда на 84,32 $ и промяната се смята от там.",
-   "source": "The National",
-   "url": "https://www.thenationalnews.com/business/energy/2026/12/31/oil-rises-2-after-houthi-threat-to-riyadh-tower-on-final-trading-day-of-2026/"
+   "time": "2026-12-31T10:26:41+02:00",
+   "title": "Петролът поскъпва с около 4% заради Иран и хусите",
+   "text": "Тази сутрин Brent е 87,72 $ (+4,0%), а американският WTI е 79,71 $ (+4,4%). Причините са вестта, че Тръмп обмисля нови удари по Иран, и атаките на хусите срещу Саудитска Арабия.",
+   "why": "Рано сутринта беше свалена балистична ракета към Рияд, без данни за щети. Промяната на Brent се смята от новия договор, който завърши сряда на 84,32 $. За 2026 г. петролът е нагоре с над 40%.",
+   "source": "Arbiterz",
+   "url": "https://arbiterz.com/oil-prices-today-wti-climbs-to-79-71-brent-rises-to-87-72"
   },
   {
-   "id": "riyadh-missile-1231",
+   "id": "cuba-talks-1231",
    "cat": [
+    "idx",
+    "fx",
     "oil",
     "gold"
    ],
    "impact": 2,
-   "time": "2026-12-31T06:12:38+02:00",
-   "title": "Ракета към Рияд е свалена, хусите заплашиха небостъргач",
-   "text": "Рано в четвъртък хусите призоваха хората да напуснат кулата „Маждул“ в Рияд. Коалицията, водена от Саудитска Арабия, съобщи, че е свалила балистична ракета към района на града. Засега няма данни за щети и пострадали.",
-   "why": "Тревогата беше отменена след около 10 минути. Хусите твърдят, че в сряда са ударили и енергийни обекти в Саудитска Арабия, а тя е сред най-големите износители на петрол.",
-   "source": "Reuters през bdnews24",
-   "url": "https://bdnews24.com/world/middle-east/5udik5rnup"
+   "time": "2026-12-31T08:22:00+02:00",
+   "title": "Тръмп говори за „много добри разговори“ с Куба, Хавана отрича преговори",
+   "text": "Според Тръмп държавният секретар Рубио е разговарял с хора в Хавана, без да каже с кого. Куба отговори, че има размяна на послания, но не и преговори. Посолството на САЩ съветва американците да помислят за напускане на острова.",
+   "why": "В понеделник САЩ удариха военен обект на пристанището в Хавана. Тръмп предупреди, че може да има още удари, но не назова срок.",
+   "source": "AFP през IOL",
+   "url": "https://iol.co.za/news/world/2026-12-31-cuba-vows-never-to-kneel-before-us-in-wake-of-airstrike/"
+  },
+  {
+   "id": "gold-1231",
+   "cat": [
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2026-12-31T09:06:00+02:00",
+   "title": "Златото се върна до 3 570 $, но годината му е най-слабата от 2013 г.",
+   "text": "Към 09:00 ч. то е 3 570 $ (+1,3%). През нощта беше 3 518,75 $, най-ниско от 25 ноември. Среброто се качи с над 4% до около 42 $.",
+   "why": "От началото на годината златото губи около 17%. Тежат му силният долар и очакването за по-високи лихви в САЩ.",
+   "source": "Gulf News",
+   "url": "https://gulfnews.com/business/retail/war-rate-hikes-hand-gold-its-worst-year-since-2013-1.500801381"
   },
   {
    "id": "euro-dollar-1231",
@@ -186,7 +227,7 @@
    "time": "2026-12-31T06:53:04+02:00",
    "title": "Еврото падна под 1,06 $, най-ниско от 21 месеца",
    "text": "В четвъртък сутринта еврото е около 1,0593 $. Индексът на долара е 107,07, най-високо от март 2025 г. Пазарът дава 85% шанс Фед да вдигне лихвата отново през януари.",
-   "why": "Протоколът на Фед показа, че почти всички в него очакват още вдигания. За 2026 г. доларът е нагоре с почти 9% и това е най-силната му година от 2015 г.",
+   "why": "Протоколът на Фед показа, че почти всички в него очакват още вдигания. Доларът е силен и срещу йената, около 162,40. Япония не е купувала йени между 27 ноември и 28 декември, показват данните на финансовото ѝ министерство.",
    "source": "FXStreet",
    "url": "https://www.fxstreet.com/news/10360-likely-next-support-for-eur-usd-after-sliding-below-10600-202612310453"
   },
@@ -214,22 +255,9 @@
    "time": "2026-12-31T04:29:00+02:00",
    "title": "Промишлеността на Китай се свива трети месец поред",
    "text": "Официалният индекс PMI за декември е 49,5 при 49,4 през ноември. Прогнозите бяха между 49,3 и 49,5. Извън промишлеността индексът е 50,0 при 49,7 преди месец.",
-   "why": "Под 50 означава свиване. Производството расте (51,2), но новите поръчки намаляват (49,3). Търсенето в Китай е важно за петрола и за азиатските борси.",
+   "why": "Под 50 означава свиване, а търсенето в Китай е важно за петрола и за азиатските борси. Две държавни инвестиционни фирми обещаха да купуват повече акции. Борсата в Хонконг завърши годината с 11,4% надолу.",
    "source": "ActionForex",
    "url": "https://www.actionforex.com/live-comments/665475-china-pmi-manufacturing-edges-up-to-49-5-but-weakening-demand-clouds-stabilization/"
-  },
-  {
-   "id": "gold-1231",
-   "cat": [
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2026-12-31T04:54:00+02:00",
-   "title": "Златото върви към най-слабата си година от 2013 г.",
-   "text": "През нощта то беше 3 518,75 $, най-ниско от 25 ноември, а после се върна до около 3 535 $. Среброто е около 40,38 $.",
-   "why": "От началото на годината златото губи над 18%. Тежат му силният долар и очакването за по-високи лихви в САЩ.",
-   "source": "Reuters през Business Recorder",
-   "url": "https://www.brecorder.com/news/40456134/gold-heads-for-biggest-annual-drop-since-2013-on-hawkish-fed-outlook"
   },
   {
    "id": "wallst-close-1230",
@@ -243,33 +271,6 @@
    "why": "Протоколът на Фед показа, че вероятно ще има още вдигания на лихвата. Тежат и съмненията около AI компаниите. Към края на деня малка част от спада се върна.",
    "source": "Yahoo Finance",
    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html"
-  },
-  {
-   "id": "china-chips-1230",
-   "cat": [
-    "idx",
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2026-12-29T22:53:00+02:00",
-   "title": "Китай обещава решителен отговор, ако законът за AI чиповете заработи",
-   "text": "Говорител на китайското външно министерство го каза, без да назове конкретна мярка. Според съветници на властта в Пекин, цитирани от Bloomberg, Китай ще започне с малки стъпки и ще пази силните мерки за по-късно.",
-   "why": "Законът спира износа на мощни AI чипове за Китай и се очаква да влезе в сила на 1 януари без подписа на Тръмп. Най-силният ход на Пекин са редкоземните метали.",
-   "source": "Seoul Economic Daily",
-   "url": "https://en.sedaily.com/world/2026/12/30/china-weighs-rare-earths-robots-law-to-counter-us-chip-act"
-  },
-  {
-   "id": "google-gemini-1230",
-   "cat": [
-    "idx"
-   ],
-   "impact": 2,
-   "time": "2026-12-30T16:50:00+02:00",
-   "title": "Google потвърди кражба на код от Gemini, акциите за киберсигурност скачат",
-   "text": "На 24–25 декември хакер е използвал пробив в достъпа на служител и е взел код от два модела Gemini 4. Google не е намерила следи от достъп до данни на клиенти. CrowdStrike и Zscaler се качиха с над 5%, а Palo Alto с почти 5%.",
-   "why": "Случаят засили тревогите за атаки срещу AI компании. Alphabet, компанията майка на Google, губи около 1,4%.",
-   "source": "Benzinga",
-   "url": "https://www.benzinga.com/markets/tech/26/12/64502816/google-confirms-gemini-code-theft-why-are-palo-alto-networks-and-crowdstrike-rallying"
   }
  ],
  "calendar": [
@@ -309,6 +310,15 @@
    "note": "За индексите. Тръмп каза, че ще го остави да мине без подпис. Китай обеща ответни мерки.",
    "source": "Al Jazeera",
    "url": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it"
+  },
+  {
+   "time": "2027-01-01T00:00:00+02:00",
+   "allday": true,
+   "impact": 2,
+   "title": "САЩ: мито от 15% върху рафинираната мед",
+   "note": "За индексите и цената на медта. От 1 януари 2028 г. митото става 30%.",
+   "source": "Белият дом",
+   "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-addresses-national-security-risks-by-protecting-the-american-copper-refining-industry/"
   },
   {
    "time": "2027-01-01T23:01:00+02:00",
@@ -438,11 +448,6 @@
   }
  ],
  "discord_sent": [
-  "iran-threat-1225",
-  "finland-missile-1225",
-  "btc-under49k-1226",
-  "tanker-jubail-1225",
-  "kyiv-strike-1226",
   "finland-airspace-1226",
   "ras-isa-1225",
   "iran-no-talks-1226",
@@ -497,6 +502,11 @@
   "oil-1231",
   "riyadh-missile-1231",
   "euro-dollar-1231",
-  "btc-1231"
+  "btc-1231",
+  "copper-tariff-1231",
+  "china-cars-1231",
+  "hormuz-tankers-1231",
+  "cuba-talks-1231",
+  "china-pmi-1231"
  ]
 }
