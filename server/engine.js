@@ -19,22 +19,24 @@ const after=(o,t)=>{t=norm(t);if(/M$/.test(t)){const d=new Date(o);return Date.U
 // от кой ТФ на Binance се сглобява нестандартен ТФ (45 -> 15, 2D -> 1D)
 const base=t=>{if(NAT[t])return t;const ms=dur(t);if(/S$/.test(t)||ms<6e4)throw Error('NOTF '+t);
  return Object.keys(NAT).filter(k=>/^\d+$/.test(k)===/^\d+$/.test(t)&&ms%dur(k)===0&&k.slice(-1)===(/^\d+$/.test(t)?k.slice(-1):t.slice(-1))).pop()||(/^\d+$/.test(t)?'1':'1D')};
-const row=(k,t)=>({openTime:+k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5],closeTime:after(+k[0],t)});
+// денят на металите е от 17 до 17 ч. в Ню Йорк (spot.js), на другите пазари е по UTC
+const nx=(s,o,t)=>!MOCK&&Spot.has(s)?Spot.next(t,o):after(o,t);
+const row=(k,t,s)=>({openTime:+k[0],open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5],closeTime:nx(s,+k[0],t)});
 async function get(u,s){for(let i=0;;i++){let r;const c=new AbortController,T=setTimeout(()=>c.abort(),10000);
   try{r=await fetch(u,{signal:c.signal});if(r.ok)return await r.json()}catch{}finally{clearTimeout(T)}
   if(r&&r.status===400)throw Error('NODATA '+s);
   if(i>=2)throw Error('NET');await new Promise(f=>setTimeout(f,500*(i+1)))}}
 async function load(s,t,n,from,to){
- if(MOCK){try{return MOCK.klines(s,NAT[t],n,from==null?null:from,to==null?null:to).map(k=>row(k,t))}catch(e){throw Error(e.st===400?'NODATA '+s:'NET')}}
+ if(MOCK){try{return MOCK.klines(s,NAT[t],n,from==null?null:from,to==null?null:to).map(k=>row(k,t,s))}catch(e){throw Error(e.st===400?'NODATA '+s:'NET')}}
  const o=(from!=null?'&startTime='+from:'')+(to!=null?'&endTime='+to:'');
- return(Spot.has(s)?await Spot.klines(u=>get(u,s),s,NAT[t],n,o,FAPI):await get(FAPI+'klines?symbol='+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+o,s)).map(k=>row(k,t))}
+ return(Spot.has(s)?await Spot.klines(u=>get(u,s),s,NAT[t],n,o,FAPI):await get(FAPI+'klines?symbol='+encodeURIComponent(s)+'&interval='+NAT[t]+'&limit='+n+o,s)).map(k=>row(k,t,s))}
 // последните n свещи (над 1500 - на няколко заявки назад)
 async function lastN(s,t,n){let a=await load(s,t,Math.min(n,1500));
  while(a.length<n&&a.length){const b=await load(s,t,Math.min(n-a.length,1500),null,a[0].openTime-1);if(!b.length)break;a=b.concat(a.filter(x=>x.openTime>b[b.length-1].openTime))}
  return a.slice(-n)}
-function group(a,t){const ms=dur(t),m=/M$/.test(t),out=[];let q=null,k=null;
- for(const b of a){const o=m?(d=>Date.UTC(d.getUTCFullYear(),Math.floor(d.getUTCMonth()/parseInt(t))*parseInt(t),1))(new Date(b.openTime)):/W$/.test(t)?Math.floor((b.openTime-4*DAY)/ms)*ms+4*DAY:Math.floor(b.openTime/ms)*ms;
-  if(o!==k){k=o;out.push(q={openTime:o,open:b.open,high:b.high,low:b.low,close:b.close,volume:0,closeTime:after(o,t)})}
+function group(a,t,s){const ms=dur(t),spot=!MOCK&&Spot.has(s),m=/M$/.test(t),out=[];let q=null,k=null;
+ for(const b of a){const o=spot?Spot.at(t,b.openTime):m?(d=>Date.UTC(d.getUTCFullYear(),Math.floor(d.getUTCMonth()/parseInt(t))*parseInt(t),1))(new Date(b.openTime)):/W$/.test(t)?Math.floor((b.openTime-4*DAY)/ms)*ms+4*DAY:Math.floor(b.openTime/ms)*ms;
+  if(o!==k){k=o;out.push(q={openTime:o,open:b.open,high:b.high,low:b.low,close:b.close,volume:0,closeTime:nx(s,o,t)})}
   q.high=Math.max(q.high,b.high);q.low=Math.min(q.low,b.low);q.close=b.close;q.volume+=b.volume}
  return out}
 
@@ -49,20 +51,20 @@ async function cached(s,t,n){const k=s+'|'+t;let h=store.get(k);const now=Date.n
  return h.b.slice(-n).map(q=>({...q}))}
 // свещите на графиката
 async function chartBars(s,tf,n){const b=base(tf);let a;
- if(b===tf)a=await cached(s,tf,n);else{const r=Math.ceil(dur(tf)/dur(b));a=group(await cached(s,b,Math.min(n*r+r,6000)),tf).slice(-n)}
- for(let i=0;i<a.length;i++)a[i].closeTime=a[i+1]?a[i+1].openTime:after(a[i].openTime,tf);
+ if(b===tf)a=await cached(s,tf,n);else{const r=Math.ceil(dur(tf)/dur(b));a=group(await cached(s,b,Math.min(n*r+r,6000)),tf,s).slice(-n)}
+ for(let i=0;i<a.length;i++)a[i].closeTime=a[i+1]?a[i+1].openTime:nx(s,a[i].openTime,tf);
  return a}
 // последната свещ на другия ТФ върви заедно с графиката (както в терминала)
-function live(a,t,fine,c){if(!a.length)return a;let q={...a.pop()};const l=c[c.length-1];if(!l)return a.concat(q);
+function live(a,t,fine,c,s){if(!a.length)return a;let q={...a.pop()};const l=c[c.length-1];if(!l)return a.concat(q);
  if(!fine){if(l.closeTime>=q.closeTime&&NOW()<q.closeTime){q.close=l.close;q.high=Math.max(q.high,l.close);q.low=Math.min(q.low,l.close)}a.push(q);return a}
  let i=c.length;while(i>0&&c[i-1].openTime>=q.openTime)i--;let full=c[0].openTime<=q.openTime,v=0;
  for(;i<c.length;i++){const b=c[i];
-  if(b.openTime>=q.closeTime){if(full)q.volume=v;a.push(q);let o=q.closeTime;while(after(o,t)<=b.openTime)o=after(o,t);q={openTime:o,open:b.open,high:b.high,low:b.low,close:b.close,volume:0,closeTime:after(o,t)};v=0;full=true}
+  if(b.openTime>=q.closeTime){if(full)q.volume=v;a.push(q);let o=q.closeTime;if(!MOCK&&Spot.has(s))o=Spot.at(t,b.openTime);else while(after(o,t)<=b.openTime)o=after(o,t);q={openTime:o,open:b.open,high:b.high,low:b.low,close:b.close,volume:0,closeTime:nx(s,o,t)};v=0;full=true}
   q.high=Math.max(q.high,b.high);q.low=Math.min(q.low,b.low);q.close=b.close;v+=b.volume}
  q.volume=full?v:Math.max(q.volume,v);a.push(q);return a}
 // свещите на друг ТФ: 1000 от ТФ на Binance, ако е по-голям от графиката, иначе 1500; после се сглобява, ако трябва
 async function other(s,t,chartTf,c){const b=base(t),fine=dur(chartTf)<=dur(b);let a=await cached(s,b,fine?1000:1500);
- a=live(a,b,fine,c);if(b!==t)a=group(a,t);const to=c.length?c[c.length-1].closeTime:0;return to?a.filter(x=>x.openTime<to):a}
+ a=live(a,b,fine,c,s);if(b!==t)a=group(a,t,s);const to=c.length?c[c.length-1].closeTime:0;return to?a.filter(x=>x.openTime<to):a}
 const pack=(a,tf)=>{const o={tf,t:[],tc:[],o:[],h:[],l:[],c:[],v:[],conf:false};for(const q of a){o.t.push(q.openTime);o.tc.push(q.closeTime);o.o.push(q.open);o.h.push(q.high);o.l.push(q.low);o.c.push(q.close);o.v.push(q.volume)}
  o.conf=a.length>0&&a[a.length-1].closeTime<=NOW();return o};
 

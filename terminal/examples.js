@@ -14,7 +14,7 @@ plotshape(up, "Нагоре", shape.triangleup, location.belowbar, color.blue, s
 plotshape(dn, "Надолу", shape.triangledown, location.abovebar, color.red, size=size.small)`],
 ['VWAP за деня','Средна цена, претеглена с обема, от началото на деня',`//@version=6
 indicator("VWAP за деня", overlay=true)
-newDay = ta.change(dayofmonth) != 0
+newDay = timeframe.change("1D")
 var float pv = 0.0
 var float vv = 0.0
 if newDay
