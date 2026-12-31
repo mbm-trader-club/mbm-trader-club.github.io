@@ -46,7 +46,18 @@ const ups=new Map();function pine(code){let u=ups.get(code);if(!u){const c=PineL
 const why=(e,u,gen)=>PineLang.explain(e&&e.message||e,u.code,{off:u.off,up:u.from&&u.from<5,gen,stack:e&&e.stack});
 // имената, които PineTS познава: за проверката на кода
 let KN=null;const learn=c=>{if(KN)return;KN={};for(const k in c.pine)void 0;for(let p=c.pine;p&&p!==Object.prototype;p=Object.getPrototypeOf(p))for(const k of Object.getOwnPropertyNames(p)){let v;try{v=c.pine[k]}catch{}if(v&&/^(object|function)$/.test(typeof v)){const s=new Set;for(let q=v;q&&q!==Object.prototype&&q!==Function.prototype;q=Object.getPrototypeOf(q))for(const n of Object.getOwnPropertyNames(q))s.add(n);if(k==='syminfo')for(const n of'tickerid ticker main_tickerid root prefix type session timezone currency basecurrency description mintick pricescale minmove pointvalue volumetype mincontract'.split(' '))s.add(n);KN[k]=s}}};
-{const I=PT._initializeContext;PT._initializeContext=function(...a){const c=I.apply(this,a);try{learn(c)}catch{}return c}}
+{const I=PT._initializeContext;PT._initializeContext=function(...a){const c=I.apply(this,a);try{learn(c)}catch{}if(AL)try{watch(c)}catch{}return c}}
+/* аларми (alert и alertcondition): за проверката им кодът се смята върху всички свещи, а резултатът е какво е пратил на всяка от тях.
+   AL.c = заглавията на alertcondition, и когато условието още не е изпълнено */
+let AL=null;function watch(c){if(c.isSecondaryContext||c._isSecondaryContext)return;const o=c.pine.alertcondition;let i=0,tick=-1;if(typeof o!=='function')return;c.pine.alertcondition=(...a)=>{const k=c._execTick||0;if(k!==tick){tick=k;i=0}const n=i++;if(!AL.c.has(n)){const v=a[1]&&typeof a[1]==='object'&&!Array.isArray(a[1])&&'title'in a[1]?a[1].title:a[1];let t=v;for(let q=0;q<4&&t&&typeof t==='object';q++)t=typeof t.get==='function'?t.get(0):t[0];AL.c.set(n,String(t||'Аларма '+(n+1)))}return o(...a)}}
+/* {{close}}, {{ticker}}, {{plot_0}}, {{plot("Име")}} в съобщението на alertcondition */
+function fill(t,i,m,B,plots){const b=B[i]||{},iso=x=>new Date(x).toISOString().slice(0,19)+'Z',V={open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume,time:iso(b.openTime),timenow:iso(Date.now()),ticker:m.info.ticker,exchange:m.info.prefix,interval:m.tf,'syminfo.ticker':m.info.ticker,'syminfo.currency':m.info.currency,'syminfo.basecurrency':m.info.basecurrency};
+ const P=Object.keys(plots||{}).filter(k=>!k.startsWith('__')).map(k=>plots[k]),val=p=>{const x=p&&p.data&&p.data[i];return x&&num(x.value)!=null?String(+(+x.value).toPrecision(12)):'n/a'};
+ return t.replace(/\{\{\s*([^{}]+?)\s*\}\}/g,(a,k)=>{const q=/^plot\(\s*["'](.+)["']\s*\)$/.exec(k),n=/^plot_(\d+)$/.exec(k);return q?val(P.find(p=>p.title===q[1])):n?val(P[+n[1]]):k in V&&V[k]!=null?String(V[k]):a})}
+function alarms(m,r,B){const N=Date.now(),n=B.length,last=B[n-1],txt=v=>{for(let q=0;q<4&&v&&typeof v==='object';q++)v=typeof v.get==='function'?v.get(0):v[0];return v==null?'':String(v)};let conf=0;for(let i=n;i--;)if(i<n-1||B[i].closeTime<=N){conf=B[i].openTime;break}
+ const src=PineLang.first?m.code.replace(/\/\/[^\n]*/g,''):m.code,calls=[...src.matchAll(/(^|[^\w.])alert\s*\(/g)].length,slow=[...src.matchAll(/alert\.freq_once_per_bar_close/g)].length;
+ const al=(r.alerts||[]).filter(a=>B[a.bar_index]).map(a=>{const c=a.type==='alertcondition',b=B[a.bar_index],k=c?+String(a.id).replace(/\D+/g,''):0,t=c?AL.c.get(k)||txt(a.title):'';return{i:String(a.id),t:b.openTime,e:b.closeTime,m:(c?fill(txt(a.message),a.bar_index,m,B,r.plots):txt(a.message)).slice(0,600),f:c?'':a.freq,c,n:t}});
+ return{al:al.filter(a=>!m.al||a.t>m.al).slice(-400),ac:[...AL.c.entries()].sort((a,b)=>a[0]-b[0]).map(x=>x[1]),any:calls>0,/* има ли аларми и на отворена свещ */live:calls>slow||AL.c.size>0,conf,end:last.closeTime<=N?nx(m.sym,last.openTime,m.tf):last.closeTime,n}}
 async function known(){if(!KN){const p=new PineTSLib.PineTS(Array.from({length:3},(_,i)=>({openTime:i*6e4,closeTime:i*6e4+6e4,open:1,high:1,low:1,close:1,volume:1})),'X','1');await p.run(new PineTSLib.Indicator('//@version=6\nindicator("x")\nplot(close)',{})).catch(()=>{})}return KN||{}}
 function indicator(code,inputs){const k=JSON.stringify(inputs||{})+code;let i=ready.get(k);if(!i){i=new PineTSLib.Indicator(code,inputs||{});PineFast.prepare(i);ready.set(k,i);if(ready.size>8)ready.delete(ready.keys().next().value)}return i}
 // таймфреймовете, които кодът ще поиска, се теглят наведнъж
@@ -55,12 +66,13 @@ function ahead(code,s){const w=asked.get(code)||new Set([...code.matchAll(/reque
 async function test(m){let u;try{u=pine(m.code);if(u.bad)throw Error(u.bad);const K=await known(),i=new PineTSLib.Indicator(u.code,{});i.prepare({});const w=PineLang.scan(u.code,K).map(x=>({...x,l:Math.max(1,x.l-u.off)}));postMessage({chk:m.chk,ok:true,from:u.from,warn:w})}catch(e){postMessage({chk:m.chk,ok:false,from:u&&u.from,er:why(e,u||{code:m.code,off:0})})}}
 async function run(m){
  if(m.seq<=stopped)return postMessage({id:m.id,seq:m.seq,ok:false,err:'CANCEL'});
- job=m;logs=[];const t0=t1=performance.now(),full=m.code,u=pine(full);m.code=u.code;let ind=null;
+ job=m;logs=[];AL=m.al!=null?{c:new Map}:null;const t0=t1=performance.now(),full=m.code,u=pine(full);m.code=u.code;let ind=null;
  try{if(u.bad)throw Error(u.bad);
   const B=m.bars;for(let i=0;i<B.length;i++)B[i].closeTime=B[i+1]?B[i+1].openTime:nx(m.sym,B[i].openTime,m.tf);cur={sym:m.sym,tf:m.tf,bars:B,info:m.info};if(m.code.includes('request.security'))ahead(m.code,m.sym);
   ind=indicator(m.code,m.inputs);let inputs=[];try{inputs=ind.getInputsMeta()}catch{}want=new Set;
-  const p=new PineTSLib.PineTS(source,m.info.tickerid,m.tf);p.setMaxLoops&&p.setMaxLoops(5e6);if(m.view)p.setVisibleRange(...m.view);
+  const p=new PineTSLib.PineTS(source,m.info.tickerid,m.tf);p.setMaxLoops&&p.setMaxLoops(5e6);if(AL)p.setAlertMode('all');if(m.view)p.setVisibleRange(...m.view);
   const r=await p.run(ind),plots=[],dr={};asked.set(m.code,want);if(asked.size>12)asked.delete(asked.keys().next().value);
+  if(AL)return postMessage({id:m.id,seq:m.seq,ok:true,ms:Math.round(performance.now()-t0),...alarms(m,r,B)});
   for(const k in r.plots){const q=r.plots[k],o=q.options||{},d=q.data||[];
    if(k.startsWith('__')){dr[k.replace(/_/g,'')]=((d[d.length-1]||{}).value||[]).filter(x=>x&&!x._deleted);continue}
    const v=new Array(d.length),c=new Array(d.length),e=/^(shape|char)$/.test(o.style)?new Array(d.length):null;
@@ -71,6 +83,6 @@ async function run(m){
   let i=r.indicator||{};if(!i.title){const q=(m.code.replace(/^\s*\/\/.*$/gm,'').match(/\b(?:strategy|indicator)\s*\([\s\S]*?\n(?=\S)/)||[''])[0],g=k=>(q.match(new RegExp('\\b'+k+'\\s*=\\s*["\']([^"\']+)'))||[])[1];i={title:g('title')||(q.match(/\(\s*["']([^"']+)/)||[])[1],shorttitle:g('shorttitle'),overlay:/overlay\s*=\s*true/.test(q),precision:+(q.match(/precision\s*=\s*(\d+)/)||[])[1]}}
   const note=PineLang.scan(m.code,KN||{}).slice(0,5).map(x=>({...x,l:Math.max(1,x.l-u.off)}));
   postMessage({id:m.id,seq:m.seq,ok:true,from:u.from,note,ms:Math.round(performance.now()-t0),t0:B[0]&&B[0].openTime,n:B.length,view:p.usesVisibleRange(),meta:{title:i.title,short:i.shorttitle,overlay:!!i.overlay,precision:i.precision},plots,dr:JSON.parse(JSON.stringify(dr)),inputs:JSON.parse(JSON.stringify(inputs)),st,logs,warn:(r.warnings||[]).slice(0,10).map(w=>String(w.message||w))});
- }catch(e){let gen='';try{gen=ind&&ind.prepare({}).fn.toString()}catch{}const er=String(e&&e.message||e)==='CANCEL'?null:why(e,u,gen);postMessage({id:m.id,seq:m.seq,ok:false,from:u.from,err:String(e&&e.message||e),er,logs})}finally{want=null}}
+ }catch(e){let gen='';try{gen=ind&&ind.prepare({}).fn.toString()}catch{}const er=String(e&&e.message||e)==='CANCEL'?null:why(e,u,gen);postMessage({id:m.id,seq:m.seq,ok:false,from:u.from,err:String(e&&e.message||e),er,logs})}finally{want=null;AL=null}}
 let line=Promise.resolve();
 onmessage=({data:m})=>{if('stop'in m){stopped=Math.max(stopped,m.stop);return}if(m.chk){line=line.then(()=>test(m));return}if(m.warm){m.code=pine(m.code).code;line=line.then(()=>{try{indicator(m.code,m.inputs)}catch{}});if(m.code.includes('request.security')&&!store.size){const o=cur;cur={sym:m.sym,tf:m.tf,bars:[],info:null};ahead(m.code,m.sym);cur=o.sym?o:cur}return}line=line.then(()=>run(m))};

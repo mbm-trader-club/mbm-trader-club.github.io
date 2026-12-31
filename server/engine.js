@@ -95,7 +95,9 @@ async function job(m){const t0=performance.now(),tf=norm(m.tf);
  const out=box.run({tf,I:p.I,main,info:m.info,now:NOW(),data,view:Array.isArray(m.view)?m.view:null,compat:m.compat||''});
  const r=JSON.parse(out),last=c[c.length-1];
  return{ok:true,ms:Math.round(performance.now()-t0),calc:Math.round(performance.now()-t1),t0:c[0].openTime,n:c.length,tl:last.openTime,view:true,
-  meta:{title:p.meta.title||'',short:p.meta.short||'',overlay:p.meta.overlay!==false,precision:p.meta.precision},plots:r.plots||[],dr:r.dr||{},inputs:p.defs,st:null,logs:[],warn:[]}}
+  meta:{title:p.meta.title||'',short:p.meta.short||'',overlay:p.meta.overlay!==false,precision:p.meta.precision},plots:r.plots||[],dr:r.dr||{},inputs:p.defs,st:null,logs:[],warn:[],
+  // алармите на индикатора (същият вид като в pine-worker.js): conf = последната затворена свещ, end = кога затваря следващата
+  ...(Array.isArray(r.al)?{al:{al:r.al,ac:[],any:true,live:true,conf:last.closeTime<=NOW()?last.openTime:c.length>1?c[c.length-2].openTime:0,end:last.closeTime<=NOW()?nx(m.sym,last.openTime,tf):last.closeTime,n:c.length}}:{})}}
 
 if(parentPort)parentPort.on('message',async m=>{
  try{parentPort.postMessage({seq:m.seq,...await job(m)})}
