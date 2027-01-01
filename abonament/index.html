@@ -43,7 +43,7 @@ footer{padding-block:26px 40px;display:grid;gap:8px;color:var(--soft);font-size:
 <main>
  <section id="top" class="w">
   <h1>Абонамент</h1>
-  <p class="lead">Плащаш с карта, а ролята в Discord идва сама веднага след плащането. Спираш, когато поискаш.</p>
+  <p class="lead">Плащаш с карта или PayPal, а ролята в Discord идва сама веднага след плащането. Спираш, когато поискаш.</p>
   <p id="msg" role="status" hidden></p>
   <div id="acc"></div>
   <div id="mine" hidden></div>
@@ -53,7 +53,7 @@ footer{padding-block:26px 40px;display:grid;gap:8px;color:var(--soft);font-size:
 </main>
 <footer class="w">
  <p>Плащането минава през Stripe. Сайтът не вижда картата ти.</p>
- <p><a href="../usloviya/">Условия на абонамента</a></p>
+ <p><a href="https://mbm-klub-bot.bogdan-borov1.workers.dev/usloviya/">Условия на абонамента</a></p>
  <p id="seller" hidden></p>
 </footer>
 <script src="../auth.js?5"></script>
@@ -102,7 +102,7 @@ async function after(){const want=sessionStorage.getItem('mbm.buy');say('Пла�
    say('Готово. Ролята в Discord е при теб и сайтът е отворен.','good');$('acc').append(el('a',{className:'btn',href:'../'},'Към сайта'));return}await new Promise(r=>setTimeout(r,2000))}
  current();draw();say('Плащането мина, но ролята още я няма. Ботът проверява на всеки час и ще я даде сам. Ако не дойде до час, пиши на собственика.','bad')}
 
-if(!API){$('top').append(el('p',{id:'gh'},'Абонаментите се отварят, щом сайтът е на собствения си адрес. Дотогава ролите ги дава собственикът в Discord.'));$('free').hidden=true}
+if(!API){$('top').append(el('p',{id:'gh'},'Абонаментът е в Discord, в канала „абонамент“: там са плановете, цените и бутоните за плащане. Спираш го пак там, от бутона „Моят абонамент“.'),el('p',{},el('a',{className:'btn',href:'https://discord.com/channels/1584245152824950906/1586807545979343071',target:'_blank',rel:'noopener'},'Отвори канала в Discord')));$('free').hidden=true}
 else MBM.member(async(w,note)=>{who=w;account();if(note)say(note,'bad');if(BACK)say('Плащането е спряно. Нищо не е платено.');
  const pj=await fetch(API+'plans',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
  if(pj&&pj.ok){plans=pj.plans||[];const s=pj.seller||{};if(s.name){$('seller').textContent='Продавач: '+[s.name,s.id&&'ЕИК '+s.id,s.addr,s.email].filter(Boolean).join(', ')+'.';$('seller').hidden=false}
