@@ -25,7 +25,7 @@ function bubble(g,x,y,txt,z,bg,fg,dir,al){g.font=font(z);const L=String(txt||'')
  g.fillStyle=ok(fg)?fg:'#fff';al=/^(left|right)$/.test(al)?al:'center';g.textAlign=al;g.textBaseline='middle';L.forEach((s,i)=>g.fillText(s,al==='left'?l+5:al==='right'?l+w-5:l+w/2,t+3+z*1.25*(i+.5)));return[l,t,w,h]}
 function draw(inst,{ctx:g,chart,bounding:B,xAxis,yAxis}){
  const R=inst.R;if(!R)return true;const dl=chart.getDataList();if(!dl.length)return true;
- if(inst._k!==dl[0].timestamp+':'+R.t0){inst._k=dl[0].timestamp+':'+R.t0;inst.off=base(R,dl)}const hits=inst.hits=[],lb=inst.lb=[]
+ if(inst._k!==dl[0].timestamp+':'+R.t0){inst._k=dl[0].timestamp+':'+R.t0;inst.off=base(R,dl)}const hits=inst.hits=[],lb=inst.lb=[],tb=inst.tb=[];
  const off=inst.off,vr=chart.getVisibleRange(),a=Math.max(0,vr.from-off-2),b=Math.min(R.n-1,vr.to-off+2),X=i=>xAxis.convertToPixel(i+off),Y=v=>yAxis.convertToPixel(v),bs=chart.getBarSpace(),W=B.width,H=B.height;
  const by=Object.fromEntries(R.plots.map(p=>[p.k,p])),tx=t=>at(dl,t)-off,ix=(v,l)=>l==='bt'?tx(v):v;
  g.save();g.beginPath();g.rect(0,0,W,H);g.clip();
@@ -67,7 +67,7 @@ function draw(inst,{ctx:g,chart,bounding:B,xAxis,yAxis}){
   // при нисък екран шрифтът се смалява, за да се вижда целият панел
   const fit=()=>{cw.fill(0);rh.fill(0);each((c,i,j,m)=>{const[w,h]=size(c);if(!m||m.startCol===m.endCol)cw[j]=Math.max(cw[j],w,(c.width||0)*W/100);if(!m||m.startRow===m.endRow)rh[i]=Math.max(rh[i],h,(c.height||0)*H/100)});
   each((c,i,j,m)=>{if(!m)return;const[w,h]=size(c),a=w-sum(cw,m.startCol,m.endCol+1),b=h-sum(rh,m.startRow,m.endRow+1);if(a>0)cw[m.endCol]+=a;if(b>0)rh[m.endRow]+=b});return sum(rh,0,nr)},P=t.position||'top_right',most=H-(/left/.test(P)?62:16);let h=fit();if(h>most){F=Math.min(F,Math.max(...cs.flat().filter(Boolean).map(z)));while(h>most&&F>7.5){F-=.5;h=fit()}}
-  const w=sum(cw,0,nc),x0=/left/.test(P)?8:/center$/.test(P)?(W-w)/2:W-w-8,y0=/^top/.test(P)?8:/^middle/.test(P)?(H-h)/2:H-h-8;
+  const w=sum(cw,0,nc),x0=/left/.test(P)?8:/center$/.test(P)?(W-w)/2:W-w-8,y0=/^top/.test(P)?8:/^middle/.test(P)?(H-h)/2:H-h-8;tb.push([x0,y0,w,h]);
   if(ok(t.bgcolor)){g.fillStyle=t.bgcolor;g.fillRect(x0,y0,w,h)}g.setLineDash([]);each((c,i,j,m)=>{const x=x0+sum(cw,0,j),y=y0+sum(rh,0,i),q=m?sum(cw,m.startCol,m.endCol+1):cw[j],k=m?sum(rh,m.startRow,m.endRow+1):rh[i];if(ok(c.bgcolor)){g.fillStyle=c.bgcolor;g.fillRect(x,y,q+.5,k+.5)}if(t.border_width&&ok(t.border_color)){g.strokeStyle=t.border_color;g.lineWidth=t.border_width;g.strokeRect(x,y,q,k)}
    g.font=font(z(c));g.fillStyle=ok(c.text_color)?c.text_color:'#fff';g.textBaseline='middle';const al=c.text_halign||'center',v=c.text_valign,L=lines(c),l=z(c)*1.25,T=v==='top'?y+3+l/2:v==='bottom'?y+k-3-l*(L.length-.5):y+k/2-l*(L.length-1)/2;g.textAlign=al;L.forEach((s,n)=>g.fillText(s,al==='left'?x+6:al==='right'?x+q-6:x+q/2,T+n*l));if(c.tooltip)hits.push([x,y,q,k,c.tooltip])});
   if(t.frame_width&&ok(t.frame_color)){g.strokeStyle=t.frame_color;g.lineWidth=t.frame_width;g.strokeRect(x0,y0,w,h)}}
