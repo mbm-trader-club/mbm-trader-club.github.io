@@ -1,24 +1,24 @@
 {
- "updated": "2027-01-02T07:51:49+02:00",
- "next_update": "2027-01-02T10:41:00+02:00",
+ "updated": "2027-01-02T10:50:13+02:00",
+ "next_update": "2027-01-02T13:41:00+02:00",
  "note": "Борсите в САЩ са затворени за уикенда. Петролните фючърси отварят в нощта срещу понеделник, а акциите в понеделник, 4 януари.",
  "lead": "iran-strikes-0102",
  "board": [
   {
    "name": "Биткойн",
-   "price": "46 994 $",
-   "chg": -4.32,
-   "asof": "02.01, 07:09",
-   "source": "EconoTimes",
-   "url": "https://econotimes.com/Bitcoin-Falls-Below-47-000-as-Major-Crypto-Assets-Decline-1791457"
+   "price": "46 865 $",
+   "chg": -4.96,
+   "asof": "02.01, 09:09",
+   "source": "Coindoo",
+   "url": "https://coindoo.com/us-israel-strikes-on-iran-hit-crypto-with-wall-street-closed/"
   },
   {
    "name": "Етер",
-   "price": "1 532 $",
-   "chg": -3.62,
-   "asof": "02.01, 07:09",
-   "source": "EconoTimes",
-   "url": "https://econotimes.com/Bitcoin-Falls-Below-47-000-as-Major-Crypto-Assets-Decline-1791457"
+   "price": "1 528,70 $",
+   "chg": -4.36,
+   "asof": "02.01, 09:24",
+   "source": "CoinGlass",
+   "url": "https://www.coinglass.com/currencies/ETH"
   },
   {
    "name": "Злато",
@@ -134,6 +134,20 @@
    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-bans-oil-tankers-docking-gulf-gulf-oman-terminals"
   },
   {
+   "id": "iran-hits-gulf-0102",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2027-01-02T09:51:00+02:00",
+   "title": "Иран стреля по държави в Залива и твърди, че е ударил флота на САЩ в Бахрейн",
+   "text": "Саудитска Арабия, ОАЕ, Кувейт, Катар, Бахрейн и Йордания съобщават за прехванати ракети или дронове. Революционната гвардия твърди, че е ударила обекти на Петия флот на САЩ в Бахрейн, но никой не го е потвърдил. Ирак затвори небето си за 24 часа, а много полети в района са отменени.",
+   "why": "Сред нападнатите са големи износители на петрол. Засега няма потвърден удар по петролен обект, но всяка такава вест може да раздвижи цената още при отварянето на борсите.",
+   "source": "CBS News",
+   "url": "https://www.cbsnews.com/live-updates/us-airstrikes-iran-trump-tehran/"
+  },
+  {
    "id": "khamenei-0102",
    "cat": [
     "oil",
@@ -174,6 +188,20 @@
    "url": "https://econotimes.com/Bitcoin-Falls-Below-47-000-as-Major-Crypto-Assets-Decline-1791457"
   },
   {
+   "id": "chip-law-0102",
+   "cat": [
+    "idx",
+    "fx"
+   ],
+   "impact": 2,
+   "time": "2027-01-02T07:49:00+02:00",
+   "title": "Новите ограничения на САЩ за AI чипове към Китай станаха закон",
+   "text": "Срокът за вето изтече и законът мина без подписа на Тръмп. Фирмите ще трябва да следят къде отиват чиповете им, за да не се внасят тайно в Китай. По-строги стават и правилата за машини за чипове, които съюзниците на САЩ продават на Китай.",
+   "why": "Законът може да намали продажбите на AMD, Broadcom и ASML. Китай обеща ответни мерки и за него, и за забраната на китайски коли в САЩ. Според Reuters Пекин обмисля дори пълна забрана за износ на редкоземни метали.",
+   "source": "Reuters през Business Recorder",
+   "url": "https://www.brecorder.com/news/40456447/us-restricts-chinas-access-to-ai-chips-following-nvidia-scandal"
+  },
+  {
    "id": "fed-three-hikes-1231",
    "cat": [
     "fx",
@@ -190,20 +218,6 @@
    "url": "https://www.investing.com/news/economy-news/traders-expect-three-fed-rate-hikes-by-june-as-inflation-risks-rise-5109006"
   },
   {
-   "id": "china-countermeasures-0101",
-   "cat": [
-    "idx",
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2027-01-01T07:08:00+02:00",
-   "title": "Китай обеща ответни мерки заради забраната на САЩ за китайски коли",
-   "text": "Министерството на търговията в Пекин каза в петък, че ще обяви мерките „в подходящ момент“, но не даде подробности. В сряда Тръмп подписа закон, който спира за 15 години вноса, производството и продажбата в САЩ на коли от фирми с над 25% китайско участие.",
-   "why": "Напрежението между двете икономики расте и по още една тема: в събота се очаква да влезе в сила законът за AI чиповете. На 10 януари изтича и паузата на част от китайските ограничения за износ на редкоземни метали.",
-   "source": "Aju Press",
-   "url": "https://www.ajupress.com/view/20270101140634209"
-  },
-  {
    "id": "canada-cars-1231",
    "cat": [
     "idx",
@@ -216,20 +230,6 @@
    "why": "През август Тръмп заплаши с 50%. Премиерът Карни каза, че Канада ще отговори, ако митото започне да се прилага. Засегнати са модели на Toyota, Honda и Chrysler, които се правят в Канада.",
    "source": "Белият дом",
    "url": "https://www.whitehouse.gov/fact-sheets/2026/12/fact-sheet-president-donald-j-trump-takes-action-to-bolster-the-american-automobile-sector-by-increasing-tariffs-on-canadian-passenger-vehicles-and-core-automobile-parts/"
-  },
-  {
-   "id": "copper-in-force-0101",
-   "cat": [
-    "idx",
-    "fx"
-   ],
-   "impact": 2,
-   "time": "2027-01-01T09:57:38+02:00",
-   "title": "Митото на САЩ от 15% върху рафинираната мед вече действа",
-   "text": "То важи от 07:01 ч. наше време на 1 януари, а от 1 януари 2028 г. става 30%. Рудата и скрапът са извън него. В четвъртък медта в САЩ завърши с около 10% нагоре, след като през деня скочи с до 19%.",
-   "why": "САЩ внасят около половината от медта си, най-много от Чили. Митото оскъпява суровината за заводите там, но помага на местните миньори: акциите на Freeport-McMoRan завършиха четвъртъка с над 12% нагоре.",
-   "source": "FX Leaders",
-   "url": "https://fxleaders.com/news/2027/01/01/copper-price-forecast-2027-us-tariff-surplus"
   },
   {
    "id": "wallst-close-1231",
@@ -282,14 +282,6 @@
    "url": "https://teslanewswire.com/articles/tesla-q4-2026-delivery-consensus-481871-vehicles-16-8-gwh-storage-dec-30-2026",
    "prev": "486 532",
    "forecast": "481 871"
-  },
-  {
-   "time": "2027-01-02T07:00:00+02:00",
-   "impact": 2,
-   "title": "САЩ: очаква се законът за AI чиповете да влезе в сила",
-   "note": "За индексите. Срокът за вето мина в 07:00 ч., но още няма официално потвърждение, че законът действа. Китай обеща ответни мерки.",
-   "source": "Сенатор Уорън",
-   "url": "https://www.forth.news/lists/ussen-warren/Cia9LQff6tz9fyhEFb4pC"
   },
   {
    "time": "2027-01-02T15:30:00+02:00",
@@ -447,8 +439,6 @@
   }
  ],
  "discord_sent": [
-  "btc-1228",
-  "cuba-strike-1230",
   "oil-1230",
   "jazan-tanker-1230",
   "yields-1230",
@@ -506,6 +496,8 @@
   "gulf-terminals-0102",
   "khamenei-0102",
   "oil-weekend-0102",
-  "btc-under-47k-0102"
+  "btc-under-47k-0102",
+  "iran-hits-gulf-0102",
+  "chip-law-0102"
  ]
 }
