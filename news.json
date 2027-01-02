@@ -1,24 +1,24 @@
 {
- "updated": "2027-01-02T13:51:49+02:00",
- "next_update": "2027-01-02T15:41:00+02:00",
+ "updated": "2027-01-02T15:48:23+02:00",
+ "next_update": "2027-01-02T17:41:00+02:00",
  "note": "Борсите в САЩ са затворени за уикенда. Петролните фючърси отварят в нощта срещу понеделник, а акциите в понеделник, 4 януари.",
- "lead": "iran-strikes-0102",
+ "lead": "iran-war-riyadh-0102",
  "board": [
   {
    "name": "Биткойн",
-   "price": "46 831 $",
+   "price": "46 942 $",
    "chg": -5.1,
-   "asof": "02.01, 10:38",
-   "source": "CoinGecko",
-   "url": "https://www.coingecko.com/en/coins/bitcoin"
+   "asof": "02.01, 15:08",
+   "source": "The Company Chronicle",
+   "url": "https://thecompanychronicle.com/story/crypto-prices-today-january-2-2027"
   },
   {
    "name": "Етер",
-   "price": "1 528,70 $",
-   "chg": -4.36,
-   "asof": "02.01, 09:24",
-   "source": "CoinGlass",
-   "url": "https://www.coinglass.com/currencies/ETH"
+   "price": "1 525,50 $",
+   "chg": -5.8,
+   "asof": "02.01, 15:08",
+   "source": "The Company Chronicle",
+   "url": "https://thecompanychronicle.com/story/crypto-prices-today-january-2-2027"
   },
   {
    "name": "Злато",
@@ -103,7 +103,7 @@
  ],
  "news": [
   {
-   "id": "iran-strikes-0102",
+   "id": "iran-war-riyadh-0102",
    "cat": [
     "oil",
     "gold",
@@ -112,12 +112,40 @@
     "crypto"
    ],
    "impact": 3,
-   "time": "2027-01-02T07:13:00+02:00",
-   "title": "САЩ и Израел започнаха нови удари по Иран",
-   "text": "Ударите започнаха в нощта срещу събота. Целите са ядрени и военни обекти и хора от ръководството на Иран, а Тръмп каза, че операцията ще трае дълго. Иран изстреля ракети по Израел и по държави от Залива. Саудитска Арабия свали пет ракети, а в Дубай отломки убиха един човек.",
+   "time": "2027-01-02T15:13:00+02:00",
+   "title": "САЩ и Израел удрят Иран, а ирански ракети стигнаха до Рияд",
+   "text": "Ударите започнаха в нощта срещу събота и според Иран там са загинали поне 97 души. Саудитските власти съобщиха, че отломки от ракети са убили 12 души в Рияд, а два дрона са ударили посолството на САЩ. Армията на Ирак съобщи за 42 убити при нападения в 10 провинции.",
    "why": "Повечето борси са затворени до понеделник, затова реакцията засега се вижда само при криптовалутите и в уикенд търговията с петрол. Тръмп заплаши да удари и енергетиката на Иран, ако той нападне енергийни обекти в региона.",
-   "source": "Reuters през Kathmandu Post",
-   "url": "https://kathmandupost.com/world/2027/01/02/us-israel-renew-strikes-on-iran-as-tehran-threatens-retaliation-across-middle-east"
+   "source": "Xinhua през Sunday World",
+   "url": "https://sundayworld.co.za/news/watch-irans-response-to-us-israeli-attacks-kill-42-injure-165-in-iraq-irgc-says-khameini-is-alive/"
+  },
+  {
+   "id": "iraq-exports-0102",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 3,
+   "time": "2027-01-02T15:19:00+02:00",
+   "title": "Ирак спря износа на петрол от всички южни терминали",
+   "text": "Това казват четирима души от петролния сектор и пристанищата в Ирак. По-рано днес два дрона избухнаха над платформа за товарене край Басра. Официално потвърждение за всички терминали няма и не се знае кога товаренето ще започне отново.",
+   "why": "През южните терминали минава по-голямата част от износа на Ирак. Така до Катар, който затвори две пристанища, се нарежда втори голям износител от Залива.",
+   "source": "ROIC",
+   "url": "https://www.roic.ai/news/iraq-halts-oil-exports-from-all-southern-terminals-amid-escalating-security-crisis-01-02-2027"
+  },
+  {
+   "id": "gulf-refineries-0102",
+   "cat": [
+    "oil",
+    "gold"
+   ],
+   "impact": 2,
+   "time": "2027-01-02T15:26:00+02:00",
+   "title": "Иран твърди, че е ударил петролни обекти в Саудитска Арабия и ОАЕ",
+   "text": "Революционната гвардия посочи заводите в Джубайл, рафинерията в Рас Танура и рафинерията Руайс в ОАЕ. Тя не показа доказателства за щети, а двете държави и фирмите им още не са коментирали. В Рас Танура имаше тревога, която беше отменена след 15 минути.",
+   "why": "От 15:30 ч. важи и забраната на Гвардията танкери да спират на петролните терминали в Залива. Тя нарече терминалите, които не я спазят, „законна цел“.",
+   "source": "Clash Report",
+   "url": "https://clashreport.com/world/articles/iran-s-irgc-claims-strikes-on-jubail-ras-tanura-and-ruwais-oil-facilities-k5wnalrcbg"
   },
   {
    "id": "qatar-ports-0102",
@@ -125,13 +153,39 @@
     "oil",
     "gold"
    ],
-   "impact": 3,
+   "impact": 2,
    "time": "2027-01-02T12:20:00+02:00",
    "title": "Катар затвори пристанищата си за петрол и втечнен газ",
    "text": "QatarEnergy спря работата в Рас Лафан и Месаид до второ нареждане и каза на всички кораби да напуснат. Причината е „пряка заплаха за пристанищата в региона“. Пристанището Сохар в Оман също е посъветвало корабите да излязат в открито море, съобщи Reuters.",
    "why": "През 2025 г., преди войната, Катар изнасяше около 20% от втечнения газ в света, и то само през Ормуз. Повечето клиенти са в Азия. Петролните фючърси отварят в нощта срещу понеделник.",
    "source": "The News",
    "url": "https://www.thenews.com.pk/latest/1429961-qatarenergy-suspends-operations-at-two-key-energy-ports-amid-middle-east-turmoil"
+  },
+  {
+   "id": "tanker-oman-0102",
+   "cat": [
+    "oil"
+   ],
+   "impact": 2,
+   "time": "2027-01-02T14:55:00+02:00",
+   "title": "Танкер беше ударен край Оман, след като САЩ спряха да пазят корабите",
+   "text": "Два снаряда са улучили танкера към 12:00 ч. наше време, на около 80 км от Мина ал-Фахал, съобщи британската служба UKMTO. Има дим в жилищната част, а екипажът е в безопасност. Не се знае кой е стрелял.",
+   "why": "Сутринта Bloomberg писа, че армията на САЩ е спряла без срок да помага на корабите в Ормузкия проток. Тази помощ започна през юни.",
+   "source": "Middle East Eye",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/vessel-hit-two-unknown-projectiles-gulf-oman-ukmto"
+  },
+  {
+   "id": "oil-weekend-99-0102",
+   "cat": [
+    "oil"
+   ],
+   "impact": 2,
+   "time": "2027-01-02T13:36:00+02:00",
+   "title": "Петролът Brent стигна 99,51 $ в уикенд търговията",
+   "text": "Това е с 10,2% над цената от четвъртък. Петролът WTI беше 92,27 $ (+14,1%). Цените са от крипто платформата Hyperliquid към 13:36 ч. На борсата последните цени са Brent 90,33 $ и WTI 80,87 $.",
+   "why": "В уикенда се търгува малко и тези цени може да се различават от борсовите. Фючърсите за петрол отварят в понеделник в 01:00 ч.",
+   "source": "Stock Analysis",
+   "url": "https://stockanalysis.com/news/us-israel-resume-iran-war-oil-jumps/"
   },
   {
    "id": "abadan-refinery-0102",
@@ -148,46 +202,6 @@
    "url": "https://www.iranintl.com/en/liveblog/202701023937"
   },
   {
-   "id": "gulf-terminals-0102",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2027-01-02T07:43:00+02:00",
-   "title": "Иран забранява на танкерите да спират на петролните терминали в Залива",
-   "text": "Забраната на Революционната гвардия е за Персийския и Оманския залив и започва днес в 15:30 ч. наше време. Терминал, който не се подчини, ще бъде „законна цел“. Конкретни терминали не са посочени и до обяд няма потвърден удар по терминал.",
-   "why": "Оттам минава голяма част от петрола в света. Движението през Ормуз и без това е с около 75% под нивото отпреди войната: 217 преминавания за седем дни според британската служба UKMTO.",
-   "source": "Middle East Eye",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-bans-oil-tankers-docking-gulf-gulf-oman-terminals"
-  },
-  {
-   "id": "hormuz-escort-0102",
-   "cat": [
-    "oil"
-   ],
-   "impact": 2,
-   "time": "2027-01-02T11:55:30+02:00",
-   "title": "САЩ спряха да пазят корабите в Ормузкия проток",
-   "text": "Американската армия е казала на корабните фирми, че спира подкрепата от въздуха и с разузнаване, без срок за връщане. Това пише Bloomberg по думи на хора от бранша, а военните не са коментирали. Товаренето във Фуджейра (ОАЕ) и Сохар (Оман) изглежда също е спряло.",
-   "why": "Тази помощ започна през юни. В края на декември оттам минаваха по 39 кораба на ден.",
-   "source": "Bloomberg през Business Standard",
-   "url": "https://www.business-standard.com/world-news/us-suspends-transit-support-for-strait-of-hormuz-as-iran-strikes-resume-127010200426_1.html"
-  },
-  {
-   "id": "oil-weekend-97-0102",
-   "cat": [
-    "oil"
-   ],
-   "impact": 2,
-   "time": "2027-01-02T12:16:00+02:00",
-   "title": "Петролът Brent стигна 97 $ в уикенд търговията",
-   "text": "На крипто платформата Hyperliquid договорът за Brent се качи до 97,13 $ (+7,5%), а за WTI до 88,27 $ (+9,2%), по данни на Bloomberg. На борсата последните цени са от четвъртък: Brent 90,33 $ и WTI 80,87 $.",
-   "why": "В уикенда се търгува малко и тези цени може да се различават от борсовите. Фючърсите за петрол отварят в нощта срещу понеделник.",
-   "source": "Investing.com",
-   "url": "https://www.investing.com/news/commodities-news/oillinked-crypto-futures-surge-on-hyperliquid-after-usisrael-strikes-on-iran-5109740"
-  },
-  {
    "id": "khamenei-alive-0102",
    "cat": [
     "oil",
@@ -200,20 +214,6 @@
    "why": "Израелската армия още проверява резултата от удара. Тръмп очаква яснота до 24–48 часа. Моджтаба Хаменей е на власт от март, след като баща му беше убит на 28 февруари.",
    "source": "Times of Israel",
    "url": "https://www.timesofisrael.com/liveblog_entry/khamenei-irgc-chief-killed-in-overnight-airstrike-israeli-sources-say-iran-said-to-deny/"
-  },
-  {
-   "id": "iran-targets-0102",
-   "cat": [
-    "oil",
-    "gold"
-   ],
-   "impact": 2,
-   "time": "2027-01-02T13:14:00+02:00",
-   "title": "Иран заплашва пристанищата и интернет кабелите в Залива",
-   "text": "Ако ударите продължат, сред целите ще са пристанища, петролни терминали и подводни интернет кабели, каза висш ирански служител пред Reuters. В Кувейт загинаха трима души, съобщи армията там. Дронове удариха посолството на САЩ в Рияд, пише AFP.",
-   "why": "Сред нападнатите държави са големи износители на петрол и газ. Твърдението на Иран, че е ударил флота на САЩ в Бахрейн, остава без потвърждение.",
-   "source": "ABC News (Австралия)",
-   "url": "https://www.abc.net.au/news/2027-01-02/explosions-heard-iran-tehran-mashhad-donald-trump-us/107551110"
   },
   {
    "id": "btc-under-47k-0102",
@@ -283,14 +283,6 @@
    "url": "https://teslanewswire.com/articles/tesla-q4-2026-delivery-consensus-481871-vehicles-16-8-gwh-storage-dec-30-2026",
    "prev": "486 532",
    "forecast": "481 871"
-  },
-  {
-   "time": "2027-01-02T15:30:00+02:00",
-   "impact": 3,
-   "title": "Иран: започва забраната за танкери на терминалите в Залива",
-   "note": "За петрола и златото. Революционната гвардия заплаши да удари терминалите, които не я спазят.",
-   "source": "Middle East Eye",
-   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/irgc-bans-oil-tankers-docking-gulf-gulf-oman-terminals"
   },
   {
    "time": "2027-01-02T16:00:00+02:00",
@@ -440,11 +432,6 @@
   }
  ],
  "discord_sent": [
-  "google-gemini-1230",
-  "gold-1230",
-  "yen-1230",
-  "chicago-pmi-1230",
-  "fed-minutes-1230",
   "wallst-dow50k-1230",
   "houthi-four-1230",
   "iran-seven-1230",
@@ -499,6 +486,11 @@
   "abadan-refinery-0102",
   "hormuz-escort-0102",
   "oil-weekend-97-0102",
-  "khamenei-alive-0102"
+  "khamenei-alive-0102",
+  "iran-war-riyadh-0102",
+  "iraq-exports-0102",
+  "gulf-refineries-0102",
+  "tanker-oman-0102",
+  "oil-weekend-99-0102"
  ]
 }
