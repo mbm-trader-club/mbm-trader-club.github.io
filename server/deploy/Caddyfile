@@ -23,7 +23,7 @@ mbm.example.com {
 	}
 
 	# отворени за всички: входът („Влез с Discord“), абонаментът с цените и условията
-	@open path /login /login/ /login/index.html /abonament /abonament/ /abonament/index.html /usloviya /usloviya/ /usloviya/index.html /auth.js /logo.webp /icon-96.png /icon-180.png /share.jpg /favicon.ico
+	@open path /login /login/ /login/index.html /abonament /abonament/ /abonament/index.html /usloviya /usloviya/ /usloviya/index.html /auth.js /logo.webp /icon-96.png /icon-180.png /icon-192.png /icon-512.png /icon-mask-512.png /manifest.webmanifest /share.jpg /favicon.ico
 	handle @open {
 		root * /srv/mbm/site
 		file_server
